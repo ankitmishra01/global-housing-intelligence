@@ -1,0 +1,46 @@
+1:"$Sreact.fragment"
+2:"/global-housing-intelligence/_next/static/chunks/0s6d8fyuqtsw7.js"
+3:I[22016,["$2"],""]
+4:I[56850,["$2"],"Nav"]
+5:I[29556,["$2"],"Topbar"]
+6:"/global-housing-intelligence/_next/static/chunks/0umf92h1sb77c.js"
+7:I[39756,["$6"],"default"]
+8:I[37457,["$6"],"default"]
+f:I[97367,["$6"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$6"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$6"],"$15"]
+:HL["/global-housing-intelligence/_next/static/chunks/1th7lh6yp0qnu.css","style"]
+a:X
+d:X
+d:C
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:children:1:props:children:2:props:children:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:children:1:props:children:2:props:children:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:children:1:props:children:2:props:children:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:children:1:props:children:2:props:children:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],null,["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$a"}}]]
+b:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@c","v":"$d","s":"$a"},"c":"$Qe"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/global-housing-intelligence/_next/static/chunks/1th7lh6yp0qnu.css","precedence":"next"}],["$","script","script-0",{"src":"/global-housing-intelligence/_next/static/chunks/0s6d8fyuqtsw7.js","async":true}]],["$","html",null,{"lang":"en","className":"AJLRcW_variable EGX1Hq_variable","style":{"--font-display":"var(--font-sans)"},"children":["$","body",null,{"children":[["$","a",null,{"className":"skip-link","href":"#main","children":"Skip to content"}],["$","div",null,{"className":"shell","children":[["$","aside",null,{"className":"rail","children":[["$","$L3",null,{"href":"/","className":"rail__brand","children":[["$","span",null,{"className":"rail__mark","children":"GHI"}],["$","span",null,{"children":[["$","span",null,{"className":"rail__title","children":["Housing ",["$","span",null,{"className":"rail__live","children":"LIVE"}]]}],["$","span",null,{"className":"rail__sub","children":"Global Housing Intelligence"}]]}]]}],["$","div",null,{"className":"rail__label","children":"Browse"}],["$","$L4",null,{}],["$","div",null,{"className":"rail__foot","children":"217 economies · BIS, OECD, IMF, World Bank and national housing agencies. Estimates with published error rates, not advice."}]]}],["$","div",null,{"className":"shell__main","children":[["$","$L5",null,{}],null,["$","main",null,{"id":"main","children":["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","footer",null,{"className":"foot","children":["Sources: BIS, OECD, IMF World Economic Outlook, World Bank, CMHC and Statistics Canada, Bank of Canada, US Census Bureau, BLS and Freddie Mac via FRED, Zillow Research, HM Land Registry, Australian Bureau of Statistics, and Dubai Real Estate Data (dubairealestatedata.com), based on Dubai Land Department open data (CC BY 4.0). Projections are statistical estimates with published error rates, not financial advice."," ",["$","$L3",null,{"className":"link","href":"/methodology","children":"Methodology"}]," · Sister site: ",["$","a",null,{"className":"link","href":"https://ankitmishra01.github.io/global-economic-intelligence/","children":"Global Economic Intelligence"}]]}]]}]]}]]}]}]]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Global Housing Intelligence"}],["$","meta","1",{"name":"description","content":"House prices and rents for every economy, with honestly backtested 10-year projections, an interest-rate toggle and indexes for investors, buyers, renters and sellers."}],["$","meta","2",{"property":"og:title","content":"Global Housing Intelligence"}],["$","meta","3",{"property":"og:description","content":"House prices and rents for every economy, with honestly backtested 10-year projections, an interest-rate toggle and indexes for investors, buyers, renters and sellers."}],["$","meta","4",{"property":"og:image","content":"http://localhost:3000/opengraph-image?1842f41c566ef61f"}],"$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24"]}]}],null]}],"$L25"]}],"p":"$@26","v":null,"s":"$a"}},"a":"$@27","u":"$@28","b":"0vSYdiop7mPO0Q1dRIXyQ"}
+29:I[27201,["$6"],"IconMark"]
+11:null
+17:["$","meta","5",{"property":"og:image:type","content":"image/png"}]
+18:["$","meta","6",{"property":"og:image:width","content":"1200"}]
+19:["$","meta","7",{"property":"og:image:height","content":"630"}]
+1a:["$","meta","8",{"property":"og:image:alt","content":"Global Housing Intelligence: house prices and rents, 10 years out"}]
+1b:["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}]
+1c:["$","meta","10",{"name":"twitter:title","content":"Global Housing Intelligence"}]
+1d:["$","meta","11",{"name":"twitter:description","content":"House prices and rents for every economy, with honestly backtested 10-year projections, an interest-rate toggle and indexes for investors, buyers, renters and sellers."}]
+1e:["$","meta","12",{"name":"twitter:image","content":"http://localhost:3000/opengraph-image?1842f41c566ef61f"}]
+1f:["$","meta","13",{"name":"twitter:image:alt","content":"Global Housing Intelligence: house prices and rents, 10 years out"}]
+20:["$","meta","14",{"name":"twitter:image:type","content":"image/png"}]
+21:["$","meta","15",{"name":"twitter:image:width","content":"1200"}]
+22:["$","meta","16",{"name":"twitter:image:height","content":"630"}]
+23:["$","link","17",{"rel":"icon","href":"/global-housing-intelligence/icon.svg?icon.0zmvv0x_6lic0.svg","sizes":"any","type":"image/svg+xml"}]
+24:["$","$L29","18",{}]
+25:["$","meta",null,{"name":"next-size-adjust","content":""}]
+a:300
+28:true
+a:C
+27:0
+c:"$undefined"
+9:"$undefined"
+26:"$undefined"
+12:"$undefined"

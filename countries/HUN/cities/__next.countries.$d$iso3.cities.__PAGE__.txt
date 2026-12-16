@@ -1,0 +1,58 @@
+1:"$Sreact.fragment"
+2:"/global-housing-intelligence/_next/static/chunks/0s6d8fyuqtsw7.js"
+3:"/global-housing-intelligence/_next/static/chunks/3vhyoprawpfyz.js"
+4:I[22016,["$2","$3"],""]
+5:I[56850,["$2"],"Nav"]
+6:I[29556,["$2"],"Topbar"]
+7:"/global-housing-intelligence/_next/static/chunks/0umf92h1sb77c.js"
+8:I[39756,["$7"],"default"]
+9:I[37457,["$7"],"default"]
+1a:"ViewportBoundary"
+1b:I[97367,["$7"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[97367,["$7"],"$1c"]
+1e:"$Sreact.suspense"
+:HL["/global-housing-intelligence/_next/static/chunks/1th7lh6yp0qnu.css","style"]
+b:X
+e:X
+e:C
+13:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"page","children":[["$","header",null,{"className":"page-head","children":[["$","div",null,{"children":[["$","p",null,{"className":"eyebrow","children":[["$","$L4",null,{"href":"/countries/HUN","children":"Hungary"}]," · Cities and regions"]}],["$","h1",null,{"children":["🇭🇺"," Cities in ","Hungary"]}],["$","p",null,{"className":"lede","children":[1," cities and regions from national statistics offices, land registries and housing agencies. ",1," have a price series and ",0," have rents. Figures are the latest annual readings; changes compare the same series one and five years earlier. These pages describe city markets; projections are national."]}]]}],"$L14"]}],"$L15","$L16"]}],["$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$b"}}]]
+11:[["children",{"s":"cities","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@12","v":"$e","s":"$b"},"c":"$Q13"}]]
+f:[["children",{"s":{"n":"iso3","t":"d","k":"HUN","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@10","v":"$e","s":"$b"},"c":"$Q11"}]]
+c:[["children",{"s":"countries","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@d","v":"$e","s":"$b"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/global-housing-intelligence/_next/static/chunks/1th7lh6yp0qnu.css","precedence":"next"}],["$","script","script-0",{"src":"/global-housing-intelligence/_next/static/chunks/0s6d8fyuqtsw7.js","async":true}]],["$","html",null,{"lang":"en","className":"AJLRcW_variable EGX1Hq_variable","style":{"--font-display":"var(--font-sans)"},"children":["$","body",null,{"children":[["$","a",null,{"className":"skip-link","href":"#main","children":"Skip to content"}],["$","div",null,{"className":"shell","children":[["$","aside",null,{"className":"rail","children":[["$","$L4",null,{"href":"/","className":"rail__brand","children":[["$","span",null,{"className":"rail__mark","children":"GHI"}],["$","span",null,{"children":[["$","span",null,{"className":"rail__title","children":["Housing ",["$","span",null,{"className":"rail__live","children":"LIVE"}]]}],["$","span",null,{"className":"rail__sub","children":"Global Housing Intelligence"}]]}]]}],["$","div",null,{"className":"rail__label","children":"Browse"}],["$","$L5",null,{}],["$","div",null,{"className":"rail__foot","children":"217 economies · BIS, OECD, IMF, World Bank and national housing agencies. Estimates with published error rates, not advice."}]]}],["$","div",null,{"className":"shell__main","children":[["$","$L6",null,{}],null,["$","main",null,{"id":"main","children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","footer",null,{"className":"foot","children":["Sources: BIS, OECD, IMF World Economic Outlook, World Bank, CMHC and Statistics Canada, Bank of Canada, US Census Bureau, BLS and Freddie Mac via FRED, Zillow Research, HM Land Registry, Australian Bureau of Statistics, and Dubai Real Estate Data (dubairealestatedata.com), based on Dubai Land Department open data (CC BY 4.0). Projections are statistical estimates with published error rates, not financial advice."," ",["$","$L4",null,{"className":"link","href":"/methodology","children":"Methodology"}]," · Sister site: ",["$","a",null,{"className":"link","href":"https://ankitmishra01.github.io/global-economic-intelligence/","children":"Global Economic Intelligence"}]]}]]}]]}]]}]}]]}],"p":"$@a","v":null,"s":"$b"},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Cities in Hungary: house prices and rents · Global Housing Intelligence"}],["$","meta","1",{"name":"description","content":"House prices and rents for every economy, with honestly backtested 10-year projections, an interest-rate toggle and indexes for investors, buyers, renters and sellers."}],["$","meta","2",{"property":"og:title","content":"Cities in Hungary: house prices and rents · Global Housing Intelligence"}],["$","meta","3",{"property":"og:description","content":"House prices and rents for every economy, with honestly backtested 10-year projections, an interest-rate toggle and indexes for investors, buyers, renters and sellers."}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d"]}]}],null]}],"$L2e"]}],"p":"$@2f","v":null,"s":"$b"}},"a":"$@30","u":"$@31","b":"0vSYdiop7mPO0Q1dRIXyQ"}
+32:I[74149,["$2","$3"],"CitiesTable"]
+33:I[97367,["$7"],"OutletBoundary"]
+35:I[27201,["$7"],"IconMark"]
+14:["$","div",null,{"className":"hero-stats","children":[["$","div",null,{"children":[["$","span",null,{"children":"Cities and regions"}],["$","strong",null,{"className":"num","children":1}],["$","small",null,{"children":"with any housing series"}]]}],["$","div",null,{"children":[["$","span",null,{"children":"With prices"}],["$","strong",null,{"className":"num","children":1}],["$","small",null,{"children":"level or index"}]]}],["$","div",null,{"children":[["$","span",null,{"children":"With rents"}],["$","strong",null,{"className":"num","children":0}],["$","small",null,{"children":"average or typical rent"}]]}],["$","div",null,{"children":[["$","span",null,{"children":"Sources"}],["$","strong",null,{"className":"num","children":1}],["$","small",null,{"children":"credited on each row"}]]}]]}]
+15:["$","$L32",null,{"iso3":"HUN","cities":[{"name":"Budapest","slug":"budapest","price":{"indicator":"CITY_PRICE","dwellingType":"","value":1252.6574999999998,"period":"2025","change1y":22.0986930503144,"change5y":88.89647060597605,"kind":"index"},"rent":null,"vacancy":null,"sales":null,"indicators":["CITY_PRICE"],"sources":["BIS detailed residential property prices"]}]}]
+16:["$","section",null,{"className":"section","children":[["$","div",null,{"className":"section-title","children":["$","div",null,{"children":[["$","p",null,{"className":"eyebrow","children":"Sources"}],["$","h2",null,{"children":"Where the city data comes from"}]]}]}],["$","div",null,{"className":"chips","children":[["$","span","BIS detailed residential property prices",{"className":"badge","children":"BIS detailed residential property prices"}]]}]]}]
+17:["$","script","script-0",{"src":"/global-housing-intelligence/_next/static/chunks/3vhyoprawpfyz.js","async":true}]
+18:["$","$L33",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@34"}]}]
+1f:["$","meta","4",{"property":"og:image","content":"http://localhost:3000/opengraph-image?1842f41c566ef61f"}]
+20:["$","meta","5",{"property":"og:image:type","content":"image/png"}]
+21:["$","meta","6",{"property":"og:image:width","content":"1200"}]
+22:["$","meta","7",{"property":"og:image:height","content":"630"}]
+23:["$","meta","8",{"property":"og:image:alt","content":"Global Housing Intelligence: house prices and rents, 10 years out"}]
+24:["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}]
+25:["$","meta","10",{"name":"twitter:title","content":"Cities in Hungary: house prices and rents · Global Housing Intelligence"}]
+26:["$","meta","11",{"name":"twitter:description","content":"House prices and rents for every economy, with honestly backtested 10-year projections, an interest-rate toggle and indexes for investors, buyers, renters and sellers."}]
+27:["$","meta","12",{"name":"twitter:image","content":"http://localhost:3000/opengraph-image?1842f41c566ef61f"}]
+28:["$","meta","13",{"name":"twitter:image:alt","content":"Global Housing Intelligence: house prices and rents, 10 years out"}]
+29:["$","meta","14",{"name":"twitter:image:type","content":"image/png"}]
+2a:["$","meta","15",{"name":"twitter:image:width","content":"1200"}]
+2b:["$","meta","16",{"name":"twitter:image:height","content":"630"}]
+2c:["$","link","17",{"rel":"icon","href":"/global-housing-intelligence/icon.svg?icon.0zmvv0x_6lic0.svg","sizes":"any","type":"image/svg+xml"}]
+2d:["$","$L35","18",{}]
+2e:["$","meta",null,{"name":"next-size-adjust","content":""}]
+b:300
+34:null
+31:true
+b:C
+30:0
+12:"$undefined"
+10:"$undefined"
+d:"$undefined"
+a:"$undefined"
+2f:"$undefined"
+19:"$undefined"
