@@ -11,3 +11,7 @@ sync/cache/
 .gstack/
 scripts/.q.mjs
 scripts/.*
+
+# Static GitHub Pages build (scripts/build-pages.sh)
+/out/
+/.pages-stash/

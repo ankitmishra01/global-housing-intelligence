@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { backtests, latestRun, sensitivities } from "@/lib/data";
 import { TYPE_LABELS, PERSONA_ORDER, fmt } from "@/lib/labels";
 
@@ -173,9 +174,9 @@ export default async function Methodology() {
           </div>
           <div className="panel">
             <h3 style={{ marginTop: 0 }}>Sales slumps</h3>
-            <p>A slump is registered sales over three months at least 25% below a year earlier, and at least 10% below two years earlier so tax-holiday reversals are not counted. Calibrated on {(run?.summary as unknown as { slumpEpisodes?: unknown[] })?.slumpEpisodes?.length ?? "past"} episodes in the UK, the Netherlands and Ireland; the effect is listed on the <a href="/live">live page</a>.</p>
+            <p>A slump is registered sales over three months at least 25% below a year earlier, and at least 10% below two years earlier so tax-holiday reversals are not counted. Calibrated on {(run?.summary as unknown as { slumpEpisodes?: unknown[] })?.slumpEpisodes?.length ?? "past"} episodes in the UK, the Netherlands and Ireland; the effect is listed on the <Link href="/live">live page</Link>.</p>
             <h3>Scenarios</h3>
-            <p>The <a href="/scenario">scenario builder</a> combines the rate sensitivity with pooled sensitivities to unemployment, real wages and real GDP growth. Only statistically clear effects count; the others are set to zero and listed. These are model-implied associations, not causal forecasts.</p>
+            <p>The {process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" ? "scenario builder" : <Link href="/scenario">scenario builder</Link>} combines the rate sensitivity with pooled sensitivities to unemployment, real wages and real GDP growth. Only statistically clear effects count; the others are set to zero and listed. These are model-implied associations, not causal forecasts.</p>
           </div>
         </div>
       </section>
@@ -185,7 +186,7 @@ export default async function Methodology() {
         <div className="panel">
           <p>Price-to-income uses a national price level divided by household income: a national median where one is published (Canada, United States), otherwise OECD household disposable income per household, otherwise GDP per head × 2.5. Each figure states its basis. Mortgage-to-income assumes an 80% loan over 25 years at the country&apos;s mortgage rate (ECB, Bank of England, Bank of Canada, Freddie Mac; elsewhere the policy rate plus 2pp, labelled).</p>
           <p>The mortgage stress index (0–100, higher is more stress) ranks five components across economies: mortgage-to-income (or price-to-income against history), household debt service against its 15-year average, the 12-month change in unemployment, three-year real wage growth (lower is worse) and household debt. It needs at least half its weight. Stress or fast-rising unemployment downgrades the buyer and investor signals and raises the seller signal.</p>
-          <p>The <a href="/track-record">track record</a> page shows how the model&apos;s past backtest predictions compared with what happened, and will score published projections as they come due.</p>
+          <p>The <Link href="/track-record">track record</Link> page shows how the model&apos;s past backtest predictions compared with what happened, and will score published projections as they come due.</p>
         </div>
       </section>
 

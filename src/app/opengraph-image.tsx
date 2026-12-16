@@ -3,6 +3,7 @@ import { ImageResponse } from "next/og";
 export const alt = "Global Housing Intelligence: house prices and rents, 10 years out";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const dynamic = "force-static";
 
 export default function Image() {
   return new ImageResponse(

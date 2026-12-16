@@ -17,7 +17,10 @@ export const revalidate = 86400;
 // Prerender every Tier 1 country at build time; others (and lowercase codes) render on
 // first request and are then cached the same way. The daily live cron revalidates all of them.
 export async function generateStaticParams() {
-  return (await allCountries()).filter((c) => c.tier === 1).map((c) => ({ iso3: c.iso3 }));
+  const list = await allCountries();
+  // The static GitHub Pages copy has no server, so every country is built.
+  if (process.env.STATIC_EXPORT === "1") return list.map((c) => ({ iso3: c.iso3 }));
+  return list.filter((c) => c.tier === 1).map((c) => ({ iso3: c.iso3 }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ iso3: string }> }): Promise<Metadata> {
@@ -182,8 +185,10 @@ export default async function CountryPage({ params }: { params: Promise<{ iso3: 
 
       <nav className="country-tools" aria-label="Share and follow">
         <Link className="chip" href={`/countries/${iso3}/brief`}>Share or print brief</Link>
-        <a className="chip" href={`/countries/${iso3}/feed.xml`}>Follow changes (RSS)</a>
-        <a className="chip" href={`/api/v1/countries/${iso3}`}>Data as JSON</a>
+        {process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" ? null : <>
+          <a className="chip" href={`/countries/${iso3}/feed.xml`}>Follow changes (RSS)</a>
+          <a className="chip" href={`/api/v1/countries/${iso3}`}>Data as JSON</a>
+        </>}
         {cities.length ? <Link className="chip" href={`/countries/${iso3}/cities`}>{cities.length} {cities.length === 1 ? "region" : "cities and regions"}</Link> : null}
       </nav>
 

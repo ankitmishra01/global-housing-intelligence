@@ -11,10 +11,13 @@ import "./brand.css";
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
+const STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
+const SISTER = STATIC ? "https://ankitmishra01.github.io/global-economic-intelligence/" : "https://g20-gamma.vercel.app";
+
 export const metadata: Metadata = {
   title: { default: "Global Housing Intelligence", template: "%s · Global Housing Intelligence" },
   description: "House prices and rents for every economy, with honestly backtested 10-year projections, an interest-rate toggle and indexes for investors, buyers, renters and sellers.",
-  alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: "Global Housing Intelligence: live changes" }] } },
+  ...(STATIC ? {} : { alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: "Global Housing Intelligence: live changes" }] } } }),
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
@@ -46,7 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <footer className="foot">
               Sources: BIS, OECD, IMF World Economic Outlook, World Bank, CMHC and Statistics Canada, Bank of Canada, US Census Bureau, BLS and Freddie Mac via FRED,
               Zillow Research, HM Land Registry, Australian Bureau of Statistics, and Dubai Real Estate Data (dubairealestatedata.com), based on Dubai Land Department open data (CC BY 4.0). Projections are statistical estimates with published error rates, not financial advice.{" "}
-              <Link className="link" href="/methodology">Methodology</Link> · Sister site: <a className="link" href="https://g20-gamma.vercel.app">Global Economic Intelligence</a>
+              <Link className="link" href="/methodology">Methodology</Link> · Sister site: <a className="link" href={SISTER}>Global Economic Intelligence</a>
             </footer>
           </div>
         </div>

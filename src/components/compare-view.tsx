@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { shiftBand, type Band, type SensMap } from "@/lib/toggle";
 import { flagEmoji, fmt, pct, PERSONA_ORDER } from "@/lib/labels";
@@ -15,14 +15,31 @@ export type CompareCountry = {
 
 const COLORS = ["var(--line)", "var(--rent)", "var(--moss)", "var(--gold)"];
 
-export function CompareView({ options, selected, data, sens, personaLabels }: {
+export function CompareView({ options, selected: initial, data: initialData, sens, personaLabels, all }: {
   options: { iso3: string; name: string }[]; selected: string[]; data: CompareCountry[];
   sens: { real_price?: SensMap; real_rent?: SensMap; priceValid: boolean }; personaLabels: Record<string, string>;
+  // Static build only: every country's data, so the selection changes in the browser (no server round trip).
+  all?: CompareCountry[];
 }) {
   const router = useRouter(), path = usePathname();
   const [delta, setDelta] = useState(0);
   const [adding, setAdding] = useState("");
-  const update = (next: string[]) => router.replace(`${path}?c=${next.join(",")}`, { scroll: false });
+  const [local, setLocal] = useState<string[] | null>(null);
+  const selected = all && local ? local : initial;
+  const data = all && local ? local.map((s) => all.find((c) => c.iso3 === s)!).filter(Boolean) : initialData;
+  useEffect(() => {
+    if (!all) return;
+    const valid = new Set(all.map((c) => c.iso3));
+    const want = (new URLSearchParams(window.location.search).get("c") ?? "").split(",").map((s) => s.trim().toUpperCase()).filter((s, i, a) => valid.has(s) && a.indexOf(s) === i).slice(0, 4);
+    // Read ?c= after hydration: the static HTML carries the default selection.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (want.length >= 2) setLocal(want);
+  }, [all]);
+  const update = (next: string[]) => {
+    if (!all) return router.replace(`${path}?c=${next.join(",")}`, { scroll: false });
+    setLocal(next);
+    const url = new URL(window.location.href); url.searchParams.set("c", next.join(",")); window.history.replaceState(null, "", url);
+  };
 
   const shifted = data.map((c) => ({
     ...c,

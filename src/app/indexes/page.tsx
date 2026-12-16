@@ -6,7 +6,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = { title: "Indexes" };
 
 export default async function IndexesPage({ searchParams }: { searchParams: Promise<{ persona?: string }> }) {
-  const [run, baseRows, live, list, sp] = await Promise.all([latestRun(), personaRows(), livePersonaRows(), countries(), searchParams]);
+  const [run, baseRows, live, list, sp] = await Promise.all([latestRun(), personaRows(), livePersonaRows(), countries(), process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" ? ({} as { persona?: string }) : searchParams]);
   // Live scores include today's rate moves and detected events; fall back to the run's scores.
   const rows = live?.rows.length ? live.rows : baseRows;
   const names = Object.fromEntries(list.map((c) => [c.iso3, { name: c.name, iso2: c.iso2 }]));
