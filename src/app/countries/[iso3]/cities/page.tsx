@@ -2,13 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CitiesTable } from "@/components/cities-table";
-import { citySummaries, country } from "@/lib/data";
+import { citySummaries, countries as allCountries, country } from "@/lib/data";
 import { flagEmoji } from "@/lib/labels";
 
 export const revalidate = 86400;
 
 // Cached after the first request (ISR); nothing is built ahead of time.
 export async function generateStaticParams() {
+  if (process.env.STATIC_EXPORT === "1") {
+    const list = await allCountries();
+    const has = await Promise.all(list.map(async (c) => (await citySummaries(c.iso3)).length > 0));
+    return list.filter((_, i) => has[i]).map((c) => ({ iso3: c.iso3 }));
+  }
   return [];
 }
 

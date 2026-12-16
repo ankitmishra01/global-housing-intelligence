@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PrintButton } from "@/components/print-button";
-import { applyLive, contexts, country, countryPanel, flags, latestRun, liveShifts, liveState, personaRows, projections } from "@/lib/data";
+import { applyLive, countries as allCountries, contexts, country, countryPanel, flags, latestRun, liveShifts, liveState, personaRows, projections } from "@/lib/data";
 import { liveSignals } from "@/lib/signals-view";
 import { flagEmoji, fmt, pct } from "@/lib/labels";
 
@@ -10,6 +10,7 @@ export const revalidate = 86400;
 
 // No pages are built ahead of time, but each one is cached after its first request (ISR).
 export async function generateStaticParams() {
+  if (process.env.STATIC_EXPORT === "1") return (await allCountries()).map((c) => ({ iso3: c.iso3 }));
   return [];
 }
 
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return { title: c ? `${c.name} housing brief` : "Brief" };
 }
 
-const SITE = "global-housing-intelligence.vercel.app";
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://global-housing-intelligence.vercel.app").replace(/^https?:\/\//, "").replace(/\/$/, "");
 const PERSONAS = ["buyer", "seller", "investor", "renter"] as const;
 
 export default async function BriefPage({ params }: Params) {

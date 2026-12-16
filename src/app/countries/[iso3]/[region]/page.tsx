@@ -2,13 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SeriesChart } from "@/components/series-chart";
-import { country, indicatorLabels, regionData, regionsFor } from "@/lib/data";
+import { countries as allCountries, country, indicatorLabels, regionData, regionsFor } from "@/lib/data";
 import { flagEmoji, fmt, money, TYPE_LABELS } from "@/lib/labels";
 
 export const revalidate = 86400;
 
 // No pages are built ahead of time, but each one is cached after its first request (ISR).
 export async function generateStaticParams() {
+  if (process.env.STATIC_EXPORT === "1") {
+    const list = await allCountries();
+    const regions = await Promise.all(list.map(async (c) => (await regionsFor(c.iso3)).map((r) => ({ iso3: c.iso3, region: r.slug }))));
+    const seen = new Set<string>();
+    return regions.flat().filter((p) => p.region && !seen.has(`${p.iso3}/${p.region}`) && seen.add(`${p.iso3}/${p.region}`));
+  }
   return [];
 }
 
