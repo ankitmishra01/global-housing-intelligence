@@ -154,9 +154,22 @@ export const liveStates = cache(async () => {
 
 export const liveState = cache(async (iso3: string) => (await liveStates()).find((s) => s.country === iso3) ?? null);
 
+// The as-of date of the live layer computed against the latest projection run, or null when the
+// live job has not run since that run was trained. Live shifts and live index scores from an older
+// run are not applied to a newer one: they were measured from the older run's origin (rates, events)
+// and would double count moves the newer run already contains.
+const currentLiveAsOf = cache(async () => {
+  const run = await latestRun();
+  if (!run) return null;
+  const [r] = await rows<{ as_of: string | null }>("SELECT MAX(as_of) AS as_of FROM live_state WHERE run_id = ?", [run.liveRunId ?? run.id]);
+  return r?.as_of ?? null;
+});
+
 // Latest live shifts for one country (or all), keyed target → horizon.
 export const liveShifts = cache(async (iso3?: string) => {
-  const [latest] = await rows<{ as_of: string }>("SELECT MAX(as_of) AS as_of FROM live_adjustments");
+  const liveAsOf = await currentLiveAsOf();
+  if (!liveAsOf) return {} as Record<string, Record<string, Record<number, LiveShift>>>;
+  const [latest] = await rows<{ as_of: string }>("SELECT MAX(as_of) AS as_of FROM live_adjustments WHERE as_of <= ?", [liveAsOf]);
   if (!latest?.as_of) return {} as Record<string, Record<string, Record<number, LiveShift>>>;
   const list = iso3
     ? await rows<{ country: string; target: string; horizon: number; shift: number; extra_se: number }>("SELECT country, target, horizon, shift, extra_se FROM live_adjustments WHERE as_of = ? AND country = ?", [latest.as_of, iso3])
@@ -171,7 +184,9 @@ export const recentEvents = cache(() => rows<LiveEvent>("SELECT * FROM events OR
 export const liveLog = cache(() => rows<LiveLog>("SELECT * FROM live_log ORDER BY date DESC, id DESC LIMIT 120"));
 
 export const livePersonaRows = cache(async () => {
-  const [latest] = await rows<{ as_of: string }>("SELECT MAX(as_of) AS as_of FROM persona_indexes_live");
+  const liveAsOf = await currentLiveAsOf();
+  if (!liveAsOf) return null;
+  const [latest] = await rows<{ as_of: string }>("SELECT MAX(as_of) AS as_of FROM persona_indexes_live WHERE as_of <= ?", [liveAsOf]);
   if (!latest?.as_of) return null;
   const list = await rows<Omit<PersonaRow, "components"> & { components: string }>("SELECT country, persona, score, rank, components FROM persona_indexes_live WHERE as_of = ? ORDER BY persona, rank", [latest.as_of]);
   return { asOf: latest.as_of, rows: list.map((r) => ({ ...r, components: JSON.parse(r.components) as IndexComponent[] })) };

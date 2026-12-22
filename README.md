@@ -2,20 +2,44 @@
 
 **Where house prices and rents go next, for every economy, with the error bars left in.**
 
-[**Live site → global-housing-intelligence.vercel.app**](https://global-housing-intelligence.vercel.app)
+[**Open the site → ankitmishra01.github.io/global-housing-intelligence**](https://ankitmishra01.github.io/global-housing-intelligence/)
 
-[![Live site](https://img.shields.io/badge/live-global--housing--intelligence.vercel.app-047857)](https://global-housing-intelligence.vercel.app)
+[![Live site](https://img.shields.io/badge/live-ankitmishra01.github.io%2Fglobal--housing--intelligence-047857)](https://ankitmishra01.github.io/global-housing-intelligence/)
 [![CI](https://github.com/ankitmishra01/global-housing-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/ankitmishra01/global-housing-intelligence/actions/workflows/ci.yml)
 [![Monthly data refresh](https://github.com/ankitmishra01/global-housing-intelligence/actions/workflows/refresh.yml/badge.svg)](https://github.com/ankitmishra01/global-housing-intelligence/actions/workflows/refresh.yml)
 [![Production probe](https://github.com/ankitmishra01/global-housing-intelligence/actions/workflows/probe.yml/badge.svg)](https://github.com/ankitmishra01/global-housing-intelligence/actions/workflows/probe.yml)
-[![Data quality](https://img.shields.io/badge/data%20quality-live%20checks-1e40af)](https://global-housing-intelligence.vercel.app/quality)
+[![Data quality](https://img.shields.io/badge/data%20quality-automated%20checks-1e40af)](https://ankitmishra01.github.io/global-housing-intelligence/quality/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
-![Overview: world map of projected 10-year real house price change](docs/screenshots/overview.png)
+A free, public dashboard that puts official house price, rent, income, credit and interest-rate statistics for **217 economies** in one place, and projects where **real house prices and rents** are heading over the next ten years, with the uncertainty shown rather than hidden. Every figure comes from a named public source: the OECD, the Bank for International Settlements (BIS), the IMF, the World Bank and national agencies such as CMHC, Statistics Canada and the Bank of Canada.
+
+![Overview: headline 10-year projection, key figures and recent changes](docs/screenshots/overview.png)
+
+### What it shows for Canada
+
+Figures read from the site's database (projection run of 4 December 2026), as shown on the pages linked below the table.
+
+| Measure | Canada | Source | As of |
+|---|---|---|---|
+| House prices relative to incomes | **50.1% above** the long-run average | OECD Analytical House Prices, price-to-income ratio (long-run average = 100) | 2025 |
+| House prices relative to rents | **71.3% above** the long-run average | OECD Analytical House Prices, price-to-rent ratio (long-run average = 100) | 2025 |
+| Typical two-bedroom rent | **$1,598 a month** (median of the average two-bedroom rent across 33 census metros) | CMHC Rental Market Survey, Statistics Canada table 34-10-0133 | 2025 |
+| Two-bedroom rent in the largest metros | Vancouver $2,364 · Toronto $2,045 · Calgary $1,908 · Ottawa-Gatineau $1,757 · Montréal $1,346 a month (average) | CMHC Rental Market Survey, Statistics Canada table 34-10-0133 | 2025 |
+| Rent as a share of income | **22.3%**: that rent × 12 against a median income of $86,000 | Statistics Canada table 11-10-0190, median total income of economic families and persons not in an economic family | rent 2025, income 2024 |
+| Rental vacancy rate | **3.3%**, up from 1.6% in 2023 | CMHC Rental Market Survey, Statistics Canada table 34-10-0127 | 2025 |
+| 5-year conventional mortgage rate | **6.19%** (policy rate 2.50%) | Bank of Canada; policy rate via BIS | mortgage Dec 2026, policy rate Nov 2026 |
+| Real wage growth | **+0.3% a year**, three-year average | OECD average annual wages, constant prices | 2025 |
+| Real house prices, next 10 years (model projection) | **+19.3%**, with an 80% range from −12.7% to +93.8% | This project's backtested model; method on [`/methodology`](https://ankitmishra01.github.io/global-housing-intelligence/methodology/) | from 2025 |
+
+Pages: [Canada](https://ankitmishra01.github.io/global-housing-intelligence/countries/CAN/) · [Canadian cities and regions](https://ankitmishra01.github.io/global-housing-intelligence/countries/CAN/cities/) · [one-page Canada brief](https://ankitmishra01.github.io/global-housing-intelligence/countries/CAN/brief/) · [compare Canada with the US, UK and Australia](https://ankitmishra01.github.io/global-housing-intelligence/compare/?c=CAN,USA,GBR,AUS). The projection is a statistical estimate with a published error rate, not advice; the ratios and rents are official statistics. The site does not estimate down payments.
+
+### About the project
 
 Global Housing Intelligence pulls official house price, rent, credit and interest-rate data from international institutions and national housing agencies into one database. It projects **house prices and rents 10 years ahead**, **adjusts them every day** for rate moves, conflicts, disasters, currency crises and sales slumps, and lets you **move interest rates, unemployment, wages and growth to see what changes**. It scores every market for **investors, buyers, renters and sellers**, with a published track record and a public API and MCP server.
 
-It is the sibling of [global-economic-intelligence](https://github.com/ankitmishra01/global-economic-intelligence) ([live](https://g20-gamma.vercel.app)). It shares that app's brand and layout and follows the same rule. Statistical code produces every number and the browser renders it. An LLM may explain the numbers, but it never makes one up. A model that cannot beat a simple baseline on history is not shown as skilled. The page shows the baseline instead and says so.
+The site above is a static copy on GitHub Pages, rebuilt from the database after each monthly data refresh. The features that need a server (Ask AI, the scenario builder, the JSON API, the MCP server and RSS feeds) run on the full deployment, which is offline while its hosting plan is paused; everything else, including the interest-rate toggle and the compare view, works in the static copy.
+
+It is the sibling of [global-economic-intelligence](https://github.com/ankitmishra01/global-economic-intelligence) ([live](https://ankitmishra01.github.io/global-economic-intelligence/)). It shares that app's brand and layout and follows the same rule. Statistical code produces every number and the browser renders it. An LLM may explain the numbers, but it never makes one up. A model that cannot beat a simple baseline on history is not shown as skilled. The page shows the baseline instead and says so.
 
 ---
 
@@ -161,7 +185,7 @@ Code: [`lib/engine/projections.js`](lib/engine/projections.js), run by [`sync/tr
    - **Rolling-origin backtests from 1995.** A model is only trained on outcomes that were already known at each test date.
    - **Chosen early, scored late.** The method is chosen on the early half of test dates and scored on the later half, which it never saw.
    - **A skill margin.** A model is kept only if it beats the best baseline on both halves *and* by at least 2% on the held-out half. Overlapping 10-year windows leave few independent test dates, so tiny wins are treated as noise.
-   - **No hardcoded scores.** Current skill, error and coverage are rendered live on [`/methodology`](https://global-housing-intelligence.vercel.app/methodology) from the `backtests` table.
+   - **No hardcoded scores.** Current skill, error and coverage are rendered live on [`/methodology`](https://ankitmishra01.github.io/global-housing-intelligence/methodology/) from the `backtests` table.
 7. **Uncertainty.** The 50% and 80% bands come from empirical backtest errors at each horizon. They are held non-decreasing, so the fan never narrows with distance.
 
 ## The interest-rate toggle
@@ -228,7 +252,9 @@ Price-to-income, mortgage-to-income and rent-to-income use national median incom
 
 ## Public API and MCP server
 
-An MCP server at `/api/mcp` (streamable HTTP, read-only, no sign-up) lets Claude, ChatGPT and other tools query the data: `list_countries`, `country_outlook`, `rate_scenario`, `compare`, `persona_rankings`, `affordability`, `live_events`. Add it in Claude Code with `claude mcp add --transport http global-housing https://global-housing-intelligence.vercel.app/api/mcp`. Requests are limited to 60 per 10 minutes per user. RSS feeds: `/feed.xml` and `/countries/{ISO3}/feed.xml`. Details on [`/api-docs`](https://global-housing-intelligence.vercel.app/api-docs).
+An MCP server at `/api/mcp` (streamable HTTP, read-only, no sign-up) lets Claude, ChatGPT and other tools query the data: `list_countries`, `country_outlook`, `rate_scenario`, `compare`, `persona_rankings`, `affordability`, `live_events`. Add it in Claude Code with `claude mcp add --transport http global-housing https://<your-deployment>/api/mcp`. Requests are limited to 60 per 10 minutes per user. RSS feeds: `/feed.xml` and `/countries/{ISO3}/feed.xml`. Details on `/api-docs`.
+
+The API, MCP server and feeds need the server build (`npm run build && npm start`, or any Node host); they are not part of the static GitHub Pages copy, and the hosted server deployment is offline while its hosting plan is paused.
 
 ### JSON API
 
@@ -236,13 +262,13 @@ Cached JSON (1-hour CDN cache). Index values are relative to the projection orig
 
 ```bash
 # All economies with tier and coverage flags
-curl https://global-housing-intelligence.vercel.app/api/v1/countries
+curl https://<your-deployment>/api/v1/countries
 
 # One country's projections (all targets, or filter one)
-curl "https://global-housing-intelligence.vercel.app/api/v1/projections?c=CAN&target=real_price"
+curl "https://<your-deployment>/api/v1/projections?c=CAN&target=real_price"
 
 # Persona league table
-curl "https://global-housing-intelligence.vercel.app/api/v1/indexes?persona=buyer"
+curl "https://<your-deployment>/api/v1/indexes?persona=buyer"
 ```
 
 ```json
@@ -328,13 +354,23 @@ npm run dev
 | `AI_GATEWAY_API_KEY` | `/api/agent` | Vercel AI Gateway key (on Vercel, OIDC is used automatically) |
 | `AI_MODEL` | `/api/agent` | Gateway model id, default `anthropic/claude-sonnet-5.5` |
 
+### Static copy (GitHub Pages)
+
+```bash
+ENV_FILE=.env.local scripts/build-pages.sh   # renders every page from the database into ./out (read-only)
+scripts/deploy-pages.sh                      # pushes ./out to the gh-pages branch
+```
+
+The static build sets the server-only routes aside (API, MCP, Ask AI, scenarios, RSS, per-country share images) and hides their links; compare and index selections switch in the browser. `npm run build` is unaffected.
+
 ## Automation
 
 | Workflow | When | What it does |
 |---|---|---|
 | [`ci.yml`](.github/workflows/ci.yml) | every push and PR | Tests, typecheck, production build against an empty migrated database |
 | [`refresh.yml`](.github/workflows/refresh.yml) | 06:17 UTC on the 3rd of each month, or manually | Seed → train → new run in Turso → optional Vercel deploy hook; opens an issue on failure |
-| [`probe.yml`](.github/workflows/probe.yml) | every 6 hours | Checks the live API serves ≥150 economies and the latest run is under 40 days old |
+| [`probe.yml`](.github/workflows/probe.yml) | every 6 hours | Checks the site lists ≥150 economies and the latest run is under 40 days old (the GitHub Pages copy's `health.json` by default; set the `PRODUCTION_URL` variable to probe a server deployment's API) |
+| [`pages.yml`](.github/workflows/pages.yml) | after each monthly refresh, or manually | Renders every page from the database (`scripts/build-pages.sh`) and publishes the static copy to the `gh-pages` branch, served at [ankitmishra01.github.io/global-housing-intelligence](https://ankitmishra01.github.io/global-housing-intelligence/) |
 
 The refresh needs the repository secrets `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. `VERCEL_DEPLOY_HOOK_URL` is optional.
 

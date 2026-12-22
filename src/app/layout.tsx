@@ -39,7 +39,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <div className="rail__label">Browse</div>
             <Nav />
             <div className="rail__foot">
-              217 economies · BIS, OECD, IMF, World Bank and national housing agencies. Estimates with published error rates, not advice.
+              <p className="rail__note">217 economies · BIS, OECD, IMF, World Bank and national housing agencies. Estimates with published error rates, not advice.</p>
+              <div className="rail__userbox">
+                <span className="rail__avatar" aria-hidden="true">GHI</span>
+                <span>
+                  <span className="rail__user-name">Public viewer</span>
+                  <span className="rail__user-sub">{STATIC ? "static snapshot" : "official observations"}</span>
+                </span>
+              </div>
             </div>
           </aside>
           <div className="shell__main">

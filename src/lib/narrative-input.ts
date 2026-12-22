@@ -1,7 +1,7 @@
 import "server-only";
 import { applyLive, backtests, citySummaries, contexts, countryNotes, liveShifts, projections, regionsFor, type Context, type Country, type LiveState, type Observation, type Run } from "@/lib/data";
 import driversFallback from "../../data/derived/country-drivers.json";
-import { EVENT_LABELS, TYPE_LABELS } from "@/lib/labels";
+import { EVENT_LABELS, fmt, TYPE_LABELS } from "@/lib/labels";
 import { driverShares, latestRateMove, nominalOutlook, placesOnly, pricePhases } from "../../lib/engine/narrative.js";
 import type { Band, SensMap } from "@/lib/toggle";
 
@@ -45,11 +45,11 @@ export async function buildNarrativeInput(args: {
 
   if (!explorer || !ctx || !run || c.tier !== 1) {
     const drivers = [
-      ["POP_GROWTH", "Population growth", (v: number) => `${v.toFixed(1)}%`],
-      ["URBAN_GROWTH", "Urban growth", (v: number) => `${v.toFixed(1)}%`],
-      ["INFLATION", "Inflation", (v: number) => `${v.toFixed(1)}%`],
+      ["POP_GROWTH", "Population growth", (v: number) => `${fmt(v, 1)}%`],
+      ["URBAN_GROWTH", "Urban growth", (v: number) => `${fmt(v, 1)}%`],
+      ["INFLATION", "Inflation", (v: number) => `${fmt(v, 1)}%`],
       ["GDP_PC_USD", "GDP per head", (v: number) => `$${Math.round(v).toLocaleString("en")}`],
-      ["LENDING_RATE", "Lending rate", (v: number) => `${v.toFixed(1)}%`],
+      ["LENDING_RATE", "Lending rate", (v: number) => `${fmt(v, 1)}%`],
       ["PRIVATE_CREDIT", "Private credit", (v: number) => `${Math.round(v)}% GDP`],
     ] as const;
     return {

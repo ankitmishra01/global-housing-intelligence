@@ -293,3 +293,88 @@ tbody tr:hover { background: var(--bg-2); }
   .brief__table th, .brief__table td { padding: 6px 6px; overflow-wrap: anywhere; white-space: normal; }
 }
 .ticker { overflow: hidden; max-width: 100%; }
+
+/* ── Parity with Global Economic Intelligence (public/legacy/styles/main.css), 2026-12 ──
+   Closes the remaining layout gaps: 13px base, rail items with icons and boxed key hints,
+   a "public viewer" box at the foot of the rail, mono status/actions in the top bar, a 28px
+   medium-weight hero sentence with a mono eyebrow, 22px hero figures and compact section heads. */
+body { font-size: 13.5px; }
+.rail__title { font-size: 13px; letter-spacing: -.015em; }
+.rail__live { font-size: 9px; padding: 1px 5px; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.12); }
+.rail__sub { font-size: 10px; }
+.rail__label { padding: 14px 18px 6px; font-size: 9.5px; letter-spacing: .12em; }
+.rail .nav { display: block; }
+.rail .nav a { justify-content: flex-start; gap: 10px; padding: 7px 10px; margin-bottom: 1px; border-radius: 5px; font-size: 13px; font-weight: 400; line-height: 1; }
+.rail .nav a b { font-weight: inherit; }
+.rail .nav a .ic { flex: none; opacity: .55; }
+.rail .nav a:hover { background: rgba(255,255,255,.07); }
+.rail .nav a:hover .ic, .rail .nav a[aria-current="page"] .ic { opacity: 1; }
+.rail .nav a[aria-current="page"] { font-weight: 500; }
+.rail .nav a span { margin-left: auto; min-width: 0; height: auto; padding: 1px 4px; border-color: rgba(255,255,255,.12); background: rgba(255,255,255,.05); font-size: 10px; line-height: 1; }
+.rail .nav a[aria-current="page"] span { color: #656565; background: #fafaf8; border-color: #dedad4; }
+.rail__foot { margin: auto 0 0; padding: 14px 16px; border: 0; border-top: 1px solid rgba(255,255,255,.1); border-radius: 0; display: flex; flex-direction: column; gap: 10px; }
+.rail__userbox { display: flex; align-items: center; gap: 9px; padding: 7px; border: 1px solid rgba(255,255,255,.1); border-radius: 6px; background: rgba(255,255,255,.05); }
+.rail__avatar { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #555, #333); color: #fff; font: 600 9px var(--font-mono); }
+.rail__user-name { display: block; color: var(--chrome-ink); font: 500 12px/1.2 var(--font-sans); }
+.rail__user-sub { display: block; color: var(--chrome-faint); font: 10.5px var(--font-mono); }
+.rail__note { margin: 0; color: var(--chrome-faint); font: 10px/1.5 var(--font-mono); }
+
+.topbar { background: var(--chrome-2); }
+.topbar__crumbs { font-size: 12.5px; }
+.topbar__status { height: auto; padding: 5px 10px; border-color: rgba(255,255,255,.1); border-radius: 5px; background: rgba(255,255,255,.06); font-size: 11px; letter-spacing: .02em; }
+.topbar__btn { height: 30px; padding: 0 12px; border-color: rgba(255,255,255,.12); border-radius: 6px; background: rgba(255,255,255,.04); }
+.topbar__btn--mono { gap: 8px; font: 12px var(--font-mono); color: var(--chrome-muted); }
+.topbar__btn--mono:hover { color: var(--chrome-ink); }
+.topbar__btn kbd { padding: 1px 4px; border: 1px solid rgba(255,255,255,.12); border-radius: 3px; background: rgba(255,255,255,.05); color: var(--chrome-faint); font: 10px var(--font-mono); line-height: 1; }
+.topbar__btn--primary { height: 30px; padding: 0 13px; background: #ffffff; border-color: #ffffff; font-size: 12.5px; }
+.ticker { background: var(--chrome-2); }
+
+.page { padding: 0 24px 64px; }
+.page-head { margin: 0 -24px 24px; padding: 28px 24px 24px; background-color: var(--chrome); }
+.page-head h1 { font-size: 28px; font-weight: 500; line-height: 1.1; letter-spacing: -.025em; }
+.page-head .lede { font-size: 13.5px; }
+.page-head .eyebrow { font-size: 10.5px; letter-spacing: .06em; }
+.page-head--hero .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 12px; text-transform: none; }
+.page-head--hero h1 { max-width: 64ch; margin: 0; font-size: 28px; }
+.page-head--hero h1 .pos-on-ink { font-family: var(--font-mono); font-weight: 600; margin: 0 2px; }
+.hero-sub { color: var(--chrome-muted); font-weight: 500; }
+.hero-pill { gap: 5px; margin-right: 0; padding: 2px 7px; border-color: rgba(255,255,255,.1); color: var(--chrome-muted); font-size: 10px; letter-spacing: .04em; }
+.hero-pill .live-dot { width: 5px; height: 5px; border-radius: 50%; background: #5ec78f; }
+.hero-stats { margin-top: 18px; padding-top: 4px; }
+.hero-stats > div { padding: 18px 20px 4px 0; }
+.hero-stats > div + div { padding-left: 20px; }
+.hero-stats span { font-size: 10px; letter-spacing: .1em; }
+.hero-stats strong { margin: 8px 0 7px; font-size: 22px; font-weight: 500; line-height: 1; }
+.hero-stats small { font-size: 10.5px; color: var(--chrome-muted); }
+.stats strong { font-size: 22px; }
+
+.section { margin-top: 28px; }
+.section-title { align-items: center; margin-bottom: 14px; }
+.section-title h2 { margin: 0; font-size: 14.5px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
+.section-title .count { margin-left: 2px; font: 400 12px var(--font-mono); color: var(--faint); }
+.section-title p { font-size: 12px; color: var(--faint); }
+.section-title .eyebrow { margin-bottom: 3px; font-size: 10px; }
+.change-list__title { font-size: 13px; font-weight: 500; }
+.change-list__meta { font-size: 11px; color: var(--faint); }
+.badge { font-size: 10px; padding: 1px 6px; }
+.persona-card .score { font-size: 24px; }
+.brief-card__headline { font-size: 18px; font-weight: 600; }
+
+@media (max-width: 960px) {
+  .rail .nav { display: flex; }
+  .rail .nav a .ic { display: none; }
+  .rail__foot { display: none; }
+  .topbar__btn--mono { display: none; }
+  .page { padding: 0 16px 56px; }
+  .page-head { margin: 0 -16px 20px; padding: 24px 16px; }
+  .page-head--hero h1, .page-head h1 { font-size: 23px; }
+}
+/* Second compare series: the brand's "elevated" orange, so no two lines share a hue family. */
+:root { --series-2: #c2410c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --series-2: #fb923c; } }
+.page-head { row-gap: 0; }
+.hero-stats { margin-top: 22px; }
+.section-title { justify-content: flex-start; align-items: baseline; gap: 12px; }
+.section-title > p { flex: 1 1 auto; max-width: 96ch; }
+.section-title > a, .section-title > .link { margin-left: auto; white-space: nowrap; font-size: 12px; }
+.page-head--hero h1 .pos-on-ink { font-family: var(--font-mono), ui-monospace, monospace; }

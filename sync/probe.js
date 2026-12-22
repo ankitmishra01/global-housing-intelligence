@@ -1,7 +1,10 @@
 #!/usr/bin/env node
-// Production health probe: countries API coverage and projection run age.
+// Production health probe: country coverage and projection run age.
 // Run: PRODUCTION_URL=https://... node sync/probe.js
-const BASE = (process.env.PRODUCTION_URL || 'https://global-housing-intelligence.vercel.app').replace(/\/$/, '');
+// The static GitHub Pages copy (the default while the Vercel deployment is paused) has no API,
+// so the probe reads its health.json (written by scripts/pages-health.mjs at build time);
+// a full deployment is probed through /api/v1.
+const BASE = (process.env.PRODUCTION_URL || 'https://ankitmishra01.github.io/global-housing-intelligence').replace(/\/$/, '');
 const MAX_RUN_AGE_DAYS = 40;
 const MIN_COUNTRIES = 150;
 
@@ -23,8 +26,33 @@ export function runDate(payload) {
   return iso ? new Date(`${iso[1]}T00:00:00Z`) : null;
 }
 
+async function probeStatic(failures) {
+  let health;
+  try { health = await getJson('/health.json'); } catch { return false; }
+  console.log(`static build ${health.built_at ?? '?'}`);
+  console.log(`countries: ${health.countries}`);
+  if (!(health.countries >= MIN_COUNTRIES)) failures.push(`only ${health.countries} countries (< ${MIN_COUNTRIES})`);
+  const date = runDate(health);
+  if (!date) failures.push('health.json: no run id or date');
+  else {
+    const age = (Date.now() - date.getTime()) / 86_400_000;
+    console.log(`latest run: ${date.toISOString().slice(0, 10)} (${age.toFixed(1)} days old)`);
+    if (age > MAX_RUN_AGE_DAYS) failures.push(`latest run is ${age.toFixed(0)} days old (> ${MAX_RUN_AGE_DAYS})`);
+  }
+  try {
+    const home = await fetch(`${BASE}/`, { signal: AbortSignal.timeout(30_000) });
+    if (!home.ok) failures.push(`home page returned ${home.status}`);
+  } catch (e) { failures.push(`home page: ${e.message}`); }
+  return true;
+}
+
 async function main() {
   const failures = [];
+  if (await probeStatic(failures)) {
+    if (failures.length) { console.log(`FAILED\n  ${failures.join('\n  ')}`); process.exit(1); }
+    console.log('OK');
+    return;
+  }
   try {
     const n = listOf(await getJson('/api/v1/countries')).length;
     console.log(`countries: ${n}`);

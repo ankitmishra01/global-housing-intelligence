@@ -13,7 +13,7 @@ export type CompareCountry = {
   personas: Record<string, number | null>;
 };
 
-const COLORS = ["var(--line)", "var(--rent)", "var(--moss)", "var(--gold)"];
+const COLORS = ["var(--line)", "var(--series-2)", "var(--moss)", "var(--gold)"];
 
 export function CompareView({ options, selected: initial, data: initialData, sens, personaLabels, all }: {
   options: { iso3: string; name: string }[]; selected: string[]; data: CompareCountry[];
