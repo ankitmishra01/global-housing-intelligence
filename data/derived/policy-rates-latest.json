@@ -1,0 +1,9 @@
+[
+  {
+    "country": "CAN",
+    "rate": 2.75,
+    "date": "2026-12-21",
+    "source": "Bank of Canada, target for the overnight rate (Valet series V39079)",
+    "url": "https://www.bankofcanada.ca/valet/observations/V39079/json?recent=5"
+  }
+]

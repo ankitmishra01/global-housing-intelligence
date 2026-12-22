@@ -54,9 +54,8 @@ export function CompareView({ options, selected: initial, data: initialData, sen
   const chart = (key: "price" | "rent", title: string) => {
     const withData = shifted.filter((c) => c[key].length);
     return (
-      <div className="panel">
-        <p className="eyebrow">{key === "price" ? "Buy" : "Rent"}</p>
-        <h3 className="display" style={{ margin: "4px 0 8px", fontSize: 22 }}>{title}</h3>
+      <div className="card">
+        <div className="card__head"><h3 className="card__title">{title}</h3><span className="card__meta">{key === "price" ? "Buy" : "Rent"} · median, today = 100</span></div>
         {withData.length ? (
           <div className="chart">
             <ResponsiveContainer>
@@ -72,14 +71,13 @@ export function CompareView({ options, selected: initial, data: initialData, sen
             </ResponsiveContainer>
           </div>
         ) : <p className="note">None of the selected countries has a rent index.</p>}
-        <p className="note">Median real index, today = 100.</p>
       </div>
     );
   };
 
   return (
     <>
-      <div className="panel" style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "end" }}>
+      <div className="card toolbar">
         <div className="chips">
           {data.map((c) => (
             <button key={c.iso3} className="chip" aria-pressed="true" onClick={() => selected.length > 2 && update(selected.filter((s) => s !== c.iso3))} title={selected.length > 2 ? "Remove" : "Keep at least two"}>
@@ -99,8 +97,8 @@ export function CompareView({ options, selected: initial, data: initialData, sen
 
       <section className="section">
         <div className="toggle">
-          <p className="eyebrow">Interest-rate toggle</p>
-          <div className="toggle__row" style={{ marginTop: 8 }}>
+          <div className="card__head"><h3 className="card__title">What if rates move?</h3><span className="card__meta">same move for every country</span></div>
+          <div className="toggle__row">
             <span className="toggle__value num">{delta > 0 ? "+" : ""}{delta.toFixed(2)} pp</span>
             <input type="range" min={-3} max={3} step={0.25} value={delta} onChange={(e) => setDelta(Number(e.target.value))} aria-label="Change in interest rates, percentage points" />
             <div className="chips">{[-2, -1, 0, 1, 2].map((v) => <button key={v} className="chip" aria-pressed={delta === v} onClick={() => setDelta(v)}>{v > 0 ? `+${v}` : v}</button>)}</div>
@@ -116,7 +114,7 @@ export function CompareView({ options, selected: initial, data: initialData, sen
 
       <section className="section">
         <div className="table-wrap">
-          <table>
+          <table className="data-table">
             <thead>
               <tr>
                 <th>Measure</th>
@@ -133,13 +131,13 @@ export function CompareView({ options, selected: initial, data: initialData, sen
                 { label: "Mortgage rate", get: (c: CompareCountry) => (c.mortgage != null ? `${fmt(c.mortgage + delta, 2)}%` : "–") },
                 ...PERSONA_ORDER.map((k) => ({ label: `${personaLabels[k] ?? k} index`, get: (c: CompareCountry) => (c.personas[k] != null ? c.personas[k]!.toFixed(0) : "–") })),
                 { label: "Risk flags", get: (c: CompareCountry) => String(c.flags) },
-              ].map((row) => (
+              ].filter((row) => shifted.some((c) => row.get(c) !== "–")).map((row) => (
                 <tr key={row.label}><td>{row.label}</td>{shifted.map((c) => <td key={c.iso3} className="r num">{row.get(c)}</td>)}</tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="note" style={{ marginTop: 8 }}>Persona scores are shown at current rates; the country pages recompute them under the toggle. Price-to-rent is not rate-adjusted here.</p>
+        <p className="note table-note">Persona scores are shown at current rates; the country pages recompute them under the toggle. Price-to-rent is not rate-adjusted here.</p>
       </section>
     </>
   );

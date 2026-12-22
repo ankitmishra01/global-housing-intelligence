@@ -72,7 +72,7 @@ export default async function Overview() {
           <div key={block.title}>
             <div className="section-title"><h2>{block.title}</h2></div>
             <div className="table-wrap">
-              <table>
+              <table className="data-table">
                 <thead><tr><th>Country</th><th className="r">Real price, 10y</th><th className="r">80% range</th><th className="r">Real rent, 10y</th></tr></thead>
                 <tbody>{block.rows.map((p) => (
                   <tr key={p.country}>
@@ -108,7 +108,7 @@ export default async function Overview() {
       <section className="section">
         <div className="section-title"><div><p className="eyebrow">Risk register</p><h2>Rule-based flags</h2></div><Link className="link" href="/methodology#flags">Thresholds →</Link></div>
         <div className="table-wrap">
-          <table>
+          <table className="data-table">
             <thead><tr><th>Country</th><th>Flag</th><th className="r">Reading</th><th>As of</th></tr></thead>
             <tbody>{allFlags.slice(0, 20).map((f) => (
               <tr key={`${f.country}${f.flag}`}><td><Link href={`/countries/${f.country}`}>{byIso[f.country]?.name ?? f.country}</Link></td><td>{run.summary.flagRules[f.flag]?.label}</td><td className="r">{f.value.toFixed(1)}</td><td className="mono">{f.as_of}</td></tr>

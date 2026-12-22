@@ -8,7 +8,7 @@ import { NarrativeProse } from "@/components/narrative-prose";
 import { buildNarrativeInput } from "@/lib/narrative-input";
 import { buildCountryNarrative, names } from "../../../../lib/engine/narrative.js";
 import { liveSignals } from "@/lib/signals-view";
-import { applyLive, citySummaries, countryTrackRecord, regionsFor, country, countryPanel, contexts, flags, latestRun, liveShifts, liveState, nationalObservations, personaRows, projections, rebased, sensitivities, indicatorLabels, type IndexComponent, type LiveShift, type Projection, type Sensitivity, type Context } from "@/lib/data";
+import { applyLive, citySummaries, countryTrackRecord, regionsFor, country, countryPanel, contexts, flags, latestRun, liveShifts, liveState, nationalObservations, personaRows, projections, rebased, sensitivities, indicatorLabels, newerPolicyReading, type IndexComponent, type LiveShift, type LiveState, type Projection, type Sensitivity, type Context } from "@/lib/data";
 import { flagEmoji, fmt, money, TYPE_LABELS, signedNum } from "@/lib/labels";
 import type { Band, SensMap } from "@/lib/toggle";
 
@@ -74,7 +74,13 @@ export default async function CountryPage({ params }: { params: Promise<{ iso3: 
   const euroProxy = ctx && ctx.policy_rate == null && EURO_AREA.has(iso3) ? ctxs.find((x) => x.country === "DEU") : undefined;
   const [proxyLive, proxyObs] = euroProxy ? await Promise.all([liveState("DEU"), nationalObservations("DEU")]) : [null, []];
   const rateCtx = euroProxy && ctx ? { ...ctx, policy_rate: euroProxy.policy_rate, policy_rate_as_of: euroProxy.policy_rate_as_of } : ctx;
-  const rateLive = proxyLive && live ? { ...live, policy_rate_now: proxyLive.policy_rate_now, policy_rate_date: proxyLive.policy_rate_date } : live;
+  const liveRate = proxyLive && live ? { ...live, policy_rate_now: proxyLive.policy_rate_now, policy_rate_date: proxyLive.policy_rate_date } : live;
+  // An official decision published after the run and the last live job (data/derived/policy-rates-latest.json)
+  // stands in for the daily live reading: rate only, no live shift, so the projections are unchanged.
+  const official = rateCtx ? newerPolicyReading(euroProxy ? "DEU" : iso3, [rateCtx.policy_rate_as_of, liveRate?.policy_rate_date].filter(Boolean).sort().at(-1)) : null;
+  const rateLive: LiveState | null = official
+    ? { ...(liveRate ?? { country: iso3, as_of: official.date, run_id: run?.id ?? "", policy_rate_origin: null, rate_delta: null, events: [], shift10_price: null, shift10_rent: null, explanation: [] }), policy_rate_now: official.rate, policy_rate_date: official.date }
+    : liveRate;
   // Today's policy rate: the daily live reading when it is newer than the monthly series in the run.
   const liveRateNewer = !!(rateCtx && rateLive?.policy_rate_now != null && rateLive.policy_rate_date && (!rateCtx.policy_rate_as_of || rateLive.policy_rate_date.slice(0, 7) > rateCtx.policy_rate_as_of));
   const rateNow = rateCtx ? {
@@ -192,33 +198,33 @@ export default async function CountryPage({ params }: { params: Promise<{ iso3: 
         {cities.length ? <Link className="chip" href={`/countries/${iso3}/cities`}>{cities.length} {cities.length === 1 ? "region" : "cities and regions"}</Link> : null}
       </nav>
 
+      {/* The key figures live in the hero strip above; the brief card carries the one-line headline and the risk flags. */}
       <section className="brief-card" aria-label="Country brief">
         <h2 className="brief-card__headline">{narrative.headline}</h2>
         <p className="brief-card__meta">Data {dataYear}{rateNow?.asOf ? `, rates as of ${rateNow.asOf}` : ""}{live?.as_of ? `, live adjustments ${live.as_of}` : ""}</p>
-        <div className="brief-kpis">
-          {narrative.kpis.map((k) => <div key={k.label}><span>{k.label}</span><strong className="num">{k.value}</strong><small>{k.period}</small></div>)}
-        </div>
-      </section>
-
-      {myFlags.length ? (
-        <section className="section">
-          <div className="grid-3">
-            {myFlags.map((f) => (
-              <div key={f.flag} className="flag-card">
-                <p className="flag-card__label">{run?.summary.flagRules[f.flag]?.label}</p>
-                <p className="flag-card__meta">Reading {fmt(f.value)} against a threshold of {f.threshold} · {f.as_of}</p>
-              </div>
-            ))}
+        {myFlags.length ? (
+          <div className="flag-strip">
+            <span className="flag-strip__label">{myFlags.length} risk flag{myFlags.length > 1 ? "s" : ""}</span>
+            <ul className="flag-strip__chips">
+              {myFlags.map((f) => <li key={f.flag} className="flag-chip" title={run?.summary.flagRules[f.flag]?.label}>{FLAG_SHORT[f.flag] ?? run?.summary.flagRules[f.flag]?.label ?? f.flag}<b className="num">{fmt(f.value)}</b></li>)}
+            </ul>
+            <details className="disclosure disclosure--compact flag-strip__detail">
+              <summary>What the flags mean</summary>
+              <table className="data-table flag-table">
+                <thead><tr><th>Flag</th><th className="r">Reading</th><th className="r">Threshold</th><th className="r">As of</th></tr></thead>
+                <tbody>{myFlags.map((f) => <tr key={f.flag}><td>{run?.summary.flagRules[f.flag]?.label ?? f.flag}</td><td className="r num">{fmt(f.value)}</td><td className="r num">{f.threshold}</td><td className="r num">{f.as_of}</td></tr>)}</tbody>
+              </table>
+            </details>
           </div>
-        </section>
-      ) : null}
+        ) : null}
+      </section>
 
       {explorer ? <CountryExplorer {...explorer} /> : narrative.sections.map((sec) => (
         <section key={sec.id} className={`section brief-section${sec.chart === "drivers" && drivers.length ? "" : " brief-section--full"}`}>
-          <NarrativeProse title={sec.title} paragraphs={sec.paragraphs} sources={sec.sources} />
+          <NarrativeProse title={sec.title} paragraphs={sec.paragraphs} sources={sec.sources} collapse />
           {sec.chart === "drivers" && drivers.length ? (
             <div className="brief-section__chart table-wrap">
-              <table>
+              <table className="data-table">
                 <thead><tr><th>Driver</th><th className="r">Latest</th><th>Year</th></tr></thead>
                 <tbody>{drivers.map(({ k, o }) => <tr key={k}><td>{labels[k]?.label ?? k}</td><td className="r">{o!.value > 1000 ? money(o!.value) : fmt(o!.value, 2)}</td><td className="mono">{o!.period}</td></tr>)}</tbody>
               </table>
@@ -234,10 +240,10 @@ export default async function CountryPage({ params }: { params: Promise<{ iso3: 
             <p>Pseudo-out-of-sample backtest: 1-year real price projections made at past dates with only the data available then, against what happened. <Link className="link" href="/track-record">All countries</Link></p>
           </div>
           <div className="grid-2">
-            <div className="panel"><PredictedActualLine points={record.points} label={`${c.name}: projected versus actual 1-year real price change`} /></div>
-            <div className="grid-2" style={{ alignContent: "start" }}>
-              <div className="persona-card"><h3>Average miss</h3><div className="score num">{fmt(record.mae, 1)}</div><p>percentage points of real price change, 1 year ahead</p></div>
-              <div className="persona-card"><h3>Right direction</h3><div className="score num">{Math.round(record.hit * 100)}%</div><p>of {record.n} forecasts got up or down right ({record.first + 1}–{record.last + 1})</p></div>
+            <div className="card"><PredictedActualLine points={record.points} label={`${c.name}: projected versus actual 1-year real price change`} /></div>
+            <div className="tile-grid tile-grid--2">
+              <div className="tile"><h4 className="tile__label">Average miss</h4><div className="tile__value num">{fmt(record.mae, 1)}<small>pp</small></div><p className="tile__note">percentage points of real price change, 1 year ahead</p></div>
+              <div className="tile"><h4 className="tile__label">Right direction</h4><div className="tile__value num">{Math.round(record.hit * 100)}%</div><p className="tile__note">of {record.n} forecasts got up or down right ({record.first + 1}–{record.last + 1})</p></div>
             </div>
           </div>
         </section>
@@ -249,7 +255,7 @@ export default async function CountryPage({ params }: { params: Promise<{ iso3: 
         <section className="section">
           <div className="section-title"><div><p className="eyebrow">National agency data</p><h2>From the country&apos;s own housing agencies</h2></div><p>Latest annual readings in local currency, straight from the national source.</p></div>
           {nationalTop.length ? <div className="table-wrap">
-            <table>
+            <table className="data-table">
               <thead><tr><th>Measure</th><th>Type</th><th className="r">Latest</th><th>Year</th><th>Source</th></tr></thead>
               <tbody>{nationalTop.map((o) => (
                 <tr key={`${o.indicator}|${o.dwelling_type}`}><td>{labels[o.indicator]?.label ?? o.indicator}</td><td>{o.dwelling_type ? TYPE_LABELS[o.dwelling_type] ?? o.dwelling_type : "All"}</td>
@@ -264,7 +270,7 @@ export default async function CountryPage({ params }: { params: Promise<{ iso3: 
         <section className="section" id="regions">
           <div className="section-title"><div><p className="eyebrow">Cities and regions</p><h2>{cities.length} {cities.length === 1 ? "city or region" : "cities and regions"} with their own data</h2></div><p>Published by national agencies and research providers. <Link className="link" href={`/countries/${iso3}/cities`}>See all {cities.length}, sortable</Link></p></div>
           <div className="table-wrap">
-            <table>
+            <table className="data-table">
               <thead><tr><th>City or region</th><th className="r">Price</th><th className="r">1y change</th><th className="r">5y change</th><th className="r">Rent</th><th className="r">Vacancy</th></tr></thead>
               <tbody>{topCities(cities).map((c) => (
                 <tr key={c.slug}>
@@ -286,7 +292,7 @@ export default async function CountryPage({ params }: { params: Promise<{ iso3: 
         <div className="section-title"><div><p className="eyebrow">Drivers</p><h2>What moves housing here</h2></div><p>Latest annual readings from the World Bank, IMF, BIS and OECD.</p></div>
         {drivers.length ? (
           <div className="table-wrap">
-            <table>
+            <table className="data-table">
               <thead><tr><th>Driver</th><th className="r">Latest</th><th>Unit</th><th>Year</th><th>Source</th></tr></thead>
               <tbody>{drivers.map(({ k, o }) => (
                 <tr key={k}><td>{labels[k]?.label ?? k}</td><td className="r">{o!.value > 1000 ? money(o!.value) : fmt(o!.value, 2)}</td><td className="note">{labels[k]?.unit}</td><td className="mono">{o!.period}</td><td className="note">{o!.source}</td></tr>
@@ -300,6 +306,8 @@ export default async function CountryPage({ params }: { params: Promise<{ iso3: 
 }
 
 type Ctx = NonNullable<Awaited<ReturnType<typeof contexts>>[number]>;
+// Short chip labels for the risk flags; the full rule is in the tooltip and the flag table.
+const FLAG_SHORT: Record<string, string> = { PTI_HIGH: "Price-to-income high", PTR_HIGH: "Price-to-rent high", PRICES_HOT: "Prices running hot", CREDIT_GAP: "Credit gap", RENT_OUTPACING: "Rents outpacing GDP", UNEMPLOYMENT_RISING: "Unemployment rising", WAGE_STAGNATION: "Wages stagnant", MORTGAGE_STRESS: "Mortgage stress", DEBT_SERVICE_HIGH: "Debt service high" };
 const STRESS_NAMES: Record<string, string> = { mortgageToIncome: "Mortgage / income", ptiVsHistory: "Price-to-income vs history", debtServiceGap: "Debt service vs average", unemploymentChange12m: "Unemployment change, 12m", realWageGrowth3y: "Real wage growth, 3y", hhDebt: "Household debt % GDP" };
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
@@ -316,25 +324,28 @@ function AffordabilitySection({ ctx }: { ctx: Ctx; disclaimer?: string }) {
     { label: "Real wage growth (3y avg)", value: num(a.realWageGrowth3y) != null ? `${signedNum(num(a.realWageGrowth3y)!, 1)}%` : "–", note: a.wageStagnation ? "Stagnant: 0.5% a year or less (OECD)" : "OECD average annual wages, constant prices", warn: !!a.wageStagnation },
     { label: "Household debt", value: num(a.hhDebt) != null ? `${num(a.hhDebt)!.toFixed(0)}% of GDP` : "–", note: "BIS credit to households" },
   ];
+  // Measures with no reading for this economy are left out, and the grid takes 3 or 4 columns so rows stay full.
+  const shown = tiles.filter((t) => t.value !== "–");
+  const cols = shown.length % 4 && !(shown.length % 3) ? " tile-grid--3" : "";
   return (
     <section className="section">
       <div className="section-title">
         <div><p className="eyebrow">Affordability and mortgage stress</p><h2>Can households carry it?</h2></div>
         <p>Income ratios, debt service, unemployment and wages. Rising unemployment, stagnant wages and high debt service raise mortgage stress and pull the buyer and investor signals down.</p>
       </div>
-      <div className="grid-4">
-        {tiles.map((t) => (
-          <div key={t.label} className="persona-card" style={t.warn ? { borderColor: "var(--neg)" } : undefined}>
-            <h3>{t.label}</h3>
-            <div className="score num" style={{ fontSize: 28 }}>{t.value}</div>
-            {t.note ? <p>{t.note}</p> : null}
+      {shown.length ? <div className={`tile-grid${cols}`}>
+        {shown.map((t) => (
+          <div key={t.label} className={`tile${t.warn ? " tile--warn" : ""}`}>
+            <h4 className="tile__label">{t.label}</h4>
+            <div className="tile__value num">{t.value}</div>
+            {t.note ? <p className="tile__note">{t.note}</p> : null}
           </div>
         ))}
-      </div>
+      </div> : <p className="note">No affordability measures are published for this economy.</p>}
       {stress ? (
-        <div className="panel" style={{ marginTop: 16 }}>
-          <p className="eyebrow">Mortgage stress index</p>
-          <p style={{ margin: "4px 0" }}><strong className="num display" style={{ fontSize: 36 }}>{stress.score.toFixed(0)}</strong><span className="note"> / 100 · rank {stress.rank} of the economies with enough data (higher is more stress)</span></p>
+        <div className="card stress-card">
+          <div className="card__head"><h3 className="card__title">Mortgage stress index</h3><span className="card__meta">higher is more stress</span></div>
+          <p className="stress-card__score"><strong className="num">{stress.score.toFixed(0)}</strong><span className="note"> / 100 · rank {stress.rank} of the economies with enough data</span></p>
           <div className="meter"><i style={{ width: `${stress.score}%`, background: stress.score >= 75 ? "var(--neg)" : "var(--accent)" }} /></div>
           <p className="note">{stress.components.filter((c) => c.percentile != null).map((c) => `${STRESS_NAMES[c.basis] ?? c.basis}: ${c.value} (${Math.round(c.percentile!)}th percentile)`).join(" · ")}</p>
         </div>

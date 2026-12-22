@@ -1,5 +1,5 @@
 import "server-only";
-import { backtests, contexts, countries, flags, latestRun, personaRows, projections, sensitivities } from "@/lib/data";
+import { backtests, contexts, countries, flags, latestRun, personaRows, projections, sensitivities, withLatestPolicy } from "@/lib/data";
 import { TYPE_LABELS } from "@/lib/labels";
 
 // Facts are pre-formatted as percentage changes so the model can restate them
@@ -18,7 +18,8 @@ export async function buildFacts(iso3?: string): Promise<string[] | null> {
     const c = list.find((x) => x.iso3 === iso3);
     if (!c) return facts;
     facts.push(`${c.name} (${iso3}): Tier ${c.tier}${c.tier === 2 ? " - no official house price index, so no price or rent projections exist" : ""}${c.has_rent ? ", has a rent index" : ", no rent index"}.`);
-    const ctx = ctxs.find((x) => x.country === iso3);
+    const raw = ctxs.find((x) => x.country === iso3);
+    const ctx = raw ? withLatestPolicy(raw) : raw;
     if (ctx) {
       facts.push(`${c.name} projection origin year ${ctx.origin_year}${ctx.rent_origin_year ? `; rent origin year ${ctx.rent_origin_year}` : ""}.`);
       if (ctx.policy_rate != null) facts.push(`${c.name} policy rate ${ctx.policy_rate.toFixed(2)}% (${ctx.policy_rate_as_of}).`);

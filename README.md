@@ -27,7 +27,7 @@ Figures read from the site's database (projection run of 4 December 2026), as sh
 | Two-bedroom rent in the largest metros | Vancouver $2,364 · Toronto $2,045 · Calgary $1,908 · Ottawa-Gatineau $1,757 · Montréal $1,346 a month (average) | CMHC Rental Market Survey, Statistics Canada table 34-10-0133 | 2025 |
 | Rent as a share of income | **22.3%**: that rent × 12 against a median income of $86,000 | Statistics Canada table 11-10-0190, median total income of economic families and persons not in an economic family | rent 2025, income 2024 |
 | Rental vacancy rate | **3.3%**, up from 1.6% in 2023 | CMHC Rental Market Survey, Statistics Canada table 34-10-0127 | 2025 |
-| 5-year conventional mortgage rate | **6.19%** (policy rate 2.50%) | Bank of Canada; policy rate via BIS | mortgage Dec 2026, policy rate Nov 2026 |
+| 5-year conventional mortgage rate | **6.19%** (policy rate 2.75%) | Bank of Canada (mortgage rate; target for the overnight rate, Valet V39079) | mortgage Dec 2026, policy rate 2026-12-21 |
 | Real wage growth | **+0.3% a year**, three-year average | OECD average annual wages, constant prices | 2025 |
 | Real house prices, next 10 years (model projection) | **+19.3%**, with an 80% range from −12.7% to +93.8% | This project's backtested model; method on [`/methodology`](https://ankitmishra01.github.io/global-housing-intelligence/methodology/) | from 2025 |
 

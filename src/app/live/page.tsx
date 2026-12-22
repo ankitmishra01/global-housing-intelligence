@@ -34,7 +34,7 @@ export default async function LivePage() {
         <div className="section-title"><div><p className="eyebrow">Active events</p><h2>Applied to projections now</h2></div><p>Detected automatically. Each one applies the typical effect of its event class, measured on past episodes.</p></div>
         {active.length ? (
           <div className="table-wrap">
-            <table>
+            <table className="data-table">
               <thead><tr><th>Country</th><th>Event</th><th>Since</th><th className="r">Intensity</th><th className="r">Typical 3y price effect</th><th>Evidence</th></tr></thead>
               <tbody>{active.map((e) => {
                 const l = lib(e.class, "real_price", 3);
@@ -57,7 +57,7 @@ export default async function LivePage() {
       <section className="section">
         <div className="section-title"><div><p className="eyebrow">Biggest moves</p><h2>Live change to the 10-year real price path</h2></div><p>Rate changes since the projection origin plus active events.</p></div>
         <div className="table-wrap">
-          <table>
+          <table className="data-table">
             <thead><tr><th>Country</th><th className="r">Policy rate now</th><th className="r">At origin</th><th className="r">10y price shift</th><th className="r">10y rent shift</th><th>Why</th></tr></thead>
             <tbody>{moved.slice(0, 30).map((s) => (
               <tr key={s.country}>
@@ -77,7 +77,7 @@ export default async function LivePage() {
         <div>
           <div className="section-title"><div><p className="eyebrow">Change log</p><h2>Timeline</h2></div></div>
           <div className="table-wrap">
-            <table>
+            <table className="data-table">
               <thead><tr><th>Date</th><th>Country</th><th>Change</th></tr></thead>
               <tbody>{log.length ? log.map((l) => (
                 <tr key={l.id}><td className="mono">{l.date}</td><td>{byIso[l.country]?.name ?? l.country}</td><td>{l.message}{l.delta10 != null ? <span className="note"> ({pct(toPct(l.delta10))} on 10y)</span> : null}</td></tr>
@@ -88,7 +88,7 @@ export default async function LivePage() {
         <div>
           <div className="section-title"><div><p className="eyebrow">Event library</p><h2>How past events moved housing</h2></div></div>
           <div className="table-wrap">
-            <table>
+            <table className="data-table">
               <thead><tr><th>Event class</th><th className="r">Price 1y</th><th className="r">Price 3y</th><th className="r">Rent 3y</th><th className="r">Episodes</th></tr></thead>
               <tbody>{[...new Set(library.map((r) => r.class))].map((cls) => (
                 <tr key={cls}>
@@ -102,9 +102,9 @@ export default async function LivePage() {
             </table>
             <p className="note" style={{ padding: "0 12px 10px" }}>Real price and rent moves versus what the model expected just before each episode, shrunk toward zero when episodes are few. <Link className="link" href="/methodology">Method</Link></p>
           </div>
-          <div className="section-title" style={{ marginTop: 28 }}><h2 style={{ fontSize: 20 }}>Recently seen</h2></div>
+          <div className="section-title section-title--spaced"><h2>Recently seen</h2></div>
           <div className="table-wrap">
-            <table>
+            <table className="data-table">
               <thead><tr><th>Country</th><th>Event</th><th>Status</th><th>Last seen</th></tr></thead>
               <tbody>{recent.slice(0, 20).map((e) => <tr key={e.id}><td>{byIso[e.country]?.name ?? e.country}</td><td>{EVENT_LABELS[e.class] ?? e.class}</td><td><span className={`badge ${e.status === "active" ? "badge--flag" : ""}`}>{e.status}</span></td><td className="mono">{e.last_seen}</td></tr>)}</tbody>
             </table>

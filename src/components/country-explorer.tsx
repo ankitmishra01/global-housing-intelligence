@@ -3,7 +3,8 @@ import { useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { FanChart } from "./fan-chart";
 import { SeriesChart } from "./series-chart";
-import { NarrativeProse, type ProseSource } from "./narrative-prose";
+import { NarrativeProse, splitLead, SourceList, type ProseSource } from "./narrative-prose";
+import { runs } from "../../lib/engine/narrative.js";
 import { DriversChart, type DriverBreakdown } from "./drivers-chart";
 import { rewriteRateSection } from "../../lib/engine/narrative.js";
 import { shiftBand, monthlyPayment, type Band, type SensMap } from "@/lib/toggle";
@@ -45,6 +46,7 @@ const PRESETS = [
 ];
 
 const at = (rows: Band[], h: number) => rows.find((r) => r.horizon === h);
+const rich = (text: string) => runs(text).map((r: { bold: boolean; text: string }, j: number) => (r.bold ? <strong key={j}>{r.text}</strong> : <span key={j}>{r.text}</span>));
 
 export function CountryExplorer(p: ExplorerProps) {
   const [delta, setDelta] = useState(0);
@@ -104,74 +106,66 @@ export function CountryExplorer(p: ExplorerProps) {
   }, [delta, p.rateInput, p.bands, priceSens, p.sens.real_rent]);
 
   const toggleBlock = (
-    <div className="toggle" aria-labelledby="rate-heading">
-      <div className="section-title" style={{ marginBottom: 8 }}>
-        <div>
-          <p className="eyebrow">Interest-rate toggle</p>
-          <h2 id="rate-heading" className="display" style={{ fontSize: 22, margin: "2px 0 0", color: "#fff" }}>What if rates move?</h2>
-        </div>
-        <p>
-          Policy rate {p.rates.policy != null ? `${fmt(p.rates.policy, 2)}%` : "n/a"}{p.rates.policyAsOf ? ` (${p.rates.policyAsOf})` : ""}, mortgage rate{" "}
-          {p.rates.mortgage != null ? `${fmt(p.rates.mortgage, 2)}%` : "n/a"} {p.rates.mortgageSource ? `(${p.rates.mortgageSource})` : ""}
-        </p>
+    <div className="toggle" role="group" aria-labelledby="rate-heading">
+      <div className="card__head">
+        <h3 id="rate-heading" className="card__title">What if rates move?</h3>
+        <span className="card__meta">sustained move from today</span>
       </div>
+      <dl className="toggle-rates">
+        <div><dt>Policy rate</dt><dd className="num">{p.rates.policy != null ? `${fmt(p.rates.policy, 2)}%` : "n/a"}</dd>{p.rates.policyAsOf ? <small>{p.rates.policyAsOf}</small> : null}</div>
+        <div><dt>Mortgage rate</dt><dd className="num">{p.rates.mortgage != null ? `${fmt(p.rates.mortgage, 2)}%` : "n/a"}</dd>{p.rates.mortgageSource ? <small>{p.rates.mortgageSource}</small> : null}</div>
+      </dl>
       <div className="toggle__row">
         <span className="toggle__value num">{delta > 0 ? "+" : ""}{delta.toFixed(2)} pp</span>
         <input type="range" min={-3} max={3} step={0.25} value={delta} onChange={(e) => setDelta(Number(e.target.value))} aria-label="Change in interest rates, percentage points" />
       </div>
-      <div className="chips" role="group" aria-label="Rate presets" style={{ marginTop: 10 }}>
+      <div className="chips" role="group" aria-label="Rate presets">
         {PRESETS.map((pr) => <button key={pr.label} className="chip" aria-pressed={delta === pr.value} onClick={() => setDelta(pr.value)}>{pr.label}</button>)}
       </div>
-      <div className="toggle__row" style={{ marginTop: 12, justifyContent: "space-between" }}>
-        <div className="chips" role="group" aria-label="Real or nominal">
-          <button className="chip" aria-pressed={!nominal} onClick={() => setNominal(false)}>Real (after inflation)</button>
-          <button className="chip" aria-pressed={nominal} onClick={() => setNominal(true)}>Nominal</button>
-        </div>
+      <div className="chips" role="group" aria-label="Real or nominal">
+        <button className="chip" aria-pressed={!nominal} onClick={() => setNominal(false)}>Real (after inflation)</button>
+        <button className="chip" aria-pressed={nominal} onClick={() => setNominal(true)}>Nominal</button>
       </div>
       <dl className="toggle-readout">
         <div><dt>Real price, 10y</dt><dd className="num">{pct(p10 ? p10.median - 100 : null)} {moved(p10?.median, bp10)}</dd></div>
         <div><dt>Real price, 3y</dt><dd className="num">{pct(p3 ? p3.median - 100 : null)} {moved(p3?.median, bp3)}</dd></div>
         {rentBands.length ? <div><dt>Real rent, 10y</dt><dd className="num">{pct(r10 ? r10.median - 100 : null)} {moved(r10?.median, br10)}</dd></div> : null}
       </dl>
-      <p className="note" style={{ marginTop: 10 }}>A sustained move of this size from today, applied to this country&apos;s model-implied sensitivity. {p.sensScope} Bands widen with the sensitivity&apos;s uncertainty.</p>
-      {!p.sensNotes.priceValid ? <p className="disabled-note" style={{ marginTop: 12 }}>The rate effect on prices is switched off this run: {p.sensNotes.price}</p> : null}
+      <p className="note">A sustained move of this size from today, applied to this country&apos;s model-implied sensitivity. {p.sensScope} Bands widen with the sensitivity&apos;s uncertainty.</p>
+      {!p.sensNotes.priceValid ? <p className="disabled-note">The rate effect on prices is switched off this run: {p.sensNotes.price}</p> : null}
     </div>
   );
 
   const priceBlock = (
-    <div className="panel">
-      <p className="eyebrow">Buy</p>
-      <h3 className="display" style={{ margin: "4px 0 2px", fontSize: 19, color: "var(--line)" }}>House prices, 10-year outlook</h3>
-      <p className="note">10-year {unit} change: <strong className={p10 && p10.median >= 100 ? "pos" : "neg"}>{pct(p10 ? p10.median - 100 : null)}</strong> {moved(p10?.median, bp10)} (80% range {pct(p10 ? p10.p10 - 100 : null)} to {pct(p10 ? p10.p90 - 100 : null)}), 3-year {pct(p3 ? p3.median - 100 : null)} {moved(p3?.median, bp3)}</p>
+    <div className="chart-block">
+      <p className="note chart-block__stat">10-year {unit} change: <strong className={p10 && p10.median >= 100 ? "pos" : "neg"}>{pct(p10 ? p10.median - 100 : null)}</strong> {moved(p10?.median, bp10)} (80% range {pct(p10 ? p10.p10 - 100 : null)} to {pct(p10 ? p10.p90 - 100 : null)}), 3-year {pct(p3 ? p3.median - 100 : null)} {moved(p3?.median, bp3)}</p>
       {priceBands.length ? <FanChart history={p.history.price} bands={priceBands} color="price" label={`${p.name} house price projection`} /> : <p className="empty">No price projection.</p>}
       <p className="note">10-year method: {p.methods.price10}</p>
     </div>
   );
 
   const rentBlock = (
-    <div className="panel">
-      <p className="eyebrow">Rent</p>
-      <h3 className="display" style={{ margin: "4px 0 2px", fontSize: 19, color: "var(--rent)" }}>Rents, 10-year outlook</h3>
+    <div className="chart-block">
       {rentBands.length ? (
         <>
-          <p className="note">10-year {unit} change: <strong>{pct(r10 ? r10.median - 100 : null)}</strong> {moved(r10?.median, br10)} (80% range {pct(r10 ? r10.p10 - 100 : null)} to {pct(r10 ? r10.p90 - 100 : null)})</p>
+          <p className="note chart-block__stat">10-year {unit} change: <strong>{pct(r10 ? r10.median - 100 : null)}</strong> {moved(r10?.median, br10)} (80% range {pct(r10 ? r10.p10 - 100 : null)} to {pct(r10 ? r10.p90 - 100 : null)})</p>
           <FanChart history={p.history.rent} bands={rentBands} color="rent" label={`${p.name} rent projection`} />
           <p className="note">10-year method: {p.methods.rent10}. {p.sensNotes.rent}</p>
         </>
-      ) : <div className="empty"><h2>No rent index</h2><p>This country publishes no rent price index in the OECD dataset, so rents are not projected.</p></div>}
+      ) : <p className="empty-note">No rent index: this country publishes no rent price index in the OECD dataset, so rents are not projected.</p>}
     </div>
   );
 
   const typesBlock = typeKeys.length ? (
-    <div className="panel">
+    <div className="card">
       <div className="chips" role="group" aria-label="Dwelling type">
         {typeKeys.map((t) => <button key={t} className="chip" aria-pressed={type === t} onClick={() => setType(t)}>{TYPE_LABELS[t] ?? t}</button>)}
       </div>
-      <div style={{ marginTop: 12 }}>
+      <div>
         {typeBands.length ? <FanChart history={p.history.types[type] ?? []} bands={typeBands} color="price" label={`${TYPE_LABELS[type]} projection`} /> : null}
       </div>
-      <div className="table-wrap" style={{ marginTop: 12 }}>
-        <table>
+      <div className="table-wrap">
+        <table className="data-table">
           <thead><tr><th>Type</th><th className="r">Last 5y</th><th className="r">3-year</th><th className="r">5-year</th><th className="r">10-year</th></tr></thead>
           <tbody>
             {typeKeys.map((t) => {
@@ -194,9 +188,14 @@ export function CountryExplorer(p: ExplorerProps) {
   ) : null;
 
   const regionsBlock = p.regions?.length ? (
-    <div className="panel">
-      <p className="eyebrow">Cities and regions</p>
-      <div className="chips" style={{ marginTop: 8 }}>{p.regions.map((r) => <Link key={r.slug} className="chip" href={`/countries/${p.iso3}/${r.slug}`}>{r.name}</Link>)}</div>
+    <div className="card">
+      <div className="card__head"><h3 className="card__title">Cities and regions</h3><span className="card__meta">{p.regions.length}</span></div>
+      {p.regions.length > 12 ? (
+        <details className="disclosure disclosure--compact">
+          <summary>Show all {p.regions.length}</summary>
+          <div className="chips chips--regions">{p.regions.map((r) => <Link key={r.slug} className="chip" href={`/countries/${p.iso3}/${r.slug}`}>{r.name}</Link>)}</div>
+        </details>
+      ) : <div className="chips">{p.regions.map((r) => <Link key={r.slug} className="chip" href={`/countries/${p.iso3}/${r.slug}`}>{r.name}</Link>)}</div>}
     </div>
   ) : null;
 
@@ -207,18 +206,18 @@ export function CountryExplorer(p: ExplorerProps) {
         <p>Enter a home price and rent in local currency. The mortgage rate is held at {fmt(rate, 2)}% for the whole horizon; prices and rents follow the nominal median paths.</p>
       </div>
       <div className="grid-2">
-        <div className="panel" style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(2, minmax(0, 1fr))", alignContent: "start" }}>
+        <div className="card calc-form">
           <label className="field">Home price<input inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value.replace(/[^\d.]/g, ""))} placeholder="e.g. 650000" /></label>
           <label className="field">Monthly rent<input inputMode="numeric" value={rent} onChange={(e) => setRent(e.target.value.replace(/[^\d.]/g, ""))} placeholder="e.g. 2400" /></label>
           <label className="field">Down payment %<input inputMode="numeric" value={down} onChange={(e) => setDown(e.target.value.replace(/[^\d.]/g, ""))} /></label>
           <label className="field">Amortisation (years)<input inputMode="numeric" value={term} onChange={(e) => setTerm(e.target.value.replace(/[^\d]/g, ""))} /></label>
-          <p className="note" style={{ gridColumn: "1 / -1", margin: 0 }}>
+          <p className="note calc-form__note">
             {p.calculator.priceLabel ? `Default price: ${p.calculator.priceLabel}. ` : ""}{p.calculator.rentLabel ? `Default rent: ${p.calculator.rentLabel}.` : ""}
             {" "}Payment covers principal and interest only.
           </p>
         </div>
         <div className="table-wrap">
-          <table>
+          <table className="data-table">
             <thead><tr><th>Year</th><th className="r">Home price</th><th className="r">Mortgage / month</th><th className="r">Rent / month</th><th className="r">Owning minus renting</th></tr></thead>
             <tbody>
               {calcRows.map((r) => (
@@ -232,24 +231,24 @@ export function CountryExplorer(p: ExplorerProps) {
               ))}
             </tbody>
           </table>
-          {!p.bands.nominal_rent.length ? <p className="note" style={{ padding: "0 12px 10px" }}>No rent projection for this country; the rent column stays flat at today&apos;s figure only if you enter one.</p> : null}
+          {!p.bands.nominal_rent.length ? <p className="note table-wrap__note">No rent projection for this country; the rent column stays flat at today&apos;s figure only if you enter one.</p> : null}
         </div>
       </div>
     </section>
   );
 
   const personasBlock = (
-    <div className="grid-2">
+    <div className="tile-grid">
       {PERSONA_ORDER.map((k) => {
         const spec = p.personas.specs[k], s = scores[k], base = p.personas.base[k];
         const d = s != null && base != null ? s - base : null;
         return (
-          <article key={k} className="persona-card">
-            <h3>{spec?.label} index</h3>
-            <div className="score num">{s == null ? "–" : s.toFixed(0)}</div>
-            {d != null && Math.abs(d) >= 0.5 ? <div className={`delta ${d > 0 ? "pos" : "neg"}`}>{d > 0 ? "+" : ""}{d.toFixed(1)} vs current rates</div> : <div className="delta" style={{ color: "var(--faint)" }}>at current rates</div>}
+          <article key={k} className="tile">
+            <h4 className="tile__label">{spec?.label} index</h4>
+            <div className="tile__value num">{s == null ? "–" : s.toFixed(0)}<small>/100</small></div>
+            {d != null && Math.abs(d) >= 0.5 ? <div className={`tile__delta ${d > 0 ? "pos" : "neg"}`}>{d > 0 ? "+" : ""}{d.toFixed(1)} vs current rates</div> : <div className="tile__delta">at current rates</div>}
             <div className="meter"><i style={{ width: `${s ?? 0}%` }} /></div>
-            <p>{spec?.question}</p>
+            <p className="tile__note">{spec?.question}</p>
           </article>
         );
       })}
@@ -257,19 +256,24 @@ export function CountryExplorer(p: ExplorerProps) {
   );
 
   const signalsBlock = p.signals && Object.keys(p.signals).length ? (
-    <div className="grid-2">
+    <div className="tile-grid">
       {(["buyer", "seller", "investor", "renter"] as const).map((k) => {
         const sg = p.signals![k];
         if (!sg) return null;
         return (
-          <article key={k} className="persona-card">
-            <h3>{k[0].toUpperCase() + k.slice(1)} signal</h3>
-            <div className={`score ${sg.level > 0 ? "pos" : sg.level < 0 ? "neg" : ""}`} style={{ fontSize: 22 }}>{sg.label}</div>
-            {sg.adjusted ? <p className="delta" style={{ color: "var(--gold)" }}>Adjusted for labour-market and mortgage stress</p> : null}
-            <ul style={{ margin: "8px 0 0", paddingLeft: 16, fontSize: 12.5 }}>
-              {sg.support.map((r) => <li key={r}>{r}</li>)}
-              {sg.oppose.map((r) => <li key={r} style={{ color: "var(--muted)" }}>But: {r}</li>)}
-            </ul>
+          <article key={k} className={`tile tile--${sg.level > 0 ? "pos" : sg.level < 0 ? "neg" : "neutral"}`}>
+            <h4 className="tile__label">{k[0].toUpperCase() + k.slice(1)} signal</h4>
+            <div className={`tile__value tile__value--text ${sg.level > 0 ? "pos" : sg.level < 0 ? "neg" : ""}`}>{sg.label}</div>
+            {sg.adjusted ? <div className="tile__delta warn">Adjusted for labour-market and mortgage stress</div> : null}
+            {sg.support.length || sg.oppose.length ? (
+              <details className="disclosure disclosure--compact">
+                <summary>Why ({sg.support.length + sg.oppose.length})</summary>
+                <ul className="tile__list">
+                  {sg.support.map((r) => <li key={r}>{r}</li>)}
+                  {sg.oppose.map((r) => <li key={r} className="muted">But: {r}</li>)}
+                </ul>
+              </details>
+            ) : null}
           </article>
         );
       })}
@@ -277,8 +281,8 @@ export function CountryExplorer(p: ExplorerProps) {
   ) : null;
 
   const labourBlock = p.labourSeries?.length ? (
-    <div className="panel">
-      <p className="eyebrow">Unemployment and household debt service</p>
+    <div className="card">
+      <div className="card__head"><h3 className="card__title">Unemployment and debt service</h3><span className="card__meta">% · history</span></div>
       <SeriesChart series={p.labourSeries} unit="%" label={`${p.name} unemployment and debt service history`} />
       <p className="note">Unemployment (OECD monthly or IMF annual) and household debt service as a share of income (BIS).</p>
     </div>
@@ -300,27 +304,51 @@ export function CountryExplorer(p: ExplorerProps) {
     rent: rentBlock,
     rates: toggleBlock,
     labour: labourBlock,
-    types: <div style={{ display: "grid", gap: 16 }}>{typesBlock}{regionsBlock}</div>,
+    types: <div className="stack">{typesBlock}{regionsBlock}</div>,
     live: liveBlock,
     drivers: p.drivers ? <DriversChart d={p.drivers} name={p.countryName ?? "This market"} /> : null,
-    signals: <div style={{ display: "grid", gap: 16 }}>{signalsBlock}{personasBlock}{p.signalDisclaimer ? <p className="note">{p.signalDisclaimer}</p> : null}</div>,
+    signals: <div className="stack">{signalsBlock}{personasBlock}{p.signalDisclaimer ? <p className="note">{p.signalDisclaimer}</p> : null}</div>,
   };
 
   if (p.narrative?.sections.length) {
     const ids = new Set(p.narrative.sections.map((s) => s.id));
+    const byId = Object.fromEntries(p.narrative.sections.map((s) => [s.id, s]));
+    const paired = byId.prices && byId.rents ? [byId.prices, byId.rents] : null;
+    // Price and rent outlooks side by side: chart, a two-sentence lead, the rest behind a disclosure.
+    const outlookCard = (sec: NonNullable<typeof paired>[number], tone: "price" | "rent") => {
+      const { summary, rest } = splitLead(sec.paragraphs);
+      return (
+        <article className={`card card--${tone}`} id={`brief-${sec.id}`}>
+          <div className="card__head"><h3 className="card__title">{tone === "price" ? "House prices, 10-year outlook" : "Rents, 10-year outlook"}</h3><span className="card__meta">{tone === "price" ? "Buy" : "Rent"}</span></div>
+          {charts[sec.chart ?? ""] ?? null}
+          <p className="card__lead">{rich(summary)}</p>
+          {rest.length ? <details className="disclosure"><summary>Read the analysis</summary>{rest.map((t, i) => <p key={i}>{rich(t)}</p>)}</details> : null}
+          <SourceList sources={sec.sources} />
+        </article>
+      );
+    };
     return (
       <>
+        {paired ? (
+          <section className="section">
+            <div className="section-title"><div><h2>Ten-year outlook</h2></div><p>Real (after inflation) median projection with 50% and 80% bands. Move the rate toggle below to see the paths respond.</p></div>
+            <div className="pair">{outlookCard(paired[0], "price")}{outlookCard(paired[1], "rent")}</div>
+          </section>
+        ) : null}
+        {paired ? calculatorBlock : null}
         {!ids.has("rates") ? <section className="section">{toggleBlock}</section> : null}
-        {p.narrative.sections.map((sec) => {
+        {p.narrative.sections.filter((sec) => !paired || (sec.id !== "prices" && sec.id !== "rents")).map((sec) => {
           const chart = sec.chart ? charts[sec.chart] : null;
           const paragraphs = sec.id === "rates" && ratePara ? [...ratePara, ...sec.paragraphs] : sec.paragraphs;
+          // The outlook section's signal and index tiles need the full width.
+          const wide = sec.chart === "signals";
           return (
             <div key={sec.id}>
-              <section className={`section brief-section${chart ? "" : " brief-section--full"}`} id={`brief-${sec.id}`}>
-                <NarrativeProse title={sec.title} paragraphs={paragraphs} sources={sec.sources} />
-                {chart ? <div className="brief-section__chart">{chart}</div> : null}
+              <section className={`section brief-section${chart && !wide ? "" : " brief-section--full"}`} id={`brief-${sec.id}`}>
+                <NarrativeProse title={sec.title} paragraphs={paragraphs} sources={sec.sources} collapse />
+                {chart ? <div className={wide ? "brief-section__wide" : "brief-section__chart"}>{chart}</div> : null}
               </section>
-              {sec.id === "rents" ? calculatorBlock : null}
+              {!paired && sec.id === "rents" ? calculatorBlock : null}
             </div>
           );
         })}
@@ -333,7 +361,7 @@ export function CountryExplorer(p: ExplorerProps) {
   return (
     <>
       <section className="section">{toggleBlock}</section>
-      <section className="section grid-2">{priceBlock}{rentBlock}</section>
+      <section className="section pair"><div className="card"><div className="card__head"><h3 className="card__title">House prices, 10-year outlook</h3></div>{priceBlock}</div><div className="card"><div className="card__head"><h3 className="card__title">Rents, 10-year outlook</h3></div>{rentBlock}</div></section>
       {typesBlock ? <section className="section">{typesBlock}</section> : null}
       {calculatorBlock}
       <section className="section">{personasBlock}</section>

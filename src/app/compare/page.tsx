@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CompareView, type CompareCountry } from "@/components/compare-view";
-import { contexts, countries, flags, latestRun, personaRows, projections, sensitivities, type Projection, type Sensitivity } from "@/lib/data";
+import { contexts, countries, flags, latestRun, personaRows, projections, sensitivities, withLatestPolicy, type Projection, type Sensitivity } from "@/lib/data";
 import type { Band, SensMap } from "@/lib/toggle";
 
 export const revalidate = 86400;
@@ -27,7 +27,8 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
 
   const build = (iso3: string): CompareCountry => {
     const c = tier1.find((x) => x.iso3 === iso3)!;
-    const ctx = ctxs.find((x) => x.country === iso3);
+    const raw = ctxs.find((x) => x.country === iso3);
+    const ctx = raw ? withLatestPolicy(raw) : raw;
     return {
       iso3, name: c.name, iso2: c.iso2,
       price: bands(proj, iso3, "real_price"), rent: bands(proj, iso3, "real_rent"), ptr: bands(proj, iso3, "price_to_rent"),

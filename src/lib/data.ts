@@ -2,6 +2,7 @@ import "server-only";
 import notesFallback from "../../data/derived/country-notes.json";
 import runSnapshotFile from "../../data/derived/run-snapshot.json";
 import overlayFile from "../../data/derived/overlay-observations.json";
+import policyRatesFile from "../../data/derived/policy-rates-latest.json";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { connect } from "../../lib/db.js";
@@ -91,6 +92,23 @@ export const contexts = cache(async () => {
     ?? await rows<Omit<Context, "details"> & { details: string }>("SELECT country, origin_year, rent_origin_year, policy_rate, policy_rate_as_of, mortgage_rate, mortgage_rate_source, details FROM country_context WHERE run_id = ?", [run.id]);
   return list.map((r) => ({ ...r, details: JSON.parse(r.details) })) as Context[];
 });
+
+// Official policy rates published after the latest run and after the last live job
+// (data/derived/policy-rates-latest.json, one row per central bank decision, with its source).
+// They stand in for the daily live reading, so the rates strip, hero, toggle and text agree.
+export type PolicyReading = { country: string; rate: number; date: string; source: string; url?: string };
+const policyReadings = (policyRatesFile as unknown as PolicyReading[]) ?? [];
+// The official reading for a country when it is newer than the given as-of (YYYY-MM or a date).
+export function newerPolicyReading(iso3: string, asOf: string | null | undefined): PolicyReading | null {
+  const r = policyReadings.find((x) => x.country === iso3.toUpperCase());
+  if (!r || !Number.isFinite(r.rate)) return null;
+  return !asOf || r.date.slice(0, 7) > asOf.slice(0, 7) || (asOf.length > 7 && r.date > asOf) ? r : null;
+}
+// A context with the newer official policy rate applied (for tables and the rates strip).
+export function withLatestPolicy<T extends { country: string; policy_rate: number | null; policy_rate_as_of: string | null }>(ctx: T): T {
+  const r = newerPolicyReading(ctx.country, ctx.policy_rate_as_of);
+  return r ? { ...ctx, policy_rate: r.rate, policy_rate_as_of: r.date } : ctx;
+}
 
 // Not data-cached: the largest countries (NLD, FRA) exceed the 2 MB cache-item limit, and the
 // pages that read this are prerendered with ISR anyway.

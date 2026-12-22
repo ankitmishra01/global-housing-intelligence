@@ -21,9 +21,15 @@ export function CountryFilter({ rows }: { rows: CountryRow[] }) {
     (tier === "all" || String(r.tier) === tier) &&
     (!rents || r.has_rent) && (!national || r.has_national));
 
+  // Columns with nothing to show for the current filter are left out.
+  const showTypes = shown.some((r) => r.tier === 1 && r.types.length);
+  const showRent = shown.some((r) => r.tier === 1 && r.rent10 != null);
+  const showNational = shown.some((r) => r.has_national);
+  const showIncome = shown.some((r) => r.income_group);
+  const span = 1 + (showRent ? 1 : 0) + (showTypes ? 1 : 0);
   return (
     <>
-      <div className="panel" style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "end" }}>
+      <div className="card toolbar">
         <label className="field" style={{ flex: "1 1 200px" }}>Search<input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Country name or ISO3" /></label>
         <label className="field" style={{ flex: "1 1 200px" }}>Region
           <select value={region} onChange={(e) => setRegion(e.target.value)}>
@@ -39,25 +45,25 @@ export function CountryFilter({ rows }: { rows: CountryRow[] }) {
           <button className="chip" aria-pressed={national} onClick={() => setNational(!national)}>National data</button>
         </div>
       </div>
-      <p className="note">{shown.length} of {rows.length} economies</p>
+      <p className="note table-count">{shown.length} of {rows.length} economies</p>
       <div className="table-wrap">
-        <table>
-          <thead><tr><th>Country</th><th>Region</th><th>Income group</th><th>Tier</th><th className="r">Real price, 10y</th><th className="r">Real rent, 10y</th><th>Dwelling types</th><th>National</th></tr></thead>
+        <table className="data-table">
+          <thead><tr><th>Country</th><th>Region</th>{showIncome ? <th className="th-wrap">Income group</th> : null}<th>Tier</th><th className="r th-wrap">Real price, 10y</th>{showRent ? <th className="r th-wrap">Real rent, 10y</th> : null}{showTypes ? <th className="th-wrap">Dwelling types</th> : null}{showNational ? <th>National</th> : null}</tr></thead>
           <tbody>
             {shown.map((r) => (
               <tr key={r.iso3}>
-                <td><Link href={`/countries/${r.iso3}`}>{flagEmoji(r.iso2)} {r.name}</Link></td>
+                <td className="td-name"><Link href={`/countries/${r.iso3}`}><span aria-hidden="true">{flagEmoji(r.iso2)}</span> {r.name}</Link></td>
                 <td className="note">{r.region}</td>
-                <td className="note">{r.income_group ?? "–"}</td>
+                {showIncome ? <td className="note">{r.income_group ?? "–"}</td> : null}
                 <td><span className={`badge ${r.tier === 1 ? "badge--t1" : ""}`}>Tier {r.tier}</span></td>
                 {r.tier === 1 ? (
                   <>
-                    <td className="r">{pct(r.price10)}</td>
-                    <td className="r">{pct(r.rent10)}</td>
-                    <td className="note">{r.types.length ? r.types.map((t) => TYPE_LABELS[t] ?? t).join(", ") : "–"}</td>
+                    <td className="r num">{pct(r.price10)}</td>
+                    {showRent ? <td className="r num">{pct(r.rent10)}</td> : null}
+                    {showTypes ? <td className="note">{r.types.length ? r.types.map((t) => TYPE_LABELS[t] ?? t).join(", ") : "–"}</td> : null}
                   </>
-                ) : <td colSpan={3} className="note">Drivers only, no official price index</td>}
-                <td>{r.has_national ? <span className="badge">National</span> : null}</td>
+                ) : <td colSpan={span} className="note">Drivers only, no official price index</td>}
+                {showNational ? <td>{r.has_national ? <span className="badge">National</span> : null}</td> : null}
               </tr>
             ))}
           </tbody>

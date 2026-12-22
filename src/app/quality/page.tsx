@@ -38,7 +38,7 @@ export default async function QualityPage() {
             <section key={cat} className="section">
               <div className="section-title"><div><p className="eyebrow">{cat}</p></div></div>
               <div className="table-wrap">
-                <table>
+                <table className="data-table">
                   <thead><tr><th>Status</th><th>Check</th><th>Result</th></tr></thead>
                   <tbody>{checks.filter((c) => c.category === cat).map((c) => (
                     <tr key={c.check_id}><td>{badge(c.severity)}</td><td className="mono" style={{ whiteSpace: "nowrap" }}>{c.check_id}</td><td>{c.summary}</td></tr>
@@ -52,7 +52,7 @@ export default async function QualityPage() {
             <section className="section">
               <div className="section-title"><div><p className="eyebrow">Freshness</p><h2>Latest reading per series</h2></div><p>Allowed lag: annual 22 months, quarterly 9, monthly 5 after the period ends.</p></div>
               <div className="table-wrap">
-                <table>
+                <table className="data-table">
                   <thead><tr><th>Series</th><th>Frequency</th><th>Latest</th><th className="r">Months old</th><th>Status</th></tr></thead>
                   <tbody>{freshness.map((f) => (
                     <tr key={`${f.indicator}${f.frequency}`}><td className="mono">{f.indicator}</td><td>{FREQ[f.frequency] ?? f.frequency}</td><td className="mono">{f.latest}</td><td className="r">{f.monthsOld}</td><td>{badge(f.stale ? "warn" : "pass")}</td></tr>

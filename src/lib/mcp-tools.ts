@@ -2,6 +2,7 @@ import "server-only";
 import {
   activeEvents, applyLive, contexts, countries, country, flags, latestRun, liveShifts, liveState, livePersonaRows, nationalLatest,
   personaRows, projections, recentEvents, sensitivities, type Projection, type Sensitivity,
+  withLatestPolicy,
 } from "./data";
 import { shiftBand, type Band, type SensMap } from "./toggle";
 import { ATTRIBUTION, DISCLAIMER, SITE_URL, clampDelta, pctChange } from "./api-helpers";
@@ -60,7 +61,8 @@ export async function countryOutlook({ iso3 }: { iso3: string }) {
   const base = await meta(`/countries/${c.iso3}`);
   if (c.tier !== 1) return { ...base, country: { iso3: c.iso3, name: c.name, tier: c.tier }, note: "No official house price index is published for this economy in the BIS or OECD datasets, so prices and rents are not projected." };
   const [bands, ctxs, allFlags, live, personas] = await Promise.all([liveBands(c.iso3), contexts(), flags(), liveState(c.iso3), livePersonaRows()]);
-  const ctx = ctxs.find((x) => x.country === c.iso3);
+  const raw = ctxs.find((x) => x.country === c.iso3);
+  const ctx = raw ? withLatestPolicy(raw) : raw;
   const persona = (personas?.rows ?? (await personaRows())).filter((r) => r.country === c.iso3);
   const details = ctx?.details as (NonNullable<typeof ctx>["details"] & { originLabel?: string }) | undefined;
   return {
@@ -97,7 +99,8 @@ export async function rateScenario({ iso3, deltaPp }: { iso3: string; deltaPp: n
   const base = await meta(`/countries/${c.iso3}`);
   if (c.tier !== 1) throw new ToolError(`${c.name} has no official house price index, so there is no projection to shift.`);
   const [bands, ctxs, pooled] = await Promise.all([liveBands(c.iso3), contexts(), sensitivities()]);
-  const ctx = ctxs.find((x) => x.country === c.iso3);
+  const raw = ctxs.find((x) => x.country === c.iso3);
+  const ctx = raw ? withLatestPolicy(raw) : raw;
   const rs = ctx?.details.rateSens as Record<string, unknown> | undefined;
   const priceSens = sensFor("real_price", rs, pooled), rentSens = sensFor("real_rent", rs, pooled), typeSens = sensFor("type_price", rs, pooled);
   const pick = (t: string): SensMap | undefined => (t.includes("rent") ? rentSens : t.startsWith("real_price:") ? typeSens : priceSens);

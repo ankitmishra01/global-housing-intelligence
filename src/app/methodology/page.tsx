@@ -51,7 +51,7 @@ export default async function Methodology() {
       <section className="section">
         <div className="section-title"><div><p className="eyebrow">Sources</p><h2>Where the data comes from</h2></div><p>All public, free APIs, refreshed monthly. International sources give comparability; national agencies add local-currency levels, cities and dwelling types.</p></div>
         <div className="table-wrap">
-          <table>
+          <table className="data-table">
             <thead><tr><th>Source</th><th>Series</th><th>What it provides</th></tr></thead>
             <tbody>{SOURCES.map((s) => (
               <tr key={s.name}><td><a href={s.url} rel="noopener noreferrer" target="_blank">{s.name}</a></td><td className="mono note">{s.series}</td><td>{s.provides}</td></tr>
@@ -65,7 +65,7 @@ export default async function Methodology() {
         <div className="section-title"><div><p className="eyebrow">Model</p><h2>The 10-year projection engine</h2></div></div>
         <div className="grid-2">
           <div className="panel">
-            <h3 style={{ marginTop: 0 }}>What is projected</h3>
+            <h3>What is projected</h3>
             <p>Cumulative real (after-inflation) log growth of three kinds of series: each country&apos;s house price index, its rent index deflated by consumer prices, and each country × dwelling-type price series. Nominal paths add IMF WEO inflation forecasts, held flat after the last WEO year. The price-to-rent path is the ratio of the nominal price and rent paths.</p>
             <h3>How</h3>
             <p>A pooled ridge regression is fitted separately for each horizon (1, 2, 3, 5, 7 and 10 years ahead), predicting growth directly rather than chaining one-year forecasts. Years 4, 6, 8 and 9 are interpolated along the cumulative path. Missing predictors are mean-imputed inside each training window; outcomes are never imputed.</p>
@@ -73,7 +73,7 @@ export default async function Methodology() {
             <ul>{(run?.summary.features ?? []).map((f) => <li key={f}>{f}</li>)}</ul>
           </div>
           <div className="panel">
-            <h3 style={{ marginTop: 0 }}>Baselines and the honesty rule</h3>
+            <h3>Baselines and the honesty rule</h3>
             <p>Three baselines compete with the model: <strong>no real change</strong>, the country&apos;s <strong>historical real trend</strong> (up to 20 prior years), and a <strong>long-run anchor</strong> (up to 30 years of real growth, shrunk toward the cross-country mean). A <strong>blend</strong> of model and anchor, and a shorter-horizon model <strong>held flat</strong> beyond its horizon, are also candidates.</p>
             <p>Rolling-origin backtests run from 1995. At each test year the model is trained only on outcomes already observed by then. The method is chosen on the earlier half of the test years and its error is quoted on the later half it never saw.</p>
             <ul>
@@ -94,7 +94,7 @@ export default async function Methodology() {
         <div className="section-title"><div><p className="eyebrow">Backtests</p><h2>How accurate it has been</h2></div><p>Errors are in cumulative log points × 100 (about percent). Skill is the error reduction against the no-change baseline. Coverage is how often the outcome fell inside the 80% band on held-out years.</p></div>
         {bt.length ? (
           <div className="table-wrap">
-            <table>
+            <table className="data-table">
               <thead><tr><th>Target</th><th className="r">Horizon</th><th>Method shipped</th><th className="r">MAE</th><th className="r">No-change MAE</th><th className="r">Skill</th><th className="r">80% coverage</th><th className="r">Origins</th><th>Status</th></tr></thead>
               <tbody>{bt.map((b) => (
                 <tr key={`${b.target}${b.horizon}`}>
@@ -121,7 +121,7 @@ export default async function Methodology() {
               <h3 style={{ margin: "8px 0" }}>Association (pooled ridge model)</h3>
               {ridge.length ? (
                 <div className="table-wrap">
-                  <table>
+                  <table className="data-table">
                     <thead><tr><th>Target</th><th className="r">Horizon</th><th className="r">Effect per +1pp</th><th>Toggle</th><th>Note</th></tr></thead>
                     <tbody>{ridge.filter((s) => [1, 3, 5, 10].includes(s.horizon)).map((s) => (
                       <tr key={`${s.target}${s.horizon}`}>
@@ -136,7 +136,7 @@ export default async function Methodology() {
               <p className="note" style={{ marginTop: 0 }}>Local projections of quarterly real house prices on the Jarociński–Karadi (2020) monetary-policy shocks, which strip out the information a central bank reveals about the economy. United States with Fed shocks; euro-area members pooled with ECB shocks and country fixed effects. Four lags of price growth and of the shock as controls; Newey–West / Driscoll–Kraay standard errors. The response is scaled to a +1 percentage point policy-rate move by the policy rate&apos;s own peak response to the same shock. The toggle switches to this estimate only where it is statistically clear and the rate response is clearly identified; otherwise the association above is used.</p>
               {causal.length ? (
                 <div className="table-wrap">
-                  <table>
+                  <table className="data-table">
                     <thead><tr><th>Area</th><th className="r">Horizon</th><th className="r">Effect per +1pp</th><th>Used</th><th>Note</th></tr></thead>
                     <tbody>{causal.filter((s) => [1, 2, 3, 5, 10].includes(s.horizon)).map((s) => (
                       <tr key={`${s.target}${s.horizon}`}>
@@ -167,13 +167,13 @@ export default async function Methodology() {
         <div className="section-title"><div><p className="eyebrow">Live layer</p><h2>Daily adjustments from rates and events</h2></div><p>Every morning a cloud job reads policy rates, mortgage rates, news events, disaster alerts, exchange rates and land-registry sales, then adjusts the stored projections.</p></div>
         <div className="grid-2">
           <div className="panel">
-            <h3 style={{ marginTop: 0 }}>Rates</h3>
+            <h3>Rates</h3>
             <p>The change in each country&apos;s policy rate since its projection origin year is applied through the same sensitivity as the rate toggle. Gulf currencies pegged to the US dollar use the US policy rate, labelled as a proxy.</p>
             <h3>Events</h3>
             <p>Armed conflict escalations, regional conflict spillovers, Red-alert natural disasters, currency crises and sales slumps are detected automatically. An event moves a projection only if past episodes of its class show a statistically clear effect (at least 1.64 standard errors) relative to what the model expected; otherwise it is shown without an adjustment. Long-running wars already in the training data apply no extra shift.</p>
           </div>
           <div className="panel">
-            <h3 style={{ marginTop: 0 }}>Sales slumps</h3>
+            <h3>Sales slumps</h3>
             <p>A slump is registered sales over three months at least 25% below a year earlier, and at least 10% below two years earlier so tax-holiday reversals are not counted. Calibrated on {(run?.summary as unknown as { slumpEpisodes?: unknown[] })?.slumpEpisodes?.length ?? "past"} episodes in the UK, the Netherlands and Ireland; the effect is listed on the <Link href="/live">live page</Link>.</p>
             <h3>Scenarios</h3>
             <p>The {process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" ? "scenario builder" : <Link href="/scenario">scenario builder</Link>} combines the rate sensitivity with pooled sensitivities to unemployment, real wages and real GDP growth. Only statistically clear effects count; the others are set to zero and listed. These are model-implied associations, not causal forecasts.</p>
@@ -193,7 +193,7 @@ export default async function Methodology() {
       <section className="section" id="flags">
         <div className="section-title"><div><p className="eyebrow">Risk flags</p><h2>Rule-based thresholds</h2></div></div>
         <div className="table-wrap">
-          <table>
+          <table className="data-table">
             <thead><tr><th>Flag</th><th>Rule</th><th className="r">Threshold</th></tr></thead>
             <tbody>{Object.entries(run?.summary.flagRules ?? {}).map(([k, r]) => <tr key={k}><td className="mono">{k}</td><td>{r.label}</td><td className="r">{r.threshold}</td></tr>)}</tbody>
           </table>
@@ -207,9 +207,9 @@ export default async function Methodology() {
             const spec = run?.summary.personas[k];
             return spec ? (
               <div key={k} className="panel">
-                <h3 style={{ marginTop: 0 }}>{spec.label}</h3>
+                <h3>{spec.label}</h3>
                 <p className="note">{spec.question}</p>
-                <table>
+                <table className="data-table">
                   <thead><tr><th>Component</th><th className="r">Weight</th><th>Better when</th></tr></thead>
                   <tbody>{spec.components.map((c) => <tr key={c.key}><td>{c.label}</td><td className="r">{Math.round(c.weight * 100)}%</td><td>{c.direction > 0 ? "higher" : "lower"}</td></tr>)}</tbody>
                 </table>

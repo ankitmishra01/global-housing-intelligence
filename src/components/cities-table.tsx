@@ -56,7 +56,7 @@ export function CitiesTable({ iso3, cities }: { iso3: string; cities: CitySummar
         <span className="note">{shown.length} shown</span>
       </div>
       <div className="table-wrap">
-        <table>
+        <table className="data-table">
           <thead>
             <tr>
               {head("name", "City or region", false)}

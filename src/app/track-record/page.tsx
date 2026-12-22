@@ -49,11 +49,11 @@ export default async function TrackRecordPage() {
         <div className="section-title"><div><h2>Pseudo-out-of-sample backtest</h2></div><p>Each dot is one country at one past forecast date, using only the data available at that date. Dots on the dashed line were forecast exactly.</p></div>
         <div className="grid-2">
           <div className="panel">
-            <h3 className="display" style={{ margin: "0 0 6px", fontSize: 18, color: "var(--line)" }}>1 year ahead</h3>
+            <h3 className="panel__title">1 year ahead</h3>
             <PredictedActualScatter points={scatter(h1)} label="Projected versus actual 1-year real house price change" />
           </div>
           <div className="panel">
-            <h3 className="display" style={{ margin: "0 0 6px", fontSize: 18, color: "var(--line)" }}>5 years ahead</h3>
+            <h3 className="panel__title">5 years ahead</h3>
             <PredictedActualScatter points={scatter(h5)} label="Projected versus actual 5-year real house price change" />
           </div>
         </div>
@@ -62,7 +62,7 @@ export default async function TrackRecordPage() {
       <section className="section">
         <div className="section-title"><div><h2>Skill against a no-change forecast</h2></div><p>Errors on the later half of backtest dates, which the method selection never saw. <Link className="link" href="/methodology">Method</Link></p></div>
         <div className="table-wrap">
-          <table>
+          <table className="data-table">
             <thead><tr><th>Projection</th><th className="r">Horizon</th><th>Shipped method</th><th className="r">Average miss</th><th className="r">No-change miss</th><th className="r">Skill</th><th className="r">Inside 80% range</th><th className="r">Forecast dates</th></tr></thead>
             <tbody>{bt.map((r) => (
               <tr key={`${r.target}${r.horizon}`}>
@@ -83,7 +83,7 @@ export default async function TrackRecordPage() {
       <section className="section">
         <div className="section-title"><div><h2>By country, 1 year ahead</h2></div><p>Average miss in percentage points of real price change, and how often the direction (up or down) was right.</p></div>
         <div className="table-wrap">
-          <table>
+          <table className="data-table">
             <thead><tr><th>Country</th><th className="r">Average miss</th><th className="r">Right direction</th><th className="r">Forecasts</th><th>Years</th></tr></thead>
             <tbody>{countryRows.map((r) => (
               <tr key={r.iso3}>
@@ -102,7 +102,7 @@ export default async function TrackRecordPage() {
         <div className="section-title"><div><h2>Live forecast scorecard</h2></div><p>Projections this site published, scored when their target year&apos;s official data arrives.</p></div>
         {scores.length ? (
           <div className="table-wrap">
-            <table>
+            <table className="data-table">
               <thead><tr><th>Country</th><th>Measure</th><th className="r">Target year</th><th className="r">Projected</th><th className="r">Actual</th><th className="r">Inside 80% range</th></tr></thead>
               <tbody>{scores.slice(0, 100).map((s) => (
                 <tr key={`${s.vintage_run_id}${s.country}${s.target}${s.horizon}`}>
