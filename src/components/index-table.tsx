@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { flagEmoji, fmt, PERSONA_ORDER } from "@/lib/labels";
 
 type Spec = { label: string; question: string; components: { key: string; weight: number; direction: number; label: string }[] };
@@ -12,6 +12,12 @@ export function IndexTable({ specs, rows, names, initial }: { specs: Record<stri
   const [persona, setPersona] = useState<string>((PERSONA_ORDER as readonly string[]).includes(initial) ? initial : "investor");
   const spec = specs[persona];
   const list = rows.filter((r) => r.persona === persona).sort((a, b) => a.rank - b.rank);
+  // The static build pre-renders the default persona; pick up ?persona= from the address on load.
+  useEffect(() => {
+    const k = new URLSearchParams(window.location.search).get("persona");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (k && (PERSONA_ORDER as readonly string[]).includes(k)) setPersona(k);
+  }, []);
   const select = (k: string) => {
     setPersona(k);
     const url = new URL(window.location.href); url.searchParams.set("persona", k); window.history.replaceState(null, "", url);

@@ -1,3 +1,4 @@
+import { signedNum } from "@/lib/labels";
 import { geoEqualEarth, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
@@ -48,7 +49,7 @@ export function WorldMap({ values, names, label }: { values: Record<string, numb
           const iso3 = countries.numericToAlpha3(String(f.id).padStart(3, "0"));
           const v = iso3 ? values[iso3] : undefined;
           const d = path(f) ?? "";
-          const title = `${(iso3 && names[iso3]) || f.properties?.name}: ${v == null ? "no house price index" : `${v > 0 ? "+" : ""}${v.toFixed(1)}%`}`;
+          const title = `${(iso3 && names[iso3]) || f.properties?.name}: ${v == null ? "no house price index" : `${signedNum(v, 1)}%`}`;
           return v != null && iso3 ? (
             <Link key={i} href={`/countries/${iso3}`}><path d={d} fill={color(v)}><title>{title}</title></path></Link>
           ) : (

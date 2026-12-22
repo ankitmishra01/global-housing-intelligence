@@ -27,7 +27,7 @@ export default async function Overview() {
     <div className="page">
       <header className="page-head page-head--hero">
         <div>
-          <p className="eyebrow"><span className="hero-pill"><span className="live-dot" aria-hidden="true" />Live dataset</span> Global · {tier1} markets with price data · 10-year horizon · price data to {run.summary.latestYear}</p>
+          <p className="eyebrow"><span className="hero-pill"><span className="live-dot" aria-hidden="true" />{process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" ? `Dataset · run of ${run.created_at.slice(0, 10)}` : "Live dataset"}</span> Global · {tier1} markets with price data · 10-year horizon · price data to {run.summary.latestYear}</p>
           <h1>
             The median housing market is projected to gain <span className="pos-on-ink">{pct(med10)}</span> in real prices over ten years.
             <span className="hero-sub"> Rents follow at {pct(medRent10)}, with {allFlags.length} risk flags across {new Set(allFlags.map((f) => f.country)).size} economies.</span>

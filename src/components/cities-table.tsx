@@ -1,4 +1,5 @@
 "use client";
+import { signedNum } from "@/lib/labels";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { CityMetric, CitySummary } from "@/lib/data";
@@ -11,7 +12,7 @@ const fmtNum = (m: CityMetric | null) => {
   if (m.kind === "index") return m.value.toFixed(1);
   return Math.round(m.value).toLocaleString("en");
 };
-const fmtPct = (v: number | null | undefined, rate = false) => (v == null || !Number.isFinite(v) ? "–" : `${v > 0 ? "+" : ""}${v.toFixed(1)}${rate ? "pp" : "%"}`);
+const fmtPct = (v: number | null | undefined, rate = false) => (v == null || !Number.isFinite(v) ? "–" : `${signedNum(v, 1)}${rate ? "pp" : "%"}`);
 const tone = (v: number | null | undefined) => (v == null ? undefined : v < 0 ? "neg" : "pos");
 
 // Sortable, searchable table of every city or region for one country.

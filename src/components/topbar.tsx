@@ -21,12 +21,21 @@ export function Topbar() {
           <span key={i} style={{ display: "contents" }}><span aria-hidden="true">/</span>{i === crumbs.length - 1 ? <strong>{c}</strong> : <span>{c}</span>}</span>
         ))}
       </div>
-      <div className="topbar__actions">
-        <span className="topbar__status"><i aria-hidden="true" />Live adjustments · updated daily</span>
-        <Link className="topbar__btn" href="/api-docs">API</Link>
-        <Link className="topbar__btn" href="/compare">Compare</Link>
-        <Link className="topbar__btn topbar__btn--primary" href="/ask">Ask AI</Link>
-      </div>
+      {process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" ? (
+        <div className="topbar__actions">
+          <span className="topbar__status"><i aria-hidden="true" />Snapshot{process.env.NEXT_PUBLIC_SNAPSHOT_DATE ? ` · built ${process.env.NEXT_PUBLIC_SNAPSHOT_DATE}` : ""}</span>
+          <Link className="topbar__btn topbar__btn--mono" href="/countries">Find economy <kbd>C</kbd></Link>
+          <Link className="topbar__btn topbar__btn--mono" href="/methodology">Methodology</Link>
+          <Link className="topbar__btn topbar__btn--primary" href="/compare">Compare</Link>
+        </div>
+      ) : (
+        <div className="topbar__actions">
+          <span className="topbar__status"><i aria-hidden="true" />Live adjustments · updated daily</span>
+          <Link className="topbar__btn" href="/api-docs">API</Link>
+          <Link className="topbar__btn" href="/compare">Compare</Link>
+          <Link className="topbar__btn topbar__btn--primary" href="/ask">Ask AI</Link>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,0 +1,39 @@
+name: GitHub Pages
+# Rebuilds the static copy (https://ankitmishra01.github.io/global-housing-intelligence/) from the
+# database after each monthly data refresh, and on demand. Every page is rendered at build time
+# (read-only) and pushed to the gh-pages branch. Runs after the refresh whatever its outcome:
+# a failed refresh leaves the previous run in the database, which is still worth re-publishing.
+on:
+  workflow_run:
+    workflows: ["Monthly data refresh"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+      TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: scripts/build-pages.sh
+      - name: Publish to gh-pages
+        env:
+          PAGES_REMOTE: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          scripts/deploy-pages.sh

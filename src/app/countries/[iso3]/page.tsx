@@ -9,7 +9,7 @@ import { buildNarrativeInput } from "@/lib/narrative-input";
 import { buildCountryNarrative, names } from "../../../../lib/engine/narrative.js";
 import { liveSignals } from "@/lib/signals-view";
 import { applyLive, citySummaries, countryTrackRecord, regionsFor, country, countryPanel, contexts, flags, latestRun, liveShifts, liveState, nationalObservations, personaRows, projections, rebased, sensitivities, indicatorLabels, type IndexComponent, type LiveShift, type Projection, type Sensitivity, type Context } from "@/lib/data";
-import { flagEmoji, fmt, money, TYPE_LABELS } from "@/lib/labels";
+import { flagEmoji, fmt, money, TYPE_LABELS, signedNum } from "@/lib/labels";
 import type { Band, SensMap } from "@/lib/toggle";
 
 export const revalidate = 86400;
@@ -17,7 +17,10 @@ export const revalidate = 86400;
 // Prerender every Tier 1 country at build time; others (and lowercase codes) render on
 // first request and are then cached the same way. The daily live cron revalidates all of them.
 export async function generateStaticParams() {
-  return (await allCountries()).filter((c) => c.tier === 1).map((c) => ({ iso3: c.iso3 }));
+  const list = await allCountries();
+  // The static GitHub Pages copy has no server, so every country is built.
+  if (process.env.STATIC_EXPORT === "1") return list.map((c) => ({ iso3: c.iso3 }));
+  return list.filter((c) => c.tier === 1).map((c) => ({ iso3: c.iso3 }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ iso3: string }> }): Promise<Metadata> {
@@ -182,8 +185,10 @@ export default async function CountryPage({ params }: { params: Promise<{ iso3: 
 
       <nav className="country-tools" aria-label="Share and follow">
         <Link className="chip" href={`/countries/${iso3}/brief`}>Share or print brief</Link>
-        <a className="chip" href={`/countries/${iso3}/feed.xml`}>Follow changes (RSS)</a>
-        <a className="chip" href={`/api/v1/countries/${iso3}`}>Data as JSON</a>
+        {process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" ? null : <>
+          <a className="chip" href={`/countries/${iso3}/feed.xml`}>Follow changes (RSS)</a>
+          <a className="chip" href={`/api/v1/countries/${iso3}`}>Data as JSON</a>
+        </>}
         {cities.length ? <Link className="chip" href={`/countries/${iso3}/cities`}>{cities.length} {cities.length === 1 ? "region" : "cities and regions"}</Link> : null}
       </nav>
 
@@ -265,8 +270,8 @@ export default async function CountryPage({ params }: { params: Promise<{ iso3: 
                 <tr key={c.slug}>
                   <td><Link href={`/countries/${iso3}/${c.slug}`}>{c.name}</Link></td>
                   <td className="r">{c.price ? (c.price.kind === "level" ? money(c.price.value) : fmt(c.price.value, 1)) : "–"}</td>
-                  <td className="r">{c.price?.change1y != null ? `${c.price.change1y > 0 ? "+" : ""}${c.price.change1y.toFixed(1)}%` : "–"}</td>
-                  <td className="r">{c.price?.change5y != null ? `${c.price.change5y > 0 ? "+" : ""}${c.price.change5y.toFixed(1)}%` : "–"}</td>
+                  <td className="r">{c.price?.change1y != null ? `${signedNum(c.price.change1y, 1)}%` : "–"}</td>
+                  <td className="r">{c.price?.change5y != null ? `${signedNum(c.price.change5y, 1)}%` : "–"}</td>
                   <td className="r">{c.rent ? money(c.rent.value) : "–"}</td>
                   <td className="r">{c.vacancy ? `${c.vacancy.value.toFixed(1)}%` : "–"}</td>
                 </tr>
@@ -303,12 +308,12 @@ function AffordabilitySection({ ctx }: { ctx: Ctx; disclaimer?: string }) {
   const stress = ctx.details.stress;
   const tiles: { label: string; value: string; note?: string | null; warn?: boolean }[] = [
     { label: "House price to income", value: num(a.priceToIncome) != null ? `${num(a.priceToIncome)!.toFixed(1)}×` : "–", note: (a.priceToIncomeBasis as string) ?? "No national price level to compare with income" },
-    { label: "Price-to-income vs history", value: num(a.ptiVsHistory) != null ? `${num(a.ptiVsHistory)! > 0 ? "+" : ""}${num(a.ptiVsHistory)!.toFixed(0)}%` : "–", note: "OECD ratio vs its long-run average", warn: (num(a.ptiVsHistory) ?? 0) > 20 },
+    { label: "Price-to-income vs history", value: num(a.ptiVsHistory) != null ? `${signedNum(num(a.ptiVsHistory)!, 0)}%` : "–", note: "OECD ratio vs its long-run average", warn: (num(a.ptiVsHistory) ?? 0) > 20 },
     { label: "Mortgage payment / income", value: num(a.mortgageToIncome) != null ? `${num(a.mortgageToIncome)!.toFixed(0)}%` : "–", note: (a.mortgageToIncomeBasis as string) ?? null, warn: (num(a.mortgageToIncome) ?? 0) > 30 },
     { label: "Rent / income", value: num(a.rentToIncome) != null ? `${num(a.rentToIncome)!.toFixed(0)}%` : "–", note: (a.rentToIncomeBasis as string) ?? null, warn: (num(a.rentToIncome) ?? 0) > 30 },
-    { label: "Household debt service", value: num(a.debtService) != null ? `${num(a.debtService)!.toFixed(1)}% of income` : "–", note: num(a.debtServiceGap) != null ? `${num(a.debtServiceGap)! > 0 ? "+" : ""}${num(a.debtServiceGap)!.toFixed(1)}pp vs 15-year average (BIS, ${a.debtServiceAsOf})` : "BIS debt service ratio", warn: (num(a.debtServiceGap) ?? 0) >= 2 },
-    { label: "Unemployment", value: num(a.unemployment) != null ? `${num(a.unemployment)!.toFixed(1)}%` : "–", note: num(a.unemploymentChange12m) != null ? `${num(a.unemploymentChange12m)! > 0 ? "+" : ""}${num(a.unemploymentChange12m)!.toFixed(1)}pp over 12 months${a.unemploymentRising ? " · rising fast" : ""} (${a.unemploymentAsOf})` : null, warn: !!a.unemploymentRising },
-    { label: "Real wage growth (3y avg)", value: num(a.realWageGrowth3y) != null ? `${num(a.realWageGrowth3y)! > 0 ? "+" : ""}${num(a.realWageGrowth3y)!.toFixed(1)}%` : "–", note: a.wageStagnation ? "Stagnant: 0.5% a year or less (OECD)" : "OECD average annual wages, constant prices", warn: !!a.wageStagnation },
+    { label: "Household debt service", value: num(a.debtService) != null ? `${num(a.debtService)!.toFixed(1)}% of income` : "–", note: num(a.debtServiceGap) != null ? `${signedNum(num(a.debtServiceGap)!, 1)}pp vs 15-year average (BIS, ${a.debtServiceAsOf})` : "BIS debt service ratio", warn: (num(a.debtServiceGap) ?? 0) >= 2 },
+    { label: "Unemployment", value: num(a.unemployment) != null ? `${num(a.unemployment)!.toFixed(1)}%` : "–", note: num(a.unemploymentChange12m) != null ? `${signedNum(num(a.unemploymentChange12m)!, 1)}pp over 12 months${a.unemploymentRising ? " · rising fast" : ""} (${a.unemploymentAsOf})` : null, warn: !!a.unemploymentRising },
+    { label: "Real wage growth (3y avg)", value: num(a.realWageGrowth3y) != null ? `${signedNum(num(a.realWageGrowth3y)!, 1)}%` : "–", note: a.wageStagnation ? "Stagnant: 0.5% a year or less (OECD)" : "OECD average annual wages, constant prices", warn: !!a.wageStagnation },
     { label: "Household debt", value: num(a.hhDebt) != null ? `${num(a.hhDebt)!.toFixed(0)}% of GDP` : "–", note: "BIS credit to households" },
   ];
   return (
@@ -341,7 +346,7 @@ function AffordabilitySection({ ctx }: { ctx: Ctx; disclaimer?: string }) {
 // Key figures inside the dark hero, as on the economic app's country pages.
 function HeroStats({ explorer, ctx, live, latest, rateNow }: { rateNow: { policy: number | null; asOf: string | null; mortgage: number | null } | null; explorer: ExplorerProps | null; ctx: Ctx | undefined; live: Awaited<ReturnType<typeof liveState>>; latest: (indicator: string) => { value: number; period: string } | undefined }) {
   const at = (rows: Band[] | undefined, h: number) => rows?.find((r) => r.horizon === h)?.median;
-  const chg = (v: number | undefined) => (v == null ? "–" : `${v >= 100 ? "+" : ""}${(v - 100).toFixed(1)}%`);
+  const chg = (v: number | undefined) => (v == null ? "–" : `${signedNum(v - 100, 1)}%`);
   const a = (ctx?.details.affordability ?? {}) as Record<string, number | string | boolean | null>;
   const cells: { label: string; value: string; note?: string; tone?: "pos" | "warn" | "neg" }[] = explorer
     ? [
@@ -349,15 +354,15 @@ function HeroStats({ explorer, ctx, live, latest, rateNow }: { rateNow: { policy
         { label: "Real rent, 10y", value: explorer.bands.real_rent.length ? chg(at(explorer.bands.real_rent, 10)) : "–", note: explorer.bands.real_rent.length ? "after inflation" : "no rent index" },
         { label: "Policy rate", value: rateNow?.policy != null ? `${rateNow.policy.toFixed(2)}%` : "–", note: live?.rate_delta != null ? (Math.abs(live.rate_delta) < 0.005 ? `unchanged since ${ctx?.origin_year}` : `${live.rate_delta > 0 ? "▲" : "▼"} ${Math.abs(live.rate_delta).toFixed(2)} since ${ctx?.origin_year}`) : rateNow?.asOf ?? undefined, tone: live?.rate_delta != null && live.rate_delta > 0 ? "warn" : "pos" },
         { label: "Mortgage rate", value: rateNow?.mortgage != null ? `${rateNow.mortgage.toFixed(2)}%` : "–", note: ctx?.mortgage_rate_source?.startsWith("policy") ? "policy + 2.0pp proxy" : "national series" },
-        { label: "Unemployment", value: typeof a.unemployment === "number" ? `${a.unemployment.toFixed(1)}%` : "–", note: typeof a.unemploymentChange12m === "number" ? `${a.unemploymentChange12m > 0 ? "+" : ""}${a.unemploymentChange12m.toFixed(1)}pp in 12m` : undefined, tone: a.unemploymentRising ? "neg" : "pos" },
+        { label: "Unemployment", value: typeof a.unemployment === "number" ? `${a.unemployment.toFixed(1)}%` : "–", note: typeof a.unemploymentChange12m === "number" ? `${signedNum(a.unemploymentChange12m, 1)}pp in 12m` : undefined, tone: a.unemploymentRising ? "neg" : "pos" },
         { label: "Mortgage stress", value: ctx?.details.stress ? `${ctx.details.stress.score.toFixed(0)}/100` : "–", note: ctx?.details.stress ? `rank ${ctx.details.stress.rank}` : "not enough data", tone: (ctx?.details.stress?.score ?? 0) >= 75 ? "neg" : (ctx?.details.stress?.score ?? 0) >= 60 ? "warn" : "pos" },
       ]
     : [
-        { label: "Population growth", value: latest("POP_GROWTH") ? `${latest("POP_GROWTH")!.value.toFixed(1)}%` : "–", note: latest("POP_GROWTH")?.period },
-        { label: "Urban population growth", value: latest("URBAN_GROWTH") ? `${latest("URBAN_GROWTH")!.value.toFixed(1)}%` : "–", note: latest("URBAN_GROWTH")?.period },
-        { label: "Inflation", value: latest("INFLATION") ? `${latest("INFLATION")!.value.toFixed(1)}%` : "–", note: latest("INFLATION")?.period },
+        { label: "Population growth", value: latest("POP_GROWTH") ? `${fmt(latest("POP_GROWTH")!.value, 1)}%` : "–", note: latest("POP_GROWTH")?.period },
+        { label: "Urban population growth", value: latest("URBAN_GROWTH") ? `${fmt(latest("URBAN_GROWTH")!.value, 1)}%` : "–", note: latest("URBAN_GROWTH")?.period },
+        { label: "Inflation", value: latest("INFLATION") ? `${fmt(latest("INFLATION")!.value, 1)}%` : "–", note: latest("INFLATION")?.period },
         { label: "GDP per head", value: latest("GDP_PC_USD") ? `$${Math.round(latest("GDP_PC_USD")!.value).toLocaleString("en")}` : "–", note: latest("GDP_PC_USD")?.period },
-        { label: "Lending rate", value: latest("LENDING_RATE") ? `${latest("LENDING_RATE")!.value.toFixed(1)}%` : "–", note: latest("LENDING_RATE")?.period },
+        { label: "Lending rate", value: latest("LENDING_RATE") ? `${fmt(latest("LENDING_RATE")!.value, 1)}%` : "–", note: latest("LENDING_RATE")?.period },
         { label: "Private credit", value: latest("PRIVATE_CREDIT") ? `${latest("PRIVATE_CREDIT")!.value.toFixed(0)}% GDP` : "–", note: latest("PRIVATE_CREDIT")?.period },
       ];
   return (
