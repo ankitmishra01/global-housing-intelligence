@@ -7,6 +7,8 @@ import { PredictedActualLine } from "@/components/track-record-chart";
 import { NarrativeProse } from "@/components/narrative-prose";
 import { buildNarrativeInput } from "@/lib/narrative-input";
 import { buildCountryNarrative, names } from "../../../../lib/engine/narrative.js";
+import { liveGapNote, outlierNote } from "../../../../lib/engine/outlook-notes.js";
+import { activeEvents, eventLibrary, liveStatus } from "@/lib/data";
 import { liveSignals } from "@/lib/signals-view";
 import { applyLive, citySummaries, countryTrackRecord, regionsFor, country, countryPanel, contexts, flags, latestRun, liveShifts, liveState, nationalObservations, personaRows, projections, rebased, sensitivities, indicatorLabels, newerPolicyReading, type IndexComponent, type LiveShift, type LiveState, type Projection, type Sensitivity, type Context } from "@/lib/data";
 import { flagEmoji, fmt, money, TYPE_LABELS, signedNum } from "@/lib/labels";
@@ -148,6 +150,10 @@ export default async function CountryPage({ params }: { params: Promise<{ iso3: 
     observations: euroProxy ? [...observations, ...proxyObs.filter((o) => o.indicator === "POLICY_RATE" && o.frequency === "M")] : observations, allCountries: await allCountries(),
     flagLabels: myFlags.map((f) => run?.summary.flagRules[f.flag]?.label ?? f.flag), flagIds: myFlags.map((f) => f.flag) });
   const narrative = buildCountryNarrative(narrativeInput) as { headline: string; kpis: { label: string; value: string; period: string }[]; sections: { id: string; title: string; paragraphs: string[]; chart: string | null; sources?: { title: string; publisher?: string; url: string; date?: string }[] }[] };
+  // Notes that qualify the headline: an outlier outlook, or an event adjustment not yet applied.
+  const [events, library, status] = await Promise.all([activeEvents(), eventLibrary(), liveStatus()]);
+  type Note = { id: string; title: string; paragraphs: string[]; parts?: string[]; after?: string[] };
+  const notes = ([c.tier === 1 && ctx ? outlierNote(narrativeInput) : null, liveGapNote(narrativeInput, events.filter((e) => e.country === iso3), library, status)] as (Note | null)[]).filter((n): n is Note => !!n);
   const dataYear = ctx?.origin_year ?? (observations.filter((o) => o.frequency === "A" && o.status === "actual").map((o) => o.period).sort().at(-1) ?? "");
   const series = (indicator: string, freq = "A") => observations.filter((o) => o.indicator === indicator && !o.region && !o.dwelling_type && o.frequency === freq && o.status === "actual" && Number(o.period.slice(0, 4)) >= Number(dataYear) - 24).map((o) => ({ period: o.period.slice(0, 4), value: Number(o.value) }));
   const labourSeries = [
@@ -218,6 +224,15 @@ export default async function CountryPage({ params }: { params: Promise<{ iso3: 
           </div>
         ) : null}
       </section>
+
+      {notes.map((n) => (
+        <aside key={n.id} id={`note-${n.id}`} className="callout" role="note" aria-label={n.title}>
+          <h2>{n.title}</h2>
+          {n.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+          {n.parts?.length ? <ul>{n.parts.map((p, i) => <li key={i}>{p}</li>)}</ul> : null}
+          {n.after?.map((p, i) => <p key={`a${i}`}>{p}</p>)}
+        </aside>
+      ))}
 
       {explorer ? <CountryExplorer {...explorer} /> : narrative.sections.map((sec) => (
         <section key={sec.id} className={`section brief-section${sec.chart === "drivers" && drivers.length ? "" : " brief-section--full"}`}>

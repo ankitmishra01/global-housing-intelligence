@@ -265,3 +265,10 @@ tbody tr:hover { background: color-mix(in oklab, var(--accent) 5%, var(--sheet))
   .brief__metric, .brief__mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   a { text-decoration: none; }
 }
+
+/* Plain-language notes that qualify a number on the page (stale live layer, outlier outlooks). */
+.callout { margin: 0 0 var(--s-5, 20px); padding: 14px 18px; border: 1px solid var(--rule, #e5e5e5); border-left: 4px solid var(--gold); border-radius: 0 var(--r-lg, 8px) var(--r-lg, 8px) 0; background: color-mix(in oklab, var(--gold) 7%, var(--sheet, #fff)); }
+.callout h2, .callout h3 { margin: 0 0 6px; font-size: 15px; }
+.callout p { margin: 0 0 6px; font-size: 14px; line-height: 1.55; }
+.callout p:last-child { margin-bottom: 0; }
+.callout ul { margin: 6px 0; padding-left: 18px; font-size: 14px; line-height: 1.55; }

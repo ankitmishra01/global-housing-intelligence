@@ -35,9 +35,9 @@ Pages: [Canada](https://ankitmishra01.github.io/global-housing-intelligence/coun
 
 ### About the project
 
-Global Housing Intelligence pulls official house price, rent, credit and interest-rate data from international institutions and national housing agencies into one database. It projects **house prices and rents 10 years ahead**, **adjusts them every day** for rate moves, conflicts, disasters, currency crises and sales slumps, and lets you **move interest rates, unemployment, wages and growth to see what changes**. It scores every market for **investors, buyers, renters and sellers**, with a published track record and a public API and MCP server.
+Global Housing Intelligence pulls official house price, rent, credit and interest-rate data from international institutions and national housing agencies into one database. It projects **house prices and rents 10 years ahead**, has a live layer that **adjusts them** for rate moves, conflicts, disasters, currency crises and sales slumps (it needs the full deployment, so the static copy shows the projections without it and says so), and lets you **move interest rates, unemployment, wages and growth to see what changes**. It scores every market for **investors, buyers, renters and sellers**, with a published track record and a public API and MCP server.
 
-The site above is a static copy on GitHub Pages, rebuilt from the database after each monthly data refresh. The features that need a server (Ask AI, the scenario builder, the JSON API, the MCP server and RSS feeds) run on the full deployment, which is offline while its hosting plan is paused; everything else, including the interest-rate toggle and the compare view, works in the static copy.
+The site above is a static copy on GitHub Pages, rebuilt every month from whatever data is readable: the database, or, when it cannot be read, the stored snapshot of the rows the last build read (`data/snapshot/db-rows.json.gz`). Every page carries a "Snapshot of <date>" label with the date those rows were read, and a copy is published only if every site check passes. The [validation report](https://ankitmishra01.github.io/global-housing-intelligence/validation/) sets out intended use, data lineage, method, out-of-sample results, quality checks and known weaknesses, and the [track record](https://ankitmishra01.github.io/global-housing-intelligence/track-record/) holds a frozen forecast ledger (`public/ledger/`, SHA-256 in `hashes.json`) to be scored against BIS data. The features that need a server (Ask AI, the scenario builder, the JSON API, the MCP server and RSS feeds) run on the full deployment, which is offline while its hosting plan is paused; everything else, including the interest-rate toggle and the compare view, works in the static copy.
 
 It is the sibling of [global-economic-intelligence](https://github.com/ankitmishra01/global-economic-intelligence) ([live](https://ankitmishra01.github.io/global-economic-intelligence/)). It shares that app's brand and layout and follows the same rule. Statistical code produces every number and the browser renders it. An LLM may explain the numbers, but it never makes one up. A model that cannot beat a simple baseline on history is not shown as skilled. The page shows the baseline instead and says so.
 
@@ -357,9 +357,13 @@ npm run dev
 ### Static copy (GitHub Pages)
 
 ```bash
-ENV_FILE=.env.local scripts/build-pages.sh   # renders every page from the database into ./out (read-only)
-scripts/deploy-pages.sh                      # pushes ./out to the gh-pages branch
+ENV_FILE=.env.local scripts/build-pages.sh   # renders every page into ./out (read-only): the database if it
+                                             # answers, else data/snapshot/db-rows.json.gz (DATA_SOURCE=auto)
+node scripts/verify-pages.mjs                # site checks (lib/pages-checks.js); writes out/verify.json
+scripts/deploy-pages.sh                      # pushes ./out to the gh-pages branch, only after a passing verify
 ```
+
+`DATA_SOURCE=snapshot` builds from the stored rows with no database. A database build records every row it reads and repacks the snapshot (`scripts/snapshot-pack.mjs`). Forecasts are frozen with `node scripts/ledger-freeze.mjs`, which refuses to overwrite a ledger; withdrawals go in `public/ledger/<name>.withdrawn.json`.
 
 The static build sets the server-only routes aside (API, MCP, Ask AI, scenarios, RSS, per-country share images) and hides their links; compare and index selections switch in the browser. `npm run build` is unaffected.
 
@@ -370,7 +374,7 @@ The static build sets the server-only routes aside (API, MCP, Ask AI, scenarios,
 | [`ci.yml`](.github/workflows/ci.yml) | every push and PR | Tests, typecheck, production build against an empty migrated database |
 | [`refresh.yml`](.github/workflows/refresh.yml) | 06:17 UTC on the 3rd of each month, or manually | Seed → train → new run in Turso → optional Vercel deploy hook; opens an issue on failure |
 | [`probe.yml`](.github/workflows/probe.yml) | every 6 hours | Checks the site lists ≥150 economies and the latest run is under 40 days old (the GitHub Pages copy's `health.json` by default; set the `PRODUCTION_URL` variable to probe a server deployment's API) |
-| [`pages.yml`](.github/workflows/pages.yml) | after each monthly refresh, or manually | Renders every page from the database (`scripts/build-pages.sh`) and publishes the static copy to the `gh-pages` branch, served at [ankitmishra01.github.io/global-housing-intelligence](https://ankitmishra01.github.io/global-housing-intelligence/) |
+| [`pages.yml`](.github/workflows/pages.yml) | monthly (4th), after each refresh, or manually | Runs the tests, renders every page from the database or the stored snapshot (`scripts/build-pages.sh`), runs the site checks (`scripts/verify-pages.mjs`) and only then publishes the static copy to the `gh-pages` branch, served at [ankitmishra01.github.io/global-housing-intelligence](https://ankitmishra01.github.io/global-housing-intelligence/); opens an issue if it cannot publish |
 
 The refresh needs the repository secrets `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. `VERCEL_DEPLOY_HOOK_URL` is optional.
 

@@ -4,6 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [ -f out/index.html ] || { echo "Run scripts/build-pages.sh first" >&2; exit 1; }
+# Publish only a build that passed every site check (scripts/verify-pages.mjs writes out/verify.json).
+node -e 'const v=require("./out/verify.json"),h=require("./out/health.json");if(!v.ok||v.run_id!==h.run_id){console.error("out/verify.json is not a pass for this build: run node scripts/verify-pages.mjs");process.exit(1)}' \
+  || exit 1
 REMOTE=${PAGES_REMOTE:-$(git remote get-url origin)}
 SRC="$(git rev-parse --abbrev-ref HEAD)@$(git rev-parse --short HEAD)"
 TMP=$(mktemp -d)

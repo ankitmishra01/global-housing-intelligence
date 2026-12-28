@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Nav } from "@/components/nav";
 import { Topbar } from "@/components/topbar";
 import { RatesTicker } from "@/components/rates-ticker";
+import { snapshotLabel } from "@/lib/labels";
 import "./globals.css";
 import "./brand.css";
 
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Link href="/" className="rail__brand">
               <span className="rail__mark">GHI</span>
               <span>
-                <span className="rail__title">Housing <span className="rail__live">LIVE</span></span>
+                <span className="rail__title">Housing <span className="rail__live">{STATIC ? snapshotLabel() : "LIVE"}</span></span>
                 <span className="rail__sub">Global Housing Intelligence</span>
               </span>
             </Link>

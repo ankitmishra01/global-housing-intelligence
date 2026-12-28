@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { WorldMap } from "@/components/world-map";
-import { activeEvents, applyLive, countries, flags, latestRun, liveLog, liveShifts, liveStates, personaRows, projections } from "@/lib/data";
-import { flagEmoji, pct, PERSONA_ORDER } from "@/lib/labels";
+import { activeEvents, applyLive, countries, eventLibrary, flags, latestRun, liveLog, liveShifts, liveStates, liveStatus, personaRows, projections } from "@/lib/data";
+import { logLineUpdate } from "../../lib/engine/outlook-notes.js";
+import { flagEmoji, fmtDay, pct, PERSONA_ORDER } from "@/lib/labels";
 
 export const revalidate = 86400;
 
 export default async function Overview() {
-  const [run, list, rawProj, allFlags, personas, shifts, events, states, log] = await Promise.all([latestRun(), countries(), projections(), flags(), personaRows(), liveShifts(), activeEvents(), liveStates(), liveLog()]);
-  // Every number on this page includes today's live adjustments (rates and detected events).
+  const [run, list, rawProj, allFlags, personas, shifts, events, states, log, live, library] = await Promise.all([latestRun(), countries(), projections(), flags(), personaRows(), liveShifts(), activeEvents(), liveStates(), liveLog(), liveStatus(), eventLibrary()]);
+  // Every number on this page includes the live adjustments (rates and detected events) when the
+  // live layer has run against this projection run; otherwise liveShifts() is empty and none apply.
   const proj = rawProj.map((p) => applyLive([p], shifts[p.country]?.[p.target])[0]);
   const rateMoves = states.filter((s) => s.rate_delta != null && Math.abs(s.rate_delta) >= 0.25);
   if (!run) return <div className="page"><div className="empty"><p className="eyebrow">No data yet</p><h2>The first data refresh has not run</h2><p>Run the seed and training pipeline to populate the database.</p></div></div>;
@@ -39,19 +41,20 @@ export default async function Overview() {
           <div><span>Median real rent, 10y</span><strong className="num">{pct(medRent10)}</strong><small>{Object.keys(rent10).length} rent indexes</small></div>
           <div><span>Strongest outlook</span><strong className="num">{pct(ranked[0] ? ranked[0].median - 100 : null)}</strong><small>{byIso[ranked[0]?.country]?.name ?? "–"}</small></div>
           <div><span>Weakest outlook</span><strong className="num">{pct(ranked.at(-1) ? ranked.at(-1)!.median - 100 : null)}</strong><small className="warn-on-ink">{byIso[ranked.at(-1)?.country ?? ""]?.name ?? "–"}</small></div>
-          <div><span>Live events</span><strong className="num">{events.length}</strong><small className="warn-on-ink">{rateMoves.length} rate moves applied</small></div>
+          {live.applied ? <div><span>Live events</span><strong className="num">{events.length}</strong><small className="warn-on-ink">{rateMoves.length} rate moves applied</small></div>
+            : <div><span>Events on file</span><strong className="num">{events.length}</strong><small className="warn-on-ink">{live.lastRunAt ? `last live run ${fmtDay(live.lastRunAt)}; not applied` : "live layer has not run"}</small></div>}
         </div>
       </header>
 
       {log.length ? (
         <section className="section" style={{ marginTop: 4 }}>
-          <div className="section-title"><div><h2>What changed <span className="count">/ {log.length}</span></h2></div><p>Rate moves, detected events and adjustments from the daily live run, newest first. <Link className="link" href="/live">All changes</Link></p></div>
+          <div className="section-title"><div><h2>What changed <span className="count">/ {log.length}</span></h2></div><p>{live.applied ? "Rate moves, detected events and adjustments from the daily live run, newest first." : `Rate moves and events the live layer recorded up to its last run (${fmtDay(live.lastRunAt)}). None is applied to the projections below.`} <Link className="link" href="/live">All changes</Link></p></div>
           <div className="change-list">
             {log.slice(0, 8).map((l) => (
               <article key={l.id}>
                 <div>
                   <p className="change-list__title">{flagEmoji(byIso[l.country]?.iso2)} <Link href={`/countries/${l.country}`}>{byIso[l.country]?.name ?? l.country}</Link> <span className="badge badge--warn">{l.kind.replace(/_/g, " ")}</span></p>
-                  <p className="change-list__meta">{l.message} · <span className="badge badge--t1">as of {l.date}</span></p>
+                  <p className="change-list__meta">{l.message} · <span className="badge badge--t1">as of {l.date}</span>{logLineUpdate(l, events, library) ? <> · <em>{logLineUpdate(l, events, library)}</em></> : null}</p>
                 </div>
                 <strong className={`num ${(l.delta10 ?? 0) < 0 ? "neg" : "pos"}`}>{l.delta10 != null && Math.abs(l.delta10) >= 0.05 ? pct(100 * (Math.exp(l.delta10 / 100) - 1)) : ""}</strong>
               </article>

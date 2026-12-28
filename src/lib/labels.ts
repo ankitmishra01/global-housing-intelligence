@@ -46,3 +46,15 @@ export const EVENT_LABELS: Record<string, string> = {
   currency_crisis: "Currency crisis",
   transaction_slump: "Sales slump",
 };
+
+// "2026-12-22" (or a full ISO time) → "22 Dec 2026", read from the string so no time zone moves it.
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export const fmtDay = (iso: string | null | undefined) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? "");
+  return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : "";
+};
+
+// The static build's data dates: when the rows were read from the database, and the projection run.
+export const SNAPSHOT_DATE = process.env.NEXT_PUBLIC_SNAPSHOT_DATE || "";
+export const SNAPSHOT_RUN = process.env.NEXT_PUBLIC_SNAPSHOT_RUN || "";
+export const snapshotLabel = () => (SNAPSHOT_DATE ? `Snapshot of ${fmtDay(SNAPSHOT_DATE)}` : "Snapshot");

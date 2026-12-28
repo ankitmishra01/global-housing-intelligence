@@ -6,6 +6,7 @@ import policyRatesFile from "../../data/derived/policy-rates-latest.json";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { connect } from "../../lib/db.js";
+import { recordRows, withSnapshot } from "../../lib/snapshot.js";
 import { buildPanel } from "../../lib/engine/panel.js";
 
 export type Country = { iso3: string; iso2: string; name: string; region: string; income_group: string | null; tier: number; has_price: number; has_rent: number; has_national: number };
@@ -21,7 +22,8 @@ export type RunSummary = { modelVersion: string; latestYear: number; units: Reco
 export type Run = { id: string; created_at: string; model_version: string; data_vintage: string; summary: RunSummary };
 export type Observation = { country: string; indicator: string; region: string; dwelling_type: string; period: string; frequency: string; value: number; status: string; source: string };
 
-const db = cache(() => connect());
+// withSnapshot: record or replay the rows of the static Pages build (lib/snapshot.js).
+const db = cache(() => withSnapshot(() => connect()) as ReturnType<typeof connect>);
 
 async function query<T>(sql: string, args: (string | number)[] = []): Promise<T[]> {
   try {
@@ -42,7 +44,9 @@ export const TURSO_CACHE_TAG = "turso";
 const cachedQuery = unstable_cache(query, ["turso-rows-v1"], { revalidate: 3600, tags: [TURSO_CACHE_TAG] });
 
 async function rows<T>(sql: string, args: (string | number)[] = []): Promise<T[]> {
-  return (await cachedQuery(sql, args)) as T[];
+  const result = (await cachedQuery(sql, args)) as T[];
+  recordRows(sql, args, result as Record<string, unknown>[]);
+  return result;
 }
 
 // Run snapshot: a full training run written to data/derived/run-snapshot.json by
@@ -356,6 +360,21 @@ export const allBacktestPoints = cache(async (target: string, horizon: number) =
 // Latest live-layer runs (when the live page last updated, and by what).
 export type LiveRun = { run_at: string; trigger: string; ok: number; countries: number | null; events: number | null; log_entries: number | null; seconds: number | null; error: string | null };
 export const liveRuns = cache(() => rows<LiveRun>("SELECT * FROM live_runs ORDER BY run_at DESC LIMIT 10"));
+
+// Where the live layer stands against the projection run on this page. The live job writes
+// live_state for the run it ran against; when the latest run has none, nothing from the live layer
+// (rate moves, events) is applied to the published paths, whatever events are still on file.
+export type LiveStatus = { lastRunAt: string | null; lastTrigger: string | null; appliedAsOf: string | null; applied: boolean; runId: string | null; runCreatedAt: string | null };
+export const liveStatus = cache(async (): Promise<LiveStatus> => {
+  const [run, runs, asOf] = await Promise.all([latestRun(), liveRuns(), currentLiveAsOf()]);
+  const last = runs.find((r) => r.ok) ?? null;
+  return { lastRunAt: last?.run_at ?? null, lastTrigger: last?.trigger ?? null, appliedAsOf: asOf, applied: !!asOf, runId: run?.id ?? null, runCreatedAt: run?.created_at ?? null };
+});
+export const LIVE_TRIGGERS: Record<string, string> = { "vercel-cron": "daily job", "refresh-workflow": "monthly data refresh", cli: "manual run" };
+
+// Dates of the data behind a static build: when the rows were read from the database (the
+// snapshot date) and when the projection run they hold was trained.
+export const snapshotDate = () => process.env.NEXT_PUBLIC_SNAPSHOT_DATE || null;
 
 // ── Cities: one summary row per city or region of a country (read-only) ──
 // BIS city series carry aggregate labels ("7 cities", "whole country excluding ..."); those are

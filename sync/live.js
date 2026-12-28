@@ -175,7 +175,15 @@ export async function runLive({ db = connect(), now = new Date(), log = console.
     const prev = prevState[c];
     if (prev && now_ && prev.policy_rate_now != null && Math.abs(now_.value - Number(prev.policy_rate_now)) >= 0.25)
       logs.push({ date: today, country: c, kind: 'rate_change', message: `Policy rate moved from ${Number(prev.policy_rate_now).toFixed(2)}% to ${now_.value.toFixed(2)}%`, delta10: +(p10 - Number(prev.shift10_price || 0)).toFixed(4) });
-    const prevIds = new Set(prev ? JSON.parse(prev.events).map(e => e.id) : []);
+    const prevEvents = prev ? JSON.parse(prev.events) : [];
+    const prevIds = new Set(prevEvents.map(e => e.id));
+    // An event already logged whose rule outcome changed (e.g. a recalibrated class now applies):
+    // log the change, so the timeline never keeps only the first, outdated reading.
+    for (const e of countryEvents) {
+      const before = prevEvents.find(p => p.id === e.id);
+      if (before && !!before.applies !== !!e.evidence?.applies)
+        logs.push({ date: today, country: c, kind: 'event_update', message: `${CLASS_LABELS[e.class]} ${e.evidence?.applies ? 'now adjusts the projections' : 'no longer adjusts the projections'} (${e.metric}: ${e.intensity})`, delta10: +(p10 - Number(prev?.shift10_price || 0)).toFixed(4) });
+    }
     for (const e of countryEvents) if (!prevIds.has(e.id)) logs.push({ date: today, country: c, kind: 'event_start', message: `${CLASS_LABELS[e.class]} detected (${e.metric}: ${e.intensity})${e.evidence?.applies ? '' : ', ongoing, no extra adjustment'}`, delta10: +(p10 - Number(prev?.shift10_price || 0)).toFixed(4) });
     for (const id of prevIds) if (!countryEvents.some(e => e.id === id)) logs.push({ date: today, country: c, kind: 'event_end', message: `${CLASS_LABELS[id.split(':')[1]] || id} ended`, delta10: +(p10 - Number(prev?.shift10_price || 0)).toFixed(4) });
   }

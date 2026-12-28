@@ -37,7 +37,7 @@ export function DriversChart({ d, name }: { d: DriverBreakdown; name: string }) 
   const max = Math.max(...rows.map((r) => Math.abs(r.v)), Math.abs(d.totalPct), 1);
   return (
     <figure className="drivers-chart" aria-label={`What drives ${name}'s ten-year real price projection`}>
-      <figcaption>What drives the 10-year projection <small>percentage points of real price change, before live adjustments</small></figcaption>
+      <figcaption>What drives the 10-year projection <small>percentage points of real price change, before the latest published quarters and live adjustments</small></figcaption>
       <ul>
         {rows.map((r) => (
           <li key={r.label}>

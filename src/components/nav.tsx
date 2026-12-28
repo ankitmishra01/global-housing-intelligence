@@ -14,6 +14,8 @@ const ICONS: Record<string, React.ReactNode> = {
   "/ask": <path d="M8 1.8 9.3 6.7 14.2 8 9.3 9.3 8 14.2 6.7 9.3 1.8 8 6.7 6.7z" />,
   "/methodology": <><path d="M3 2.5h7l3 3v8H3z" /><path d="M5.5 8h5M5.5 10.5h5" /></>,
   "/api-docs": <path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" />,
+  "/validation": <><path d="M3 2.5h10v11H3z" /><path d="m5.3 6 1.2 1.2 2.2-2.4M5.3 10.5h5.4" /></>,
+  "/about": <><circle cx="8" cy="8" r="6" /><path d="M8 7.2v4M8 4.8v.2" /></>,
   "/quality": <><path d="M8 1.8 13.5 4v4c0 3-2.4 5.3-5.5 6.2C4.9 13.3 2.5 11 2.5 8V4z" /><path d="m5.6 8 1.7 1.7 3.2-3.4" /></>,
 };
 
@@ -29,6 +31,8 @@ const LINKS = [
   { href: "/methodology", label: "Methodology", key: "M" },
   { href: "/api-docs", label: "API and MCP", key: "P" },
   { href: "/quality", label: "Data quality", key: "Q" },
+  { href: "/validation", label: "Validation report", key: "R" },
+  { href: "/about", label: "About this build", key: "B" },
 ] as const;
 
 // The static GitHub Pages copy has no server: no scenario re-rendering, Ask AI or API.

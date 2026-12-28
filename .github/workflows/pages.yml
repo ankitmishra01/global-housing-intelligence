@@ -1,35 +1,48 @@
 name: GitHub Pages
-# Rebuilds the static copy (https://ankitmishra01.github.io/global-housing-intelligence/) from the
-# database after each monthly data refresh, and on demand. Every page is rendered at build time
-# (read-only) and pushed to the gh-pages branch. Runs after the refresh whatever its outcome:
-# a failed refresh leaves the previous run in the database, which is still worth re-publishing.
+# Rebuilds the static copy (https://ankitmishra01.github.io/global-housing-intelligence/) once a
+# month, after each data refresh, and on demand. Every page is rendered at build time from whatever
+# data is readable: the database, or the stored snapshot of the rows the last build read
+# (scripts/build-pages.sh, DATA_SOURCE=auto). Each page carries the date its data was read.
+# It is published to the gh-pages branch only if the tests and every site check pass
+# (scripts/verify-pages.mjs); otherwise the live copy stays as it was and an issue is opened.
 on:
+  schedule:
+    - cron: "41 7 4 * *"   # 07:41 UTC on the 4th, after the monthly refresh on the 3rd
   workflow_run:
     workflows: ["Monthly data refresh"]
     types: [completed]
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
       TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: pages-static
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: scripts/build-pages.sh
+      - name: Tests
+        run: npm test
+      - name: Build (database if readable, else the stored snapshot)
+        run: scripts/build-pages.sh
+      - name: Site checks
+        env:
+          PAGES_BANNED_NAMES: ${{ secrets.PAGES_BANNED_NAMES }}
+        run: node scripts/verify-pages.mjs
       - name: Publish to gh-pages
         env:
           PAGES_REMOTE: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
@@ -37,3 +50,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           scripts/deploy-pages.sh
+      - name: Keep the refreshed data snapshot
+        run: |
+          if ! git diff --quiet -- data/snapshot; then
+            git add data/snapshot
+            git commit -q -m "Data snapshot read $(date -u +%Y-%m-%d) by the Pages build"
+            git push -q origin HEAD:pages-static
+          fi
+      - name: Open an issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create --repo "${{ github.repository }}" \
+            --title "Pages rebuild failed $(date -u +%Y-%m-%d)" \
+            --body "The monthly rebuild of the GitHub Pages copy did not publish; the live copy is unchanged. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { fmtDay, SNAPSHOT_RUN, snapshotLabel } from "@/lib/labels";
 
 const LABELS: Record<string, string> = {
   "": "Overview", live: "Live", countries: "Countries", indexes: "Indexes", compare: "Compare", scenario: "Scenarios",
-  "track-record": "Track record", ask: "Ask AI", methodology: "Methodology", quality: "Data quality", "api-docs": "API and MCP",
+  "track-record": "Track record", validation: "Validation report", about: "About this build", ask: "Ask AI", methodology: "Methodology", quality: "Data quality", "api-docs": "API and MCP",
 };
 
 // Breadcrumb, live status and actions, styled like the Global Economic Intelligence top bar.
@@ -23,7 +24,7 @@ export function Topbar() {
       </div>
       {process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" ? (
         <div className="topbar__actions">
-          <span className="topbar__status"><i aria-hidden="true" />Snapshot{process.env.NEXT_PUBLIC_SNAPSHOT_DATE ? ` · built ${process.env.NEXT_PUBLIC_SNAPSHOT_DATE}` : ""}</span>
+          <span className="topbar__status topbar__status--snapshot" title="Date the data was read from the database, and the projection run it holds"><i aria-hidden="true" />{snapshotLabel()}{SNAPSHOT_RUN ? ` · projections of ${fmtDay(SNAPSHOT_RUN)}` : ""}</span>
           <Link className="topbar__btn topbar__btn--mono" href="/countries">Find economy <kbd>C</kbd></Link>
           <Link className="topbar__btn topbar__btn--mono" href="/methodology">Methodology</Link>
           <Link className="topbar__btn topbar__btn--primary" href="/compare">Compare</Link>

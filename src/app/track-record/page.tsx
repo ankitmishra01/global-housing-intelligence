@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PredictedActualScatter } from "@/components/track-record-chart";
 import { allBacktestPoints, backtests, countries, toPctChange, trackRecordSummary, vintageScores } from "@/lib/data";
-import { flagEmoji, fmt, TARGET_LABELS } from "@/lib/labels";
+import { flagEmoji, fmt, fmtDay, TARGET_LABELS } from "@/lib/labels";
+import { ledgers } from "@/lib/ledger";
 
 export const revalidate = 86400;
 export const metadata: Metadata = { title: "Track record" };
@@ -24,6 +25,9 @@ export default async function TrackRecordPage() {
   }
   const countryRows = [...byCountry].map(([iso3, r]) => ({ iso3, n: r.n, mae: r.abs / r.n, hit: (100 * r.hit) / r.n, span: `${r.first + 1}–${r.last + 1}` })).sort((a, b) => a.mae - b.mae);
   const headline = summary.backtest.filter((r) => r.target === "real_price");
+  const books = ledgers();
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const sgn = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}%`;
 
   return (
     <div className="page">
@@ -120,6 +124,39 @@ export default async function TrackRecordPage() {
           </div>
         )}
       </section>
+
+      {books.map(({ file, sha256, ledger: L, withdrawn }) => {
+        const shown = [1, 3, 5, 10];
+        const firstScore = L.forecasts.flatMap((f) => f.horizons.map((h) => h.score_after)).sort()[0];
+        const firstTarget = L.forecasts.flatMap((f) => f.horizons.filter((h) => h.score_after === firstScore).map((h) => h.target_year))[0];
+        return (
+          <section key={file} id={`ledger-${L.ledger}`} className="section">
+            <div className="section-title"><div><p className="eyebrow">Frozen forecasts · published {fmtDay(L.published)}</p><h2>Forecast ledger {L.ledger}</h2></div>
+              <p>Backtests can be tuned after the fact, so the projections published on this site on {fmtDay(L.published)} are frozen in a dated file with its SHA-256 hash. The file is never edited: the site will not build if it stops matching the hash, and any withdrawal goes in a separate file with its date and reason.</p></div>
+            <div className="stats">
+              <div><span>Forecasts frozen</span><strong className="num">{L.n_forecasts}</strong><small>{L.n_countries} markets, horizons 1 to 10 years{L.n_excluded ? `; ${L.n_excluded} past target years left out` : ""}</small></div>
+              <div><span>From projection run</span><strong className="num">{fmtDay(L.frozen_from.run_created_at)}</strong><small>{L.frozen_from.model_version}, data read {fmtDay(L.frozen_from.data_read)}</small></div>
+              <div><span>First scoring</span><strong className="num">{fmtDay(firstScore)}</strong><small>1-year forecasts for {firstTarget}, once BIS has published all four quarters</small></div>
+              <div><span>Withdrawn</span><strong className="num">{withdrawn.length}</strong><small>listed with date and reason</small></div>
+            </div>
+            <p className="note" style={{ margin: "10px 0" }}>SHA-256 <code className="mono" style={{ wordBreak: "break-all" }}>{sha256}</code> · <a className="link" href={`${base}/ledger/${file}`}>{file}</a> · <a className="link" href={`${base}/ledger/${file.replace(/\.json$/, ".withdrawn.json")}`}>withdrawals</a> · <a className="link" href={`${base}/ledger/hashes.json`}>hashes.json</a>. Check it: download the file and run <code className="mono">shasum -a 256 {file}</code>.</p>
+            <p className="note" style={{ marginBottom: 10 }}>{L.scoring}</p>
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead><tr><th>Market</th><th className="r">From</th>{shown.map((h) => <th key={h} className="r">{h}-year real price, median (80% range)</th>)}<th>First scored after</th></tr></thead>
+                <tbody>{L.forecasts.map((f) => (
+                  <tr key={f.country}>
+                    <td><Link href={`/countries/${f.country}`}>{flagEmoji(names[f.country]?.iso2)} {f.name}</Link></td>
+                    <td className="r">{f.origin_year}</td>
+                    {shown.map((h) => { const x = f.horizons.find((y) => y.h === h); return <td key={h} className="r">{x ? <>{sgn(x.median_pct)} <span className="note">({sgn(x.p10_pct)} to {sgn(x.p90_pct)}) {x.target_year}</span></> : "–"}</td>; })}
+                    <td className="mono">{f.horizons[0]?.score_after ?? "–"}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }

@@ -105,8 +105,15 @@ export async function buildNarrativeInput(args: {
   const fileDrivers = (driversFallback as unknown as { countries: Record<string, { drivers: Record<string, Drivers> | null; rentDrivers: Record<string, Drivers> | null }> }).countries[c.iso3];
   const drv = storedDrivers.drivers ?? fileDrivers?.drivers ?? null;
   const rentDrv = storedDrivers.rentDrivers ?? fileDrivers?.rentDrivers ?? null;
-  // Live adjustments sit on top of the model path; the breakdown explains the model path.
+  // The breakdown explains the model path. Two things sit on top of it: the rebase on quarters of
+  // the first projected year already published (stored in the projections, "rebased on N published
+  // quarters") and live adjustments (rates and events, only when the live layer has run against
+  // this projection run). The gap between headline and model path is split between them.
   const modelPrice10 = drv?.["10"]?.total != null ? toPct(drv["10"].total) : null;
+  const head10 = myPrice.h10?.median ?? null;
+  const liveLog10 = shifts[c.iso3]?.real_price?.[10]?.shift ?? 0;
+  const liveAdj10 = head10 != null ? head10 - 100 * (Math.exp((100 * Math.log(1 + head10 / 100) - liveLog10) / 100) - 1) : null;
+  const rebaseNote = all.find((p) => p.country === c.iso3 && p.target === "real_price" && p.horizon === 10)?.method.match(/rebased on (\d+) published quarters? of (\d{4})/);
 
   // Macro backdrop from the national observations (latest actual, IMF forecasts ahead).
   const obsA = (indicator: string, status = "actual") => observations.filter((o) => o.indicator === indicator && !o.region && !o.dwelling_type && o.frequency === "A" && o.status === status);
@@ -176,7 +183,9 @@ export async function buildNarrativeInput(args: {
     live: { events },
     nowcast: (ctx.details as { nowcast?: { quarter: string; changePct: number } | null }).nowcast ?? null,
     types,
-    drivers: { h10: driverShares(drv?.["10"]), h3: driverShares(drv?.["3"]), rent10: myRent ? driverShares(rentDrv?.["10"]) : null, modelPrice10, liveGap10: modelPrice10 != null ? myPrice.h10!.median - modelPrice10 : null },
+    drivers: { h10: driverShares(drv?.["10"]), h3: driverShares(drv?.["3"]), rent10: myRent ? driverShares(rentDrv?.["10"]) : null, modelPrice10, liveGap10: modelPrice10 != null ? myPrice.h10!.median - modelPrice10 : null,
+      liveAdj10, rebaseGap10: modelPrice10 != null && liveAdj10 != null ? myPrice.h10!.median - modelPrice10 - liveAdj10 : null,
+      rebaseQuarters: rebaseNote ? Number(rebaseNote[1]) : null, rebaseYear: rebaseNote ? Number(rebaseNote[2]) : null },
     nominal: nominalOutlook(myPrice.h10!.median, ctx.details.inflation),
     macro: {
       gdp: gdp ? { value: Number(gdp.value), period: gdp.period } : null,
