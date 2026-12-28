@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "at": "2026-12-28T21:00:39.838Z",
+  "run_id": "run_202612040653",
+  "data": {
+    "mode": "snapshot",
+    "read_at": "2026-12-22"
+  },
+  "results": [
+    {
+      "id": "routes",
+      "status": "PASS",
+      "detail": "1296 pages; 217 country pages for 217 economies"
+    },
+    {
+      "id": "snapshot-label",
+      "status": "PASS",
+      "detail": "\"Snapshot of 22 Dec 2026\" (data snapshot) on every page"
+    },
+    {
+      "id": "live-status",
+      "status": "PASS",
+      "detail": "live layer not applied (last ran 2026-11-01T06:55:17.865Z), stated consistently"
+    },
+    {
+      "id": "pipeline-quality",
+      "status": "PASS",
+      "detail": "41 pipeline checks (34 pass, 6 warn, 1 info, 0 fail), run 2026-12-04T06:54:17.602Z"
+    },
+    {
+      "id": "ledger-hash",
+      "status": "PASS",
+      "detail": "1 ledger file(s) match their recorded SHA-256: 2026-12.json 465677c2dc15"
+    },
+    {
+      "id": "ledger-vs-pages",
+      "status": "PASS",
+      "detail": "59 country pages show the ledger's 10-year median"
+    },
+    {
+      "id": "outlier-notes",
+      "status": "PASS",
+      "detail": "notes on HKG, COL, IDN, LTU, HRV, ARE"
+    },
+    {
+      "id": "same-number",
+      "status": "PASS",
+      "detail": "10-year skill 14.9% on both pages; ledger counts and hashes match"
+    },
+    {
+      "id": "wording",
+      "status": "PASS",
+      "detail": "no compliance or validation claim; 2 banned name(s) absent from 1296 pages"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fcountries\u002F[iso3]","\u002Fcountries\u002F[iso3]\u002F[region]","\u002Fcountries\u002F[iso3]\u002Fbrief","\u002Fcountries\u002F[iso3]\u002Fcities"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

@@ -1,0 +1,6 @@
+{
+ "note": "SHA-256 of each frozen ledger file. The build fails if a file stops matching; scripts/verify-pages.mjs fails if an entry here changes or disappears.",
+ "sha256": {
+  "2026-12.json": "465677c2dc1558f8e995ee53ced8548acf73188d1bdf212f8a0c417877d6e4ec"
+ }
+}

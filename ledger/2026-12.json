@@ -1,0 +1,5181 @@
+{
+ "ledger": "2026-12",
+ "published": "2026-12-28",
+ "frozen_from": {
+  "run_id": "run_202612040653",
+  "run_created_at": "2026-12-04T06:54:14.722Z",
+  "model_version": "housing-ridge-2",
+  "data_read": "2026-12-22",
+  "live_adjustments_applied": false
+ },
+ "measure": "Real (inflation-adjusted) house prices: per cent change from the origin year to the target year, as annual averages of the price index the site uses for that country (price_source). Median projection and 80% range, exactly as published on the site.",
+ "outcome": "The same price series and deflator, read from the source once all four quarters of the target year are published (BIS selected residential property prices for most markets).",
+ "scoring": "A horizon is scored at the first monthly refresh on or after score_after when the outcome exists. Reported per horizon: error (outcome minus median, percentage points), whether the outcome fell inside the 80% range, and the share inside across countries. Nothing in this file is edited after publication; withdrawals are listed, with a date and reason, in the .withdrawn.json file beside it.",
+ "latest_data_year": 2025,
+ "excluded": "Horizons whose target year is no later than latest_data_year (already over when this file was published) are left out; they affect countries whose projections start before that year.",
+ "n_countries": 59,
+ "n_forecasts": 586,
+ "n_excluded": 4,
+ "forecasts": [
+  {
+   "country": "ARE",
+   "name": "United Arab Emirates",
+   "origin_year": 2023,
+   "price_source": "BIS detailed (all dwellings)",
+   "horizons": [
+    {
+     "h": 3,
+     "target_year": 2026,
+     "median_pct": 2.88,
+     "p10_pct": -13.65,
+     "p90_pct": 23.96,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2027,
+     "median_pct": 2.14,
+     "p10_pct": -17.82,
+     "p90_pct": 29.58,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2028,
+     "median_pct": 1.42,
+     "p10_pct": -21.79,
+     "p90_pct": 35.44,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2029,
+     "median_pct": 1.56,
+     "p10_pct": -23.71,
+     "p90_pct": 43,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2030,
+     "median_pct": 1.7,
+     "p10_pct": -25.58,
+     "p90_pct": 50.97,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2031,
+     "median_pct": 2.74,
+     "p10_pct": -24.82,
+     "p90_pct": 57.16,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2032,
+     "median_pct": 3.79,
+     "p10_pct": -24.06,
+     "p90_pct": 63.61,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2033,
+     "median_pct": 4.85,
+     "p10_pct": -23.28,
+     "p90_pct": 70.32,
+     "score_after": "2034-07-01"
+    }
+   ]
+  },
+  {
+   "country": "AUS",
+   "name": "Australia",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 3.32,
+     "p10_pct": -2.87,
+     "p90_pct": 10.11,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 6.55,
+     "p10_pct": -5.95,
+     "p90_pct": 20.38,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 8.92,
+     "p10_pct": -8.58,
+     "p90_pct": 31.24,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 10.49,
+     "p10_pct": -11.11,
+     "p90_pct": 40.16,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 12.08,
+     "p10_pct": -13.57,
+     "p90_pct": 49.68,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 14.1,
+     "p10_pct": -14.29,
+     "p90_pct": 60.66,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 16.17,
+     "p10_pct": -15,
+     "p90_pct": 72.44,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 17.53,
+     "p10_pct": -14,
+     "p90_pct": 79.8,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 18.92,
+     "p10_pct": -12.98,
+     "p90_pct": 87.47,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 20.32,
+     "p10_pct": -11.96,
+     "p90_pct": 95.46,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "AUT",
+   "name": "Austria",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -0.18,
+     "p10_pct": -6.16,
+     "p90_pct": 6.38,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 3.96,
+     "p10_pct": -8.23,
+     "p90_pct": 17.46,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 6.95,
+     "p10_pct": -10.23,
+     "p90_pct": 28.87,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 8.63,
+     "p10_pct": -12.6,
+     "p90_pct": 37.81,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 10.34,
+     "p10_pct": -14.92,
+     "p90_pct": 47.36,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 13.63,
+     "p10_pct": -14.64,
+     "p90_pct": 60,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 17.03,
+     "p10_pct": -14.36,
+     "p90_pct": 73.73,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 21.13,
+     "p10_pct": -11.37,
+     "p90_pct": 85.29,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 25.36,
+     "p10_pct": -8.27,
+     "p90_pct": 97.63,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 29.75,
+     "p10_pct": -5.06,
+     "p90_pct": 110.78,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "BEL",
+   "name": "Belgium",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -1.97,
+     "p10_pct": -7.85,
+     "p90_pct": 4.46,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 1.61,
+     "p10_pct": -10.3,
+     "p90_pct": 14.81,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 3.96,
+     "p10_pct": -12.74,
+     "p90_pct": 25.27,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 6.27,
+     "p10_pct": -14.5,
+     "p90_pct": 34.81,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 8.63,
+     "p10_pct": -16.24,
+     "p90_pct": 45.07,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 11.53,
+     "p10_pct": -16.22,
+     "p90_pct": 57.04,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 14.52,
+     "p10_pct": -16.21,
+     "p90_pct": 70,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 17.14,
+     "p10_pct": -14.28,
+     "p90_pct": 79.2,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 19.83,
+     "p10_pct": -12.32,
+     "p90_pct": 88.9,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 22.58,
+     "p10_pct": -10.31,
+     "p90_pct": 99.12,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "BGR",
+   "name": "Bulgaria",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 8.16,
+     "p10_pct": 1.67,
+     "p90_pct": 15.26,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 10.55,
+     "p10_pct": -2.41,
+     "p90_pct": 24.91,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 11.22,
+     "p10_pct": -6.64,
+     "p90_pct": 34.02,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 13.8,
+     "p10_pct": -8.44,
+     "p90_pct": 44.37,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 16.44,
+     "p10_pct": -10.21,
+     "p90_pct": 55.51,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 17.44,
+     "p10_pct": -11.79,
+     "p90_pct": 65.35,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 18.44,
+     "p10_pct": -13.34,
+     "p90_pct": 75.82,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 19.2,
+     "p10_pct": -12.78,
+     "p90_pct": 82.35,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 19.97,
+     "p10_pct": -12.22,
+     "p90_pct": 89.12,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 20.74,
+     "p10_pct": -11.65,
+     "p90_pct": 96.14,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "BRA",
+   "name": "Brazil",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 0.46,
+     "p10_pct": -5.56,
+     "p90_pct": 7.06,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 1.38,
+     "p10_pct": -10.51,
+     "p90_pct": 14.54,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 3.53,
+     "p10_pct": -13.1,
+     "p90_pct": 24.75,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 8.35,
+     "p10_pct": -12.83,
+     "p90_pct": 37.45,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 13.39,
+     "p10_pct": -12.56,
+     "p90_pct": 51.43,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 17.43,
+     "p10_pct": -11.79,
+     "p90_pct": 65.35,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 21.63,
+     "p10_pct": -11,
+     "p90_pct": 80.55,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 26.36,
+     "p10_pct": -7.54,
+     "p90_pct": 93.29,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 31.27,
+     "p10_pct": -3.95,
+     "p90_pct": 106.93,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 36.38,
+     "p10_pct": -0.21,
+     "p90_pct": 121.54,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "CAN",
+   "name": "Canada",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -5.02,
+     "p10_pct": -10.72,
+     "p90_pct": 1.21,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": -2.43,
+     "p10_pct": -13.87,
+     "p90_pct": 10.24,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 1.47,
+     "p10_pct": -14.83,
+     "p90_pct": 22.27,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 2.31,
+     "p10_pct": -17.69,
+     "p90_pct": 29.79,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 3.16,
+     "p10_pct": -20.45,
+     "p90_pct": 37.77,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 5.84,
+     "p10_pct": -20.5,
+     "p90_pct": 49.02,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 8.59,
+     "p10_pct": -20.54,
+     "p90_pct": 61.2,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 12.06,
+     "p10_pct": -18,
+     "p90_pct": 71.42,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 15.64,
+     "p10_pct": -15.39,
+     "p90_pct": 82.29,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 19.33,
+     "p10_pct": -12.69,
+     "p90_pct": 93.84,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "CHE",
+   "name": "Switzerland",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 2.66,
+     "p10_pct": -3.5,
+     "p90_pct": 9.4,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 5.73,
+     "p10_pct": -6.67,
+     "p90_pct": 19.46,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 7.12,
+     "p10_pct": -10.08,
+     "p90_pct": 29.08,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 9.99,
+     "p10_pct": -11.51,
+     "p90_pct": 39.53,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 12.93,
+     "p10_pct": -12.91,
+     "p90_pct": 50.82,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 16.12,
+     "p10_pct": -12.78,
+     "p90_pct": 63.5,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 19.39,
+     "p10_pct": -12.64,
+     "p90_pct": 77.23,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 22.83,
+     "p10_pct": -10.12,
+     "p90_pct": 87.91,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 26.38,
+     "p10_pct": -7.53,
+     "p90_pct": 99.22,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 30.02,
+     "p10_pct": -4.86,
+     "p90_pct": 111.22,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "CHL",
+   "name": "Chile",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 2.46,
+     "p10_pct": -3.68,
+     "p90_pct": 9.19,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 6.09,
+     "p10_pct": -6.35,
+     "p90_pct": 19.86,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 9.97,
+     "p10_pct": -7.69,
+     "p90_pct": 32.51,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 13.14,
+     "p10_pct": -8.98,
+     "p90_pct": 43.52,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 16.4,
+     "p10_pct": -10.24,
+     "p90_pct": 55.45,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 19.64,
+     "p10_pct": -10.13,
+     "p90_pct": 68.46,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 22.97,
+     "p10_pct": -10.02,
+     "p90_pct": 82.55,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 24.97,
+     "p10_pct": -8.55,
+     "p90_pct": 91.18,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 27.01,
+     "p10_pct": -7.06,
+     "p90_pct": 100.22,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 29.08,
+     "p10_pct": -5.55,
+     "p90_pct": 109.68,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "CHN",
+   "name": "China",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -5.5,
+     "p10_pct": -11.17,
+     "p90_pct": 0.7,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": -3.14,
+     "p10_pct": -14.5,
+     "p90_pct": 9.43,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 0.36,
+     "p10_pct": -15.75,
+     "p90_pct": 20.94,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 2,
+     "p10_pct": -17.94,
+     "p90_pct": 29.39,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 3.66,
+     "p10_pct": -20.06,
+     "p90_pct": 38.44,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 6.29,
+     "p10_pct": -20.16,
+     "p90_pct": 49.65,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 8.98,
+     "p10_pct": -20.26,
+     "p90_pct": 61.78,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 11.67,
+     "p10_pct": -18.29,
+     "p90_pct": 70.83,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 14.43,
+     "p10_pct": -16.26,
+     "p90_pct": 80.39,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 17.26,
+     "p10_pct": -14.19,
+     "p90_pct": 90.49,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "COL",
+   "name": "Colombia",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 3.03,
+     "p10_pct": -3.14,
+     "p90_pct": 9.8,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 9.6,
+     "p10_pct": -3.25,
+     "p90_pct": 23.83,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 12.46,
+     "p10_pct": -5.6,
+     "p90_pct": 35.51,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 13.55,
+     "p10_pct": -8.64,
+     "p90_pct": 44.05,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 14.66,
+     "p10_pct": -11.58,
+     "p90_pct": 53.13,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 17.92,
+     "p10_pct": -11.42,
+     "p90_pct": 66.04,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 21.28,
+     "p10_pct": -11.26,
+     "p90_pct": 80.03,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 27.1,
+     "p10_pct": -7,
+     "p90_pct": 94.44,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 33.21,
+     "p10_pct": -2.53,
+     "p90_pct": 109.99,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 39.61,
+     "p10_pct": 2.16,
+     "p90_pct": 126.79,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "CYP",
+   "name": "Cyprus",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 4.66,
+     "p10_pct": -1.61,
+     "p90_pct": 11.53,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 8.56,
+     "p10_pct": -4.17,
+     "p90_pct": 22.65,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 10.54,
+     "p10_pct": -7.21,
+     "p90_pct": 33.2,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 12.89,
+     "p10_pct": -9.18,
+     "p90_pct": 43.21,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 15.29,
+     "p10_pct": -11.1,
+     "p90_pct": 53.97,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 16.59,
+     "p10_pct": -12.42,
+     "p90_pct": 64.16,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 17.9,
+     "p10_pct": -13.73,
+     "p90_pct": 75.02,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 19.18,
+     "p10_pct": -12.79,
+     "p90_pct": 82.32,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 20.47,
+     "p10_pct": -11.85,
+     "p90_pct": 89.92,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 21.78,
+     "p10_pct": -10.89,
+     "p90_pct": 97.83,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "CZE",
+   "name": "Czechia",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 5.32,
+     "p10_pct": -0.99,
+     "p90_pct": 12.24,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 9.91,
+     "p10_pct": -2.98,
+     "p90_pct": 24.17,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 11.68,
+     "p10_pct": -6.26,
+     "p90_pct": 34.57,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 14.42,
+     "p10_pct": -7.94,
+     "p90_pct": 45.15,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 17.23,
+     "p10_pct": -9.6,
+     "p90_pct": 56.56,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 18.7,
+     "p10_pct": -10.84,
+     "p90_pct": 67.13,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 20.18,
+     "p10_pct": -12.06,
+     "p90_pct": 78.41,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 22.4,
+     "p10_pct": -10.43,
+     "p90_pct": 87.25,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 24.66,
+     "p10_pct": -8.78,
+     "p90_pct": 96.52,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 26.97,
+     "p10_pct": -7.09,
+     "p90_pct": 106.25,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "DEU",
+   "name": "Germany",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -1.61,
+     "p10_pct": -7.5,
+     "p90_pct": 4.86,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 3.16,
+     "p10_pct": -8.94,
+     "p90_pct": 16.55,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 4.85,
+     "p10_pct": -11.99,
+     "p90_pct": 26.34,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 5,
+     "p10_pct": -15.52,
+     "p90_pct": 33.2,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 5.16,
+     "p10_pct": -18.91,
+     "p90_pct": 40.44,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 7.2,
+     "p10_pct": -19.48,
+     "p90_pct": 50.94,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 9.28,
+     "p10_pct": -20.04,
+     "p90_pct": 62.22,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 12.18,
+     "p10_pct": -17.92,
+     "p90_pct": 71.61,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 15.16,
+     "p10_pct": -15.73,
+     "p90_pct": 81.54,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 18.22,
+     "p10_pct": -13.49,
+     "p90_pct": 92.05,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "DNK",
+   "name": "Denmark",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 6.59,
+     "p10_pct": 0.2,
+     "p90_pct": 13.59,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 12.86,
+     "p10_pct": -0.38,
+     "p90_pct": 27.51,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 15.43,
+     "p10_pct": -3.11,
+     "p90_pct": 39.09,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 17.26,
+     "p10_pct": -5.66,
+     "p90_pct": 48.75,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 19.12,
+     "p10_pct": -8.14,
+     "p90_pct": 59.08,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 21.26,
+     "p10_pct": -8.91,
+     "p90_pct": 70.74,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 23.44,
+     "p10_pct": -9.68,
+     "p90_pct": 83.24,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 24.16,
+     "p10_pct": -9.15,
+     "p90_pct": 89.93,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 24.88,
+     "p10_pct": -8.62,
+     "p90_pct": 96.85,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 25.6,
+     "p10_pct": -8.09,
+     "p90_pct": 104.03,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "ESP",
+   "name": "Spain",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 7.25,
+     "p10_pct": 0.82,
+     "p90_pct": 14.3,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 16.27,
+     "p10_pct": 2.63,
+     "p90_pct": 31.36,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 17.62,
+     "p10_pct": -1.27,
+     "p90_pct": 41.73,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 17.1,
+     "p10_pct": -5.79,
+     "p90_pct": 48.55,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 16.59,
+     "p10_pct": -10.1,
+     "p90_pct": 55.7,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 16.77,
+     "p10_pct": -12.28,
+     "p90_pct": 64.42,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 16.96,
+     "p10_pct": -14.42,
+     "p90_pct": 73.62,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 17.67,
+     "p10_pct": -13.9,
+     "p90_pct": 80.01,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 18.39,
+     "p10_pct": -13.37,
+     "p90_pct": 86.63,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 19.11,
+     "p10_pct": -12.84,
+     "p90_pct": 93.49,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "EST",
+   "name": "Estonia",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 3.64,
+     "p10_pct": -2.57,
+     "p90_pct": 10.45,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 7,
+     "p10_pct": -5.55,
+     "p90_pct": 20.89,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 9.46,
+     "p10_pct": -8.12,
+     "p90_pct": 31.9,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 10.59,
+     "p10_pct": -11.02,
+     "p90_pct": 40.29,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 11.74,
+     "p10_pct": -13.84,
+     "p90_pct": 49.23,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 13.64,
+     "p10_pct": -14.63,
+     "p90_pct": 60.02,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 15.59,
+     "p10_pct": -15.42,
+     "p90_pct": 71.59,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 17.27,
+     "p10_pct": -14.19,
+     "p90_pct": 79.4,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 18.98,
+     "p10_pct": -12.94,
+     "p90_pct": 87.56,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 20.72,
+     "p10_pct": -11.67,
+     "p90_pct": 96.1,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "FIN",
+   "name": "Finland",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -3.13,
+     "p10_pct": -8.94,
+     "p90_pct": 3.23,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 0.22,
+     "p10_pct": -11.54,
+     "p90_pct": 13.22,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 3.65,
+     "p10_pct": -12.99,
+     "p90_pct": 24.9,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 4.53,
+     "p10_pct": -15.9,
+     "p90_pct": 32.6,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 5.41,
+     "p10_pct": -18.71,
+     "p90_pct": 40.78,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 7.6,
+     "p10_pct": -19.18,
+     "p90_pct": 51.5,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 9.83,
+     "p10_pct": -19.64,
+     "p90_pct": 63.03,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 11.86,
+     "p10_pct": -18.15,
+     "p90_pct": 71.12,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 13.93,
+     "p10_pct": -16.63,
+     "p90_pct": 79.6,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 16.04,
+     "p10_pct": -15.09,
+     "p90_pct": 88.51,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "FRA",
+   "name": "France",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -2.87,
+     "p10_pct": -8.69,
+     "p90_pct": 3.5,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 2.02,
+     "p10_pct": -9.95,
+     "p90_pct": 15.26,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 5.25,
+     "p10_pct": -11.66,
+     "p90_pct": 26.82,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 6.15,
+     "p10_pct": -14.6,
+     "p90_pct": 34.66,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 7.06,
+     "p10_pct": -17.45,
+     "p90_pct": 42.97,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 9.04,
+     "p10_pct": -18.09,
+     "p90_pct": 53.53,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 11.05,
+     "p10_pct": -18.74,
+     "p90_pct": 64.86,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 15.1,
+     "p10_pct": -15.78,
+     "p90_pct": 76.08,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 19.3,
+     "p10_pct": -12.71,
+     "p90_pct": 88.06,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 23.64,
+     "p10_pct": -9.53,
+     "p90_pct": 100.86,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "GBR",
+   "name": "United Kingdom",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -1.16,
+     "p10_pct": -7.09,
+     "p90_pct": 5.33,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 2.78,
+     "p10_pct": -9.27,
+     "p90_pct": 16.12,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 6.09,
+     "p10_pct": -10.95,
+     "p90_pct": 27.84,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 8.14,
+     "p10_pct": -13,
+     "p90_pct": 37.18,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 10.22,
+     "p10_pct": -15.01,
+     "p90_pct": 47.2,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 13.5,
+     "p10_pct": -14.74,
+     "p90_pct": 59.82,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 16.89,
+     "p10_pct": -14.47,
+     "p90_pct": 73.52,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 20.7,
+     "p10_pct": -11.68,
+     "p90_pct": 84.64,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 24.64,
+     "p10_pct": -8.8,
+     "p90_pct": 96.48,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 28.71,
+     "p10_pct": -5.82,
+     "p90_pct": 109.08,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "GRC",
+   "name": "Greece",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 0.35,
+     "p10_pct": -5.66,
+     "p90_pct": 6.94,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 6.8,
+     "p10_pct": -5.72,
+     "p90_pct": 20.67,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 8.07,
+     "p10_pct": -9.29,
+     "p90_pct": 30.22,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 7.45,
+     "p10_pct": -13.55,
+     "p90_pct": 36.31,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 6.83,
+     "p10_pct": -17.62,
+     "p90_pct": 42.67,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 7.17,
+     "p10_pct": -19.5,
+     "p90_pct": 50.9,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 7.51,
+     "p10_pct": -21.33,
+     "p90_pct": 59.59,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 8.4,
+     "p10_pct": -20.68,
+     "p90_pct": 65.83,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 9.31,
+     "p10_pct": -20.02,
+     "p90_pct": 72.31,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 10.22,
+     "p10_pct": -19.35,
+     "p90_pct": 79.04,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "HKG",
+   "name": "Hong Kong SAR, China",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 8.16,
+     "p10_pct": 1.67,
+     "p90_pct": 15.26,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 14.23,
+     "p10_pct": 0.83,
+     "p90_pct": 29.06,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 19.33,
+     "p10_pct": 0.16,
+     "p90_pct": 43.79,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 21.97,
+     "p10_pct": -1.87,
+     "p90_pct": 54.72,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 24.66,
+     "p10_pct": -3.87,
+     "p90_pct": 66.49,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 29.78,
+     "p10_pct": -2.51,
+     "p90_pct": 82.74,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 35.11,
+     "p10_pct": -1.13,
+     "p90_pct": 100.57,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 39.6,
+     "p10_pct": 2.15,
+     "p90_pct": 113.55,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 44.24,
+     "p10_pct": 5.54,
+     "p90_pct": 127.37,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 49.03,
+     "p10_pct": 9.05,
+     "p90_pct": 142.09,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "HRV",
+   "name": "Croatia",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 6.13,
+     "p10_pct": -0.23,
+     "p90_pct": 13.1,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 11.83,
+     "p10_pct": -1.28,
+     "p90_pct": 26.35,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 12.95,
+     "p10_pct": -5.19,
+     "p90_pct": 36.11,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 13.45,
+     "p10_pct": -8.73,
+     "p90_pct": 43.92,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 13.95,
+     "p10_pct": -12.13,
+     "p90_pct": 52.18,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 13.55,
+     "p10_pct": -14.71,
+     "p90_pct": 59.88,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 13.15,
+     "p10_pct": -17.21,
+     "p90_pct": 67.97,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 11.15,
+     "p10_pct": -18.67,
+     "p90_pct": 70.03,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 9.19,
+     "p10_pct": -20.1,
+     "p90_pct": 72.13,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 7.26,
+     "p10_pct": -21.51,
+     "p90_pct": 74.24,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "HUN",
+   "name": "Hungary",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 5.09,
+     "p10_pct": -1.21,
+     "p90_pct": 11.99,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 10.34,
+     "p10_pct": -2.6,
+     "p90_pct": 24.66,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 10.94,
+     "p10_pct": -6.88,
+     "p90_pct": 33.68,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 13.37,
+     "p10_pct": -8.79,
+     "p90_pct": 43.82,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 15.86,
+     "p10_pct": -10.66,
+     "p90_pct": 54.73,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 16.71,
+     "p10_pct": -12.33,
+     "p90_pct": 64.33,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 17.56,
+     "p10_pct": -13.97,
+     "p90_pct": 74.52,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 19.92,
+     "p10_pct": -12.25,
+     "p90_pct": 83.46,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 22.33,
+     "p10_pct": -10.48,
+     "p90_pct": 92.85,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 24.79,
+     "p10_pct": -8.69,
+     "p90_pct": 102.72,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "IDN",
+   "name": "Indonesia",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -2.26,
+     "p10_pct": -8.12,
+     "p90_pct": 4.15,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 0.34,
+     "p10_pct": -11.43,
+     "p90_pct": 13.36,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 2.15,
+     "p10_pct": -14.25,
+     "p90_pct": 23.09,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 4.52,
+     "p10_pct": -15.91,
+     "p90_pct": 32.59,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 6.94,
+     "p10_pct": -17.54,
+     "p90_pct": 42.81,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 11.38,
+     "p10_pct": -16.34,
+     "p90_pct": 56.82,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 16,
+     "p10_pct": -15.12,
+     "p90_pct": 72.21,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 22.84,
+     "p10_pct": -10.12,
+     "p90_pct": 87.91,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 30.07,
+     "p10_pct": -4.82,
+     "p90_pct": 105.04,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 37.73,
+     "p10_pct": 0.78,
+     "p90_pct": 123.74,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "IND",
+   "name": "India",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 0.33,
+     "p10_pct": -5.68,
+     "p90_pct": 6.92,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 2.94,
+     "p10_pct": -9.13,
+     "p90_pct": 16.31,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 6.94,
+     "p10_pct": -10.23,
+     "p90_pct": 28.86,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 9.51,
+     "p10_pct": -11.89,
+     "p90_pct": 38.93,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 12.15,
+     "p10_pct": -13.52,
+     "p90_pct": 49.77,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 15.1,
+     "p10_pct": -13.54,
+     "p90_pct": 62.07,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 18.14,
+     "p10_pct": -13.55,
+     "p90_pct": 75.38,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 20.12,
+     "p10_pct": -12.1,
+     "p90_pct": 83.76,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 22.14,
+     "p10_pct": -10.63,
+     "p90_pct": 92.54,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 24.19,
+     "p10_pct": -9.13,
+     "p90_pct": 101.74,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "IRL",
+   "name": "Ireland",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 1.32,
+     "p10_pct": -4.75,
+     "p90_pct": 7.98,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 5.91,
+     "p10_pct": -6.51,
+     "p90_pct": 19.66,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 9.39,
+     "p10_pct": -8.18,
+     "p90_pct": 31.82,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 10.86,
+     "p10_pct": -10.81,
+     "p90_pct": 40.63,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 12.35,
+     "p10_pct": -13.37,
+     "p90_pct": 50.04,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 13.62,
+     "p10_pct": -14.65,
+     "p90_pct": 59.99,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 14.91,
+     "p10_pct": -15.91,
+     "p90_pct": 70.59,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 15.62,
+     "p10_pct": -15.4,
+     "p90_pct": 76.87,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 16.33,
+     "p10_pct": -14.87,
+     "p90_pct": 83.39,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 17.05,
+     "p10_pct": -14.35,
+     "p90_pct": 90.15,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "ISL",
+   "name": "Iceland",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -2.17,
+     "p10_pct": -8.03,
+     "p90_pct": 4.26,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": -2.16,
+     "p10_pct": -13.63,
+     "p90_pct": 10.54,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": -0.21,
+     "p10_pct": -16.24,
+     "p90_pct": 20.24,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 1.98,
+     "p10_pct": -17.95,
+     "p90_pct": 29.37,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 4.23,
+     "p10_pct": -19.62,
+     "p90_pct": 39.2,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 7.35,
+     "p10_pct": -19.36,
+     "p90_pct": 51.16,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 10.57,
+     "p10_pct": -19.09,
+     "p90_pct": 64.13,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 13.28,
+     "p10_pct": -17.11,
+     "p90_pct": 73.29,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 16.06,
+     "p10_pct": -15.07,
+     "p90_pct": 82.96,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 18.91,
+     "p10_pct": -12.99,
+     "p90_pct": 93.17,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "ISR",
+   "name": "Israel",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -2.62,
+     "p10_pct": -8.46,
+     "p90_pct": 3.77,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": -0.11,
+     "p10_pct": -11.83,
+     "p90_pct": 12.86,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 2.63,
+     "p10_pct": -13.85,
+     "p90_pct": 23.67,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 2.62,
+     "p10_pct": -17.44,
+     "p90_pct": 30.18,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 2.61,
+     "p10_pct": -20.87,
+     "p90_pct": 37.04,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 4.52,
+     "p10_pct": -21.49,
+     "p90_pct": 47.16,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 6.46,
+     "p10_pct": -22.1,
+     "p90_pct": 58.04,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 9.81,
+     "p10_pct": -19.65,
+     "p90_pct": 67.97,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 13.25,
+     "p10_pct": -17.13,
+     "p90_pct": 78.53,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 16.81,
+     "p10_pct": -14.53,
+     "p90_pct": 89.75,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "ITA",
+   "name": "Italy",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 1.26,
+     "p10_pct": -4.81,
+     "p90_pct": 7.91,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 6.62,
+     "p10_pct": -5.88,
+     "p90_pct": 20.46,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 7.97,
+     "p10_pct": -9.37,
+     "p90_pct": 30.11,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 8.38,
+     "p10_pct": -12.8,
+     "p90_pct": 37.49,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 8.79,
+     "p10_pct": -16.11,
+     "p90_pct": 45.29,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 11.44,
+     "p10_pct": -16.29,
+     "p90_pct": 56.91,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 14.16,
+     "p10_pct": -16.47,
+     "p90_pct": 69.46,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 16.59,
+     "p10_pct": -14.69,
+     "p90_pct": 78.36,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 19.08,
+     "p10_pct": -12.86,
+     "p90_pct": 87.73,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 21.63,
+     "p10_pct": -11,
+     "p90_pct": 97.58,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "JPN",
+   "name": "Japan",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 0.82,
+     "p10_pct": -5.22,
+     "p90_pct": 7.44,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 3.36,
+     "p10_pct": -8.76,
+     "p90_pct": 16.78,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 4.64,
+     "p10_pct": -12.17,
+     "p90_pct": 26.09,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 7.69,
+     "p10_pct": -13.36,
+     "p90_pct": 36.62,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 10.84,
+     "p10_pct": -14.53,
+     "p90_pct": 48.03,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 13.23,
+     "p10_pct": -14.94,
+     "p90_pct": 59.44,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 15.68,
+     "p10_pct": -15.36,
+     "p90_pct": 71.72,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 18.94,
+     "p10_pct": -12.97,
+     "p90_pct": 81.95,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 22.29,
+     "p10_pct": -10.51,
+     "p90_pct": 92.78,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 25.74,
+     "p10_pct": -7.99,
+     "p90_pct": 104.26,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "KOR",
+   "name": "Korea, Rep.",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -0.42,
+     "p10_pct": -6.39,
+     "p90_pct": 6.11,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 5.12,
+     "p10_pct": -7.21,
+     "p90_pct": 18.76,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 8.65,
+     "p10_pct": -8.8,
+     "p90_pct": 30.92,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 9.03,
+     "p10_pct": -12.28,
+     "p90_pct": 38.31,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 9.41,
+     "p10_pct": -15.63,
+     "p90_pct": 46.12,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 12.46,
+     "p10_pct": -15.53,
+     "p90_pct": 58.34,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 15.59,
+     "p10_pct": -15.42,
+     "p90_pct": 71.59,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 19.42,
+     "p10_pct": -12.61,
+     "p90_pct": 82.69,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 23.39,
+     "p10_pct": -9.72,
+     "p90_pct": 94.51,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 27.48,
+     "p10_pct": -6.72,
+     "p90_pct": 107.09,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "LTU",
+   "name": "Lithuania",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 6.2,
+     "p10_pct": -0.16,
+     "p90_pct": 13.18,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 9.89,
+     "p10_pct": -3,
+     "p90_pct": 24.15,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 12.99,
+     "p10_pct": -5.16,
+     "p90_pct": 36.15,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 14.32,
+     "p10_pct": -8.03,
+     "p90_pct": 45.02,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 15.66,
+     "p10_pct": -10.81,
+     "p90_pct": 54.47,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 16.49,
+     "p10_pct": -12.5,
+     "p90_pct": 64.02,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 17.32,
+     "p10_pct": -14.15,
+     "p90_pct": 74.16,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 14.71,
+     "p10_pct": -16.06,
+     "p90_pct": 75.47,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 12.15,
+     "p10_pct": -17.94,
+     "p90_pct": 76.79,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 9.65,
+     "p10_pct": -19.76,
+     "p90_pct": 78.13,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "LUX",
+   "name": "Luxembourg",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -1.45,
+     "p10_pct": -7.36,
+     "p90_pct": 5.02,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 3.52,
+     "p10_pct": -8.62,
+     "p90_pct": 16.96,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 6.62,
+     "p10_pct": -10.5,
+     "p90_pct": 28.47,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 6.52,
+     "p10_pct": -14.3,
+     "p90_pct": 35.13,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 6.42,
+     "p10_pct": -17.94,
+     "p90_pct": 42.13,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 8.72,
+     "p10_pct": -18.33,
+     "p90_pct": 53.09,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 11.08,
+     "p10_pct": -18.72,
+     "p90_pct": 64.9,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 13.36,
+     "p10_pct": -17.06,
+     "p90_pct": 73.41,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 15.68,
+     "p10_pct": -15.36,
+     "p90_pct": 82.35,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 18.05,
+     "p10_pct": -13.62,
+     "p90_pct": 91.77,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "LVA",
+   "name": "Latvia",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 4.85,
+     "p10_pct": -1.44,
+     "p90_pct": 11.73,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 8.43,
+     "p10_pct": -4.28,
+     "p90_pct": 22.51,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 9.16,
+     "p10_pct": -8.37,
+     "p90_pct": 31.54,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 12.76,
+     "p10_pct": -9.28,
+     "p90_pct": 43.04,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 16.47,
+     "p10_pct": -10.19,
+     "p90_pct": 55.55,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 18.92,
+     "p10_pct": -10.67,
+     "p90_pct": 67.45,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 21.43,
+     "p10_pct": -11.14,
+     "p90_pct": 80.26,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 24.46,
+     "p10_pct": -8.93,
+     "p90_pct": 90.4,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 27.57,
+     "p10_pct": -6.65,
+     "p90_pct": 101.1,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 30.76,
+     "p10_pct": -4.32,
+     "p90_pct": 112.41,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "MAR",
+   "name": "Morocco",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -1.15,
+     "p10_pct": -7.08,
+     "p90_pct": 5.34,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 1.02,
+     "p10_pct": -10.82,
+     "p90_pct": 14.14,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 1.98,
+     "p10_pct": -14.4,
+     "p90_pct": 22.88,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 1.85,
+     "p10_pct": -18.06,
+     "p90_pct": 29.21,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 1.72,
+     "p10_pct": -21.56,
+     "p90_pct": 35.85,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 3.56,
+     "p10_pct": -22.21,
+     "p90_pct": 45.81,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 5.43,
+     "p10_pct": -22.86,
+     "p90_pct": 56.5,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 10.47,
+     "p10_pct": -19.17,
+     "p90_pct": 68.99,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 15.75,
+     "p10_pct": -15.3,
+     "p90_pct": 82.47,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 21.29,
+     "p10_pct": -11.25,
+     "p90_pct": 97.03,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "MEX",
+   "name": "Mexico",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 2.69,
+     "p10_pct": -3.47,
+     "p90_pct": 9.43,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 7.09,
+     "p10_pct": -5.47,
+     "p90_pct": 20.99,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 9.81,
+     "p10_pct": -7.82,
+     "p90_pct": 32.32,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 11.92,
+     "p10_pct": -9.95,
+     "p90_pct": 41.99,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 14.08,
+     "p10_pct": -12.03,
+     "p90_pct": 52.35,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 17.11,
+     "p10_pct": -12.03,
+     "p90_pct": 64.9,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 20.23,
+     "p10_pct": -12.02,
+     "p90_pct": 78.48,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 23.26,
+     "p10_pct": -9.81,
+     "p90_pct": 88.56,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 26.37,
+     "p10_pct": -7.53,
+     "p90_pct": 99.21,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 29.56,
+     "p10_pct": -5.2,
+     "p90_pct": 110.46,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "MKD",
+   "name": "North Macedonia",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 7.52,
+     "p10_pct": 1.07,
+     "p90_pct": 14.58,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 13.95,
+     "p10_pct": 0.58,
+     "p90_pct": 28.74,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 14.22,
+     "p10_pct": -4.12,
+     "p90_pct": 37.63,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 13.98,
+     "p10_pct": -8.3,
+     "p90_pct": 44.59,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 13.74,
+     "p10_pct": -12.3,
+     "p90_pct": 51.9,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 14.42,
+     "p10_pct": -14.05,
+     "p90_pct": 61.11,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 15.11,
+     "p10_pct": -15.77,
+     "p90_pct": 70.87,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 14.72,
+     "p10_pct": -16.06,
+     "p90_pct": 75.49,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 14.33,
+     "p10_pct": -16.34,
+     "p90_pct": 80.24,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 13.95,
+     "p10_pct": -16.62,
+     "p90_pct": 85.11,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "MLT",
+   "name": "Malta",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 3.14,
+     "p10_pct": -3.05,
+     "p90_pct": 9.91,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 6.61,
+     "p10_pct": -5.89,
+     "p90_pct": 20.45,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 9.05,
+     "p10_pct": -8.46,
+     "p90_pct": 31.4,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 11.93,
+     "p10_pct": -9.95,
+     "p90_pct": 41.99,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 14.88,
+     "p10_pct": -11.42,
+     "p90_pct": 53.42,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 16.94,
+     "p10_pct": -12.16,
+     "p90_pct": 64.65,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 19.04,
+     "p10_pct": -12.9,
+     "p90_pct": 76.71,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 19.82,
+     "p10_pct": -12.32,
+     "p90_pct": 83.3,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 20.61,
+     "p10_pct": -11.74,
+     "p90_pct": 90.14,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 21.41,
+     "p10_pct": -11.16,
+     "p90_pct": 97.23,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "MYS",
+   "name": "Malaysia",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -1.02,
+     "p10_pct": -6.95,
+     "p90_pct": 5.48,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 1.63,
+     "p10_pct": -10.29,
+     "p90_pct": 14.82,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 3.9,
+     "p10_pct": -12.79,
+     "p90_pct": 25.2,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 4.71,
+     "p10_pct": -15.76,
+     "p90_pct": 32.83,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 5.53,
+     "p10_pct": -18.62,
+     "p90_pct": 40.94,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 8.16,
+     "p10_pct": -18.75,
+     "p90_pct": 52.29,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 10.86,
+     "p10_pct": -18.88,
+     "p90_pct": 64.56,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 14.22,
+     "p10_pct": -16.42,
+     "p90_pct": 74.72,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 17.68,
+     "p10_pct": -13.89,
+     "p90_pct": 85.51,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 21.25,
+     "p10_pct": -11.28,
+     "p90_pct": 96.97,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "NLD",
+   "name": "Netherlands",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 0.99,
+     "p10_pct": -5.06,
+     "p90_pct": 7.63,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 6.58,
+     "p10_pct": -5.92,
+     "p90_pct": 20.41,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 8.2,
+     "p10_pct": -9.18,
+     "p90_pct": 30.38,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 9.27,
+     "p10_pct": -12.09,
+     "p90_pct": 38.62,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 10.35,
+     "p10_pct": -14.91,
+     "p90_pct": 47.37,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 12.31,
+     "p10_pct": -15.64,
+     "p90_pct": 58.13,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 14.3,
+     "p10_pct": -16.36,
+     "p90_pct": 69.68,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 14.72,
+     "p10_pct": -16.05,
+     "p90_pct": 75.5,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 15.15,
+     "p10_pct": -15.74,
+     "p90_pct": 81.52,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 15.57,
+     "p10_pct": -15.43,
+     "p90_pct": 87.74,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "NOR",
+   "name": "Norway",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 2.23,
+     "p10_pct": -3.89,
+     "p90_pct": 8.95,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 3.24,
+     "p10_pct": -8.86,
+     "p90_pct": 16.65,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 6.07,
+     "p10_pct": -10.96,
+     "p90_pct": 27.82,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 8.54,
+     "p10_pct": -12.68,
+     "p90_pct": 37.69,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 11.06,
+     "p10_pct": -14.36,
+     "p90_pct": 48.33,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 13.91,
+     "p10_pct": -14.44,
+     "p90_pct": 60.38,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 16.82,
+     "p10_pct": -14.52,
+     "p90_pct": 73.42,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 20.01,
+     "p10_pct": -12.19,
+     "p90_pct": 83.58,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 23.28,
+     "p10_pct": -9.79,
+     "p90_pct": 94.34,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 26.64,
+     "p10_pct": -7.33,
+     "p90_pct": 105.73,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "NZL",
+   "name": "New Zealand",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -3.74,
+     "p10_pct": -9.51,
+     "p90_pct": 2.58,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 0.09,
+     "p10_pct": -11.64,
+     "p90_pct": 13.09,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 4.64,
+     "p10_pct": -12.17,
+     "p90_pct": 26.09,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 5.67,
+     "p10_pct": -14.99,
+     "p90_pct": 34.04,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 6.7,
+     "p10_pct": -17.72,
+     "p90_pct": 42.5,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 9.24,
+     "p10_pct": -17.94,
+     "p90_pct": 53.82,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 11.85,
+     "p10_pct": -18.16,
+     "p90_pct": 66.03,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 15.45,
+     "p10_pct": -15.52,
+     "p90_pct": 76.61,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 19.17,
+     "p10_pct": -12.8,
+     "p90_pct": 87.85,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 23,
+     "p10_pct": -9.99,
+     "p90_pct": 99.82,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "PER",
+   "name": "Peru",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 3.3,
+     "p10_pct": -2.89,
+     "p90_pct": 10.08,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 6.36,
+     "p10_pct": -6.11,
+     "p90_pct": 20.17,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 8.66,
+     "p10_pct": -8.8,
+     "p90_pct": 30.93,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 8.22,
+     "p10_pct": -12.93,
+     "p90_pct": 37.29,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 7.8,
+     "p10_pct": -16.87,
+     "p90_pct": 43.96,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 10.56,
+     "p10_pct": -16.95,
+     "p90_pct": 55.67,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 13.39,
+     "p10_pct": -17.03,
+     "p90_pct": 68.33,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 17.54,
+     "p10_pct": -13.99,
+     "p90_pct": 79.81,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 21.84,
+     "p10_pct": -10.84,
+     "p90_pct": 92.07,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 26.3,
+     "p10_pct": -7.58,
+     "p90_pct": 105.18,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "PHL",
+   "name": "Philippines",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -1.43,
+     "p10_pct": -7.34,
+     "p90_pct": 5.05,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 0.34,
+     "p10_pct": -11.43,
+     "p90_pct": 13.36,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 3.33,
+     "p10_pct": -13.27,
+     "p90_pct": 24.51,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 6.85,
+     "p10_pct": -14.04,
+     "p90_pct": 35.54,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 10.49,
+     "p10_pct": -14.8,
+     "p90_pct": 47.56,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 12.53,
+     "p10_pct": -15.47,
+     "p90_pct": 58.45,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 14.61,
+     "p10_pct": -16.14,
+     "p90_pct": 70.14,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 15.81,
+     "p10_pct": -15.26,
+     "p90_pct": 77.16,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 17.02,
+     "p10_pct": -14.37,
+     "p90_pct": 84.46,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 18.24,
+     "p10_pct": -13.48,
+     "p90_pct": 92.07,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "POL",
+   "name": "Poland",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 2.71,
+     "p10_pct": -3.45,
+     "p90_pct": 9.45,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 6.69,
+     "p10_pct": -5.82,
+     "p90_pct": 20.54,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 9.83,
+     "p10_pct": -7.81,
+     "p90_pct": 32.34,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 11.13,
+     "p10_pct": -10.59,
+     "p90_pct": 40.98,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 12.45,
+     "p10_pct": -13.28,
+     "p90_pct": 50.18,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 15.06,
+     "p10_pct": -13.57,
+     "p90_pct": 62.01,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 17.74,
+     "p10_pct": -13.85,
+     "p90_pct": 74.78,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 21.05,
+     "p10_pct": -11.42,
+     "p90_pct": 85.18,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 24.46,
+     "p10_pct": -8.93,
+     "p90_pct": 96.19,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 27.96,
+     "p10_pct": -6.37,
+     "p90_pct": 107.86,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "PRT",
+   "name": "Portugal",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 10.06,
+     "p10_pct": 3.46,
+     "p90_pct": 17.28,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 18.57,
+     "p10_pct": 4.67,
+     "p90_pct": 33.97,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 18.42,
+     "p10_pct": -0.6,
+     "p90_pct": 42.69,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 18.81,
+     "p10_pct": -4.41,
+     "p90_pct": 50.72,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 19.21,
+     "p10_pct": -8.07,
+     "p90_pct": 59.21,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 19.8,
+     "p10_pct": -10.01,
+     "p90_pct": 68.68,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 20.39,
+     "p10_pct": -11.91,
+     "p90_pct": 78.71,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 22.06,
+     "p10_pct": -10.69,
+     "p90_pct": 86.72,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 23.75,
+     "p10_pct": -9.45,
+     "p90_pct": 95.08,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 25.47,
+     "p10_pct": -8.19,
+     "p90_pct": 103.82,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "ROU",
+   "name": "Romania",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 1.72,
+     "p10_pct": -4.38,
+     "p90_pct": 8.4,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 2.58,
+     "p10_pct": -9.45,
+     "p90_pct": 15.89,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 2.08,
+     "p10_pct": -14.31,
+     "p90_pct": 23.01,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 1.92,
+     "p10_pct": -18,
+     "p90_pct": 29.3,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 1.76,
+     "p10_pct": -21.53,
+     "p90_pct": 35.91,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 2.43,
+     "p10_pct": -23.06,
+     "p90_pct": 44.23,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 3.11,
+     "p10_pct": -24.55,
+     "p90_pct": 53.06,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 6.12,
+     "p10_pct": -22.35,
+     "p90_pct": 62.34,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 9.23,
+     "p10_pct": -20.08,
+     "p90_pct": 72.18,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 12.42,
+     "p10_pct": -17.74,
+     "p90_pct": 82.62,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "RUS",
+   "name": "Russian Federation",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 8,
+     "p10_pct": 1.52,
+     "p90_pct": 15.09,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 11.09,
+     "p10_pct": -1.94,
+     "p90_pct": 25.51,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 13.6,
+     "p10_pct": -4.64,
+     "p90_pct": 36.89,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 17.58,
+     "p10_pct": -5.4,
+     "p90_pct": 49.16,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 21.71,
+     "p10_pct": -6.15,
+     "p90_pct": 62.54,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 24.51,
+     "p10_pct": -6.47,
+     "p90_pct": 75.32,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 27.38,
+     "p10_pct": -6.79,
+     "p90_pct": 89.09,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 29.62,
+     "p10_pct": -5.16,
+     "p90_pct": 98.28,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 31.9,
+     "p10_pct": -3.49,
+     "p90_pct": 107.92,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 34.21,
+     "p10_pct": -1.79,
+     "p90_pct": 118.02,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "SAU",
+   "name": "Saudi Arabia",
+   "origin_year": 2023,
+   "price_source": "OECD",
+   "horizons": [
+    {
+     "h": 3,
+     "target_year": 2026,
+     "median_pct": -1.26,
+     "p10_pct": -17.12,
+     "p90_pct": 18.98,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2027,
+     "median_pct": -1.25,
+     "p10_pct": -20.55,
+     "p90_pct": 25.27,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2028,
+     "median_pct": -1.24,
+     "p10_pct": -23.84,
+     "p90_pct": 31.9,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2029,
+     "median_pct": 0,
+     "p10_pct": -24.88,
+     "p90_pct": 40.81,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2030,
+     "median_pct": 1.26,
+     "p10_pct": -25.9,
+     "p90_pct": 50.32,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2031,
+     "median_pct": 5.84,
+     "p10_pct": -22.55,
+     "p90_pct": 61.92,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2032,
+     "median_pct": 10.64,
+     "p10_pct": -19.04,
+     "p90_pct": 74.41,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2033,
+     "median_pct": 15.65,
+     "p10_pct": -15.38,
+     "p90_pct": 87.87,
+     "score_after": "2034-07-01"
+    }
+   ]
+  },
+  {
+   "country": "SGP",
+   "name": "Singapore",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 0.92,
+     "p10_pct": -5.13,
+     "p90_pct": 7.55,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 4.54,
+     "p10_pct": -7.72,
+     "p90_pct": 18.11,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 6.94,
+     "p10_pct": -10.23,
+     "p90_pct": 28.87,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 9.43,
+     "p10_pct": -11.96,
+     "p90_pct": 38.82,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 11.98,
+     "p10_pct": -13.65,
+     "p90_pct": 49.55,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 14.72,
+     "p10_pct": -13.83,
+     "p90_pct": 61.53,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 17.53,
+     "p10_pct": -14,
+     "p90_pct": 74.47,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 19.38,
+     "p10_pct": -12.65,
+     "p90_pct": 82.62,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 21.25,
+     "p10_pct": -11.28,
+     "p90_pct": 91.14,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 23.16,
+     "p10_pct": -9.88,
+     "p90_pct": 100.06,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "SRB",
+   "name": "Serbia",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 1.57,
+     "p10_pct": -4.51,
+     "p90_pct": 8.24,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 3.33,
+     "p10_pct": -8.79,
+     "p90_pct": 16.74,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 4.52,
+     "p10_pct": -12.26,
+     "p90_pct": 25.95,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 6.42,
+     "p10_pct": -14.38,
+     "p90_pct": 35,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 8.34,
+     "p10_pct": -16.45,
+     "p90_pct": 44.69,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 10.49,
+     "p10_pct": -17,
+     "p90_pct": 55.58,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 12.68,
+     "p10_pct": -17.55,
+     "p90_pct": 67.28,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 15.91,
+     "p10_pct": -15.18,
+     "p90_pct": 77.32,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 19.24,
+     "p10_pct": -12.75,
+     "p90_pct": 87.97,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 22.66,
+     "p10_pct": -10.25,
+     "p90_pct": 99.25,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "SVK",
+   "name": "Slovak Republic",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 6.55,
+     "p10_pct": 0.16,
+     "p90_pct": 13.55,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 11.39,
+     "p10_pct": -1.67,
+     "p90_pct": 25.85,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 12.28,
+     "p10_pct": -5.75,
+     "p90_pct": 35.29,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 13.97,
+     "p10_pct": -8.31,
+     "p90_pct": 44.58,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 15.69,
+     "p10_pct": -10.79,
+     "p90_pct": 54.5,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 16.58,
+     "p10_pct": -12.43,
+     "p90_pct": 64.15,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 17.48,
+     "p10_pct": -14.03,
+     "p90_pct": 74.4,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 18.34,
+     "p10_pct": -13.41,
+     "p90_pct": 81.03,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 19.21,
+     "p10_pct": -12.77,
+     "p90_pct": 87.92,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 20.08,
+     "p10_pct": -12.14,
+     "p90_pct": 95.06,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "SVN",
+   "name": "Slovenia",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 5.24,
+     "p10_pct": -1.07,
+     "p90_pct": 12.14,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 8.78,
+     "p10_pct": -3.98,
+     "p90_pct": 22.9,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 9.63,
+     "p10_pct": -7.98,
+     "p90_pct": 32.1,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 10.55,
+     "p10_pct": -11.06,
+     "p90_pct": 40.24,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 11.47,
+     "p10_pct": -14.04,
+     "p90_pct": 48.88,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 13.15,
+     "p10_pct": -15,
+     "p90_pct": 59.32,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 14.86,
+     "p10_pct": -15.95,
+     "p90_pct": 70.51,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 14.02,
+     "p10_pct": -16.57,
+     "p90_pct": 74.42,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 13.18,
+     "p10_pct": -17.18,
+     "p90_pct": 78.42,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 12.36,
+     "p10_pct": -17.79,
+     "p90_pct": 82.52,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "SWE",
+   "name": "Sweden",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 3.62,
+     "p10_pct": -2.59,
+     "p90_pct": 10.42,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 8.59,
+     "p10_pct": -4.14,
+     "p90_pct": 22.69,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 13.05,
+     "p10_pct": -5.11,
+     "p90_pct": 36.22,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 14.8,
+     "p10_pct": -7.64,
+     "p90_pct": 45.63,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 16.58,
+     "p10_pct": -10.11,
+     "p90_pct": 55.69,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 19.56,
+     "p10_pct": -10.19,
+     "p90_pct": 68.35,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 22.63,
+     "p10_pct": -10.27,
+     "p90_pct": 82.04,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 24.78,
+     "p10_pct": -8.69,
+     "p90_pct": 90.89,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 26.98,
+     "p10_pct": -7.08,
+     "p90_pct": 100.17,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 29.21,
+     "p10_pct": -5.45,
+     "p90_pct": 109.9,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "THA",
+   "name": "Thailand",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 0.05,
+     "p10_pct": -5.95,
+     "p90_pct": 6.61,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 5.28,
+     "p10_pct": -7.06,
+     "p90_pct": 18.95,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 7.62,
+     "p10_pct": -9.67,
+     "p90_pct": 29.68,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 9.5,
+     "p10_pct": -11.9,
+     "p90_pct": 38.91,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 11.42,
+     "p10_pct": -14.08,
+     "p90_pct": 48.8,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 14,
+     "p10_pct": -14.36,
+     "p90_pct": 60.52,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 16.65,
+     "p10_pct": -14.65,
+     "p90_pct": 73.16,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 20.59,
+     "p10_pct": -11.76,
+     "p90_pct": 84.47,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 24.67,
+     "p10_pct": -8.78,
+     "p90_pct": 96.52,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 28.88,
+     "p10_pct": -5.7,
+     "p90_pct": 109.36,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "TUR",
+   "name": "Turkiye",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -4.56,
+     "p10_pct": -10.28,
+     "p90_pct": 1.7,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": -0.22,
+     "p10_pct": -11.92,
+     "p90_pct": 12.73,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 6.93,
+     "p10_pct": -10.25,
+     "p90_pct": 28.84,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 8.82,
+     "p10_pct": -12.45,
+     "p90_pct": 38.04,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 10.74,
+     "p10_pct": -14.61,
+     "p90_pct": 47.9,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 14,
+     "p10_pct": -14.37,
+     "p90_pct": 60.51,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 17.35,
+     "p10_pct": -14.13,
+     "p90_pct": 74.2,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 20.23,
+     "p10_pct": -12.03,
+     "p90_pct": 83.92,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 23.17,
+     "p10_pct": -9.87,
+     "p90_pct": 94.17,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 26.2,
+     "p10_pct": -7.66,
+     "p90_pct": 105,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "USA",
+   "name": "United States",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": -2.31,
+     "p10_pct": -8.17,
+     "p90_pct": 4.1,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 1.89,
+     "p10_pct": -10.06,
+     "p90_pct": 15.12,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 5.13,
+     "p10_pct": -11.75,
+     "p90_pct": 26.68,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 6.42,
+     "p10_pct": -14.38,
+     "p90_pct": 35,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 7.72,
+     "p10_pct": -16.93,
+     "p90_pct": 43.87,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 10.11,
+     "p10_pct": -17.28,
+     "p90_pct": 55.04,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 12.56,
+     "p10_pct": -17.64,
+     "p90_pct": 67.09,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 16.19,
+     "p10_pct": -14.98,
+     "p90_pct": 77.75,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 19.95,
+     "p10_pct": -12.23,
+     "p90_pct": 89.09,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 23.83,
+     "p10_pct": -9.39,
+     "p90_pct": 101.15,
+     "score_after": "2036-07-01"
+    }
+   ]
+  },
+  {
+   "country": "ZAF",
+   "name": "South Africa",
+   "origin_year": 2025,
+   "price_source": "BIS",
+   "horizons": [
+    {
+     "h": 1,
+     "target_year": 2026,
+     "median_pct": 1.13,
+     "p10_pct": -4.94,
+     "p90_pct": 7.77,
+     "score_after": "2027-07-01"
+    },
+    {
+     "h": 2,
+     "target_year": 2027,
+     "median_pct": 4.99,
+     "p10_pct": -7.33,
+     "p90_pct": 18.61,
+     "score_after": "2028-07-01"
+    },
+    {
+     "h": 3,
+     "target_year": 2028,
+     "median_pct": 7.75,
+     "p10_pct": -9.55,
+     "p90_pct": 29.84,
+     "score_after": "2029-07-01"
+    },
+    {
+     "h": 4,
+     "target_year": 2029,
+     "median_pct": 7.8,
+     "p10_pct": -13.27,
+     "p90_pct": 36.75,
+     "score_after": "2030-07-01"
+    },
+    {
+     "h": 5,
+     "target_year": 2030,
+     "median_pct": 7.84,
+     "p10_pct": -16.84,
+     "p90_pct": 44.03,
+     "score_after": "2031-07-01"
+    },
+    {
+     "h": 6,
+     "target_year": 2031,
+     "median_pct": 11.25,
+     "p10_pct": -16.44,
+     "p90_pct": 56.64,
+     "score_after": "2032-07-01"
+    },
+    {
+     "h": 7,
+     "target_year": 2032,
+     "median_pct": 14.75,
+     "p10_pct": -16.03,
+     "p90_pct": 70.35,
+     "score_after": "2033-07-01"
+    },
+    {
+     "h": 8,
+     "target_year": 2033,
+     "median_pct": 18.89,
+     "p10_pct": -13,
+     "p90_pct": 81.88,
+     "score_after": "2034-07-01"
+    },
+    {
+     "h": 9,
+     "target_year": 2034,
+     "median_pct": 23.18,
+     "p10_pct": -9.86,
+     "p90_pct": 94.18,
+     "score_after": "2035-07-01"
+    },
+    {
+     "h": 10,
+     "target_year": 2035,
+     "median_pct": 27.63,
+     "p10_pct": -6.61,
+     "p90_pct": 107.32,
+     "score_after": "2036-07-01"
+    }
+   ]
+  }
+ ]
+}
